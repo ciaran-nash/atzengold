@@ -619,34 +619,49 @@ export default function App() {
             </div>
             
             {/* Soft Stats - styled as a collage of overlapping hand-pasted stickers */}
-            <div className="flex flex-wrap gap-4 sm:gap-6 mt-12 pt-8 border-t border-dashed border-ink/20 dark:border-canvas/20 animate-ink-reveal w-full select-none" style={{ animationDelay: '0.5s' }}>
+            <div className="flex flex-wrap gap-4 sm:gap-6 mt-12 pt-8 border-t border-dashed border-ink/20 dark:border-canvas/20 w-full select-none">
               
               {/* Sticker 1: ABV (Gold Sticker) */}
-              <div 
-                className="bg-accent text-on-accent px-5 py-3.5 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-205 transform -rotate-3 border-2 border-canvas dark:border-zinc-800 flex flex-col justify-center min-w-[120px]"
+              <motion.div 
+                initial={{ opacity: 0, scale: 1.5, rotate: -15, y: -15 }}
+                animate={{ opacity: 1, scale: 1, rotate: -3, y: 0 }}
+                whileHover={{ scale: 1.05, rotate: -1, zIndex: 10 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.5 }}
+                className="bg-accent text-on-accent px-5 py-3.5 shadow-md border-2 border-canvas dark:border-zinc-800 flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
                 style={{ clipPath: 'polygon(0% 0%, 100% 2%, 98% 98%, 2% 100%)' }}
               >
                 <span className="text-2xl font-extrabold font-sans leading-none tracking-tight">5.2%</span>
                 <span className="text-[9px] font-mono font-bold tracking-widest opacity-75 mt-2 uppercase leading-none">ABV SPEC //</span>
-              </div>
+              </motion.div>
 
               {/* Sticker 2: Unfiltered (Ink Black Sticker with Gold Border) */}
-              <div 
-                className="bg-ink text-canvas px-5 py-3.5 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-205 transform rotate-2 border-2 border-accent flex flex-col justify-center min-w-[120px]"
+              <motion.div 
+                initial={{ opacity: 0, scale: 1.5, rotate: 15, y: -15 }}
+                animate={{ opacity: 1, scale: 1, rotate: 2, y: 0 }}
+                whileHover={{ scale: 1.05, rotate: 4, zIndex: 10 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.65 }}
+                className="bg-ink text-canvas px-5 py-3.5 shadow-md border-2 border-accent flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
                 style={{ clipPath: 'polygon(2% 0%, 98% 2%, 100% 100%, 0% 98%)' }}
               >
                 <span className="text-2xl font-extrabold font-sans leading-none tracking-tight">100%</span>
                 <span className="text-[9px] font-mono font-bold tracking-widest text-accent uppercase mt-2 leading-none">UNFILTERED</span>
-              </div>
+              </motion.div>
 
               {/* Sticker 3: Cuckoo Brewed (Emerald Green Sticker) */}
-              <div 
-                className="bg-primary text-canvas px-5 py-3.5 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-205 transform -rotate-1 border-2 border-canvas-soft dark:border-zinc-800 flex flex-col justify-center min-w-[120px]"
+              <motion.div 
+                initial={{ opacity: 0, scale: 1.5, rotate: -12, y: -15 }}
+                animate={{ opacity: 1, scale: 1, rotate: -1, y: 0 }}
+                whileHover={{ scale: 1.05, rotate: 1, zIndex: 10 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.8 }}
+                className="bg-primary text-canvas px-5 py-3.5 shadow-md border-2 border-canvas-soft dark:border-zinc-800 flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
                 style={{ clipPath: 'polygon(1% 1%, 100% 0%, 97% 100%, 0% 97%)' }}
               >
                 <span className="text-2xl font-extrabold font-sans leading-none tracking-tight">Cuckoo</span>
                 <span className="text-[9px] font-mono font-bold tracking-widest opacity-85 mt-2 uppercase leading-none">BREWED</span>
-              </div>
+              </motion.div>
 
             </div>
           </div>
