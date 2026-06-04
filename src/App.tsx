@@ -648,18 +648,17 @@ export default function App() {
                 <span className="text-[9px] font-mono font-bold tracking-widest text-accent uppercase mt-2 leading-none">UNFILTERED</span>
               </motion.div>
 
-              {/* Sticker 3: Cuckoo Brewed (Emerald Green Sticker) */}
+              {/* Sticker 3: Cuckoo Brewed (U-Bahn Blue Sticker) */}
               <motion.div 
                 initial={{ opacity: 0, scale: 1.5, rotate: -12, y: -15 }}
                 animate={{ opacity: 1, scale: 1, rotate: -1, y: 0 }}
                 whileHover={{ scale: 1.05, rotate: 1, zIndex: 10 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.8 }}
-                className="bg-primary text-canvas px-5 py-3.5 shadow-md border-2 border-canvas-soft dark:border-zinc-800 flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
-                style={{ clipPath: 'polygon(1% 1%, 100% 0%, 97% 100%, 0% 97%)' }}
+                className="bg-[#0033A0] text-white px-5 py-3.5 shadow-md border-4 border-white rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
               >
-                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight">Cuckoo</span>
-                <span className="text-[9px] font-mono font-bold tracking-widest opacity-85 mt-2 uppercase leading-none">BREWED</span>
+                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight text-white">Cuckoo</span>
+                <span className="text-[9px] font-mono font-bold tracking-widest text-white/90 mt-2 uppercase leading-none">BREWED</span>
               </motion.div>
 
             </div>
