@@ -20,7 +20,7 @@ export const translations = {
     heroCtaStory: "Die Story lesen",
     
     storyTitle: "Die Atzengold Legende",
-    storySubtitle: "Wie aus einer Pandemie-Idee eine Brücke zwischen der fränkischen Heimat und Berliner Late-Night-Spätis wurde.",
+    storySubtitle: "Die Wiege unseres lecker Bierchens liegt in Atzenhof, einem beschaulichen Vorort von Fürth.\n\nSchon 1313 (geschätzt) urkundlich erwähnt, wurde die damalige Siedlung Ritter Rapoto von Kühlsheim zugesprochen und gelangte folglich in das Einflussgebiet der Fränkischen Schweiz, die noch heute die höchste Brauereidichte der Welt aufweist.\n\nSo verdankt das Atzengold auf traditionelle Art seine goldene Farbe und seine süffige Vollmundigkeit den Zutaten: Wasser, Gerstenmalz, Hopfen, Hefe.\n\nProst, Atze!",
     
     brewTitle: "Das Bier: Atzengold Hell",
     brewSubtitle: "Gebraut nach dem bayerischen Reinheitsgebot im Herzen Frankens – abgefüllt für die Straßen deiner Heimat.",
@@ -112,7 +112,7 @@ export const translations = {
     heroCtaStory: "Story lesn",
     
     storyTitle: "De Atzengold Legenden",
-    storySubtitle: "Wia aus a wilden Pandemie-Idee a Bruckn zwischn der fränkischen Hoamat und Berliner Late-Night-Spätis gschaffen wurd.",
+    storySubtitle: "Die Wiegn von unserm feina Bierla liegt in Atzenhof, am beschaulichen Vorort von Fürth.\n\nScho 1313 (grob gschätzt) urkundlich erwähnt, is de damalige Siedlung Ritter Rapoto von Kühlsheim zugsprocha worn und glangte folglich ins Einflussgebiet der Fränkischen Schweiz, de wo noch heit die höchste Brauereidichte auf derer Welt hat.\n\nSo verdankt des Atzengold auf traditionelle Art sei goldene Farb und sei süffige Vollmundigkeit den Zutaten: Wasser, Gerstenmalz, Hopfen, Hefe.\n\nProst, Atze!",
     
     brewTitle: "As Bier: Atzengold Hell",
     brewSubtitle: "Braut nachm bayerischen Reinheitsgebot im Herzen von Franken – abgfüllt für de Gassn deiner Hoamat.",
@@ -204,7 +204,7 @@ export const translations = {
     heroCtaStory: "Read the Story",
     
     storyTitle: "The Legend of Atzengold",
-    storySubtitle: "How a pandemic brainstorm bridged Franconian heritage with the neon nights of Berlin’s legendary Spätis.",
+    storySubtitle: "The cradle of our delicious beer lies in Atzenhof, a peaceful suburb of Fürth.\n\nMentioned in documents as early as 1313 (estimated), the settlement at the time was awarded to Knight Rapoto of Kühlsheim and subsequently became part of the Franconian Switzerland influence area, which to this day boasts the highest density of breweries in the world.\n\nThus, in a traditional way, Atzengold owes its golden color and drinkable full-bodied taste to its ingredients: water, barley malt, hops, yeast.\n\nCheers, Atze!",
     
     brewTitle: "The Beer: Atzengold Hell",
     brewSubtitle: "Brewed in accordance with the Bavarian Purity Law using prime Franconian resources – bottled for the streets.",

@@ -116,9 +116,23 @@ export default function StoryAndBrew({ lang }: StoryAndBrewProps) {
               <h3 className="text-display-lg uppercase mt-2 text-ink mb-4 font-unifraktur">
                 {lang === 'en' ? 'Slang meets tradition' : 'Wo Atze auf Tradition trifft'}
               </h3>
-              <p className="text-body-md text-ink-secondary">
-                {t.storySubtitle}
-              </p>
+              <div className="space-y-4 text-body-md text-ink-secondary">
+                {t.storySubtitle.split('\n\n').map((paragraph, index, arr) => {
+                  const isLast = index === arr.length - 1;
+                  if (isLast) {
+                    return (
+                      <p key={index} className="font-handwritten text-3xl text-accent font-bold mt-4 animate-pulse">
+                        {paragraph}
+                      </p>
+                    );
+                  }
+                  return (
+                    <p key={index} className="leading-relaxed">
+                      {paragraph}
+                    </p>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Vertical Segmented Timeline Selector - Organic styling */}
