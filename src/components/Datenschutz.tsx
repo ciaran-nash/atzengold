@@ -243,20 +243,20 @@ export default function Datenschutz({ lang, isOpen, onClose }: DatenschutzProps)
                   
                   <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 text-sm font-mono text-brand-dark-900">
                     <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">Anschrift</p>
-                    <p className="text-brand-dark-900">Nürnberger Str. 97, 90762 Fürth</p>
+                    <p className="text-brand-dark-900">Atzenhofer Str. 76, 90768 Fürth (Atzenhof)</p>
                   </div>
                   
                   <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 text-sm font-mono text-brand-dark-900">
                     <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">Telefon</p>
                     <p className="text-brand-dark-900 hover:text-brand-primary-500 transition-colors">
-                      <a href="tel:+4915216084775" aria-label="Rufnummer anrufen">+49 152 160 84 775</a>
+                      <a href="tel:+4917662345740" aria-label="Rufnummer anrufen">+49 (0) 176 623 457 40</a>
                     </p>
                   </div>
                   
                   <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 text-sm font-mono text-brand-dark-900">
                     <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">E-Mail</p>
                     <p className="text-brand-primary-500 hover:underline">
-                      <a href="mailto:gp@atzengold.net" aria-label="E-Mail senden">gp@atzengold.net</a>
+                      <a href="mailto:info@atzengold.net" aria-label="E-Mail senden">info@atzengold.net</a>
                     </p>
                   </div>
                 </div>

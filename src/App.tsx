@@ -617,42 +617,42 @@ export default function App() {
               </a>
             </div>
             
-            {/* Soft Stats - styled as a collage of overlapping hand-pasted stickers */}
+            {/* Soft Stats - styled as a collage of overlapping U-Bahn signs/stickers */}
             <div className="flex flex-wrap gap-4 sm:gap-6 mt-12 pt-8 border-t border-dashed border-ink/20 dark:border-canvas/20 w-full select-none">
               
-              {/* Sticker 1: ABV (Gold Sticker) */}
+              {/* Sticker 1: ABV (U-Bahn Blue Sticker) */}
               <motion.div 
-                initial={{ opacity: 0, scale: 1.5, rotate: -15, y: -15 }}
+                initial={{ opacity: 0, scale: 1.4, rotate: -15, y: -20 }}
                 animate={{ opacity: 1, scale: 1, rotate: -3, y: 0 }}
                 whileHover={{ scale: 1.05, rotate: -1, zIndex: 10 }}
                 whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.5 }}
-                className="bg-accent text-on-accent px-5 py-3.5 shadow-md border-4 border-ink rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
+                transition={{ type: "spring", stiffness: 500, damping: 25, delay: 0.5 }}
+                className="bg-[#0033A0] text-white px-5 py-3.5 shadow-md border-4 border-white rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
               >
-                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight">5.2%</span>
-                <span className="text-[9px] font-mono font-bold tracking-widest opacity-75 mt-2 uppercase leading-none">ABV SPEC //</span>
+                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight text-white">5.2%</span>
+                <span className="text-[9px] font-mono font-bold tracking-widest text-white/90 mt-2 uppercase leading-none">ABV SPEC //</span>
               </motion.div>
 
-              {/* Sticker 2: Unfiltered (Ink Black Sticker with Gold Border) */}
+              {/* Sticker 2: Unfiltered (U-Bahn Blue Sticker) */}
               <motion.div 
-                initial={{ opacity: 0, scale: 1.5, rotate: 15, y: -15 }}
+                initial={{ opacity: 0, scale: 1.4, rotate: 15, y: -20 }}
                 animate={{ opacity: 1, scale: 1, rotate: 2, y: 0 }}
                 whileHover={{ scale: 1.05, rotate: 4, zIndex: 10 }}
                 whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.65 }}
-                className="bg-ink text-canvas px-5 py-3.5 shadow-md border-4 border-accent rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
+                transition={{ type: "spring", stiffness: 500, damping: 25, delay: 0.65 }}
+                className="bg-[#0033A0] text-white px-5 py-3.5 shadow-md border-4 border-white rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
               >
-                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight">100%</span>
-                <span className="text-[9px] font-mono font-bold tracking-widest text-accent uppercase mt-2 leading-none">UNFILTERED</span>
+                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight text-white">100%</span>
+                <span className="text-[9px] font-mono font-bold tracking-widest text-white/90 mt-2 uppercase leading-none">UNFILTERED</span>
               </motion.div>
 
               {/* Sticker 3: Cuckoo Brewed (U-Bahn Blue Sticker) */}
               <motion.div 
-                initial={{ opacity: 0, scale: 1.5, rotate: -12, y: -15 }}
+                initial={{ opacity: 0, scale: 1.4, rotate: -12, y: -20 }}
                 animate={{ opacity: 1, scale: 1, rotate: -1, y: 0 }}
                 whileHover={{ scale: 1.05, rotate: 1, zIndex: 10 }}
                 whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.8 }}
+                transition={{ type: "spring", stiffness: 500, damping: 25, delay: 0.8 }}
                 className="bg-[#0033A0] text-white px-5 py-3.5 shadow-md border-4 border-white rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
               >
                 <span className="text-2xl font-extrabold font-sans leading-none tracking-tight text-white">Cuckoo</span>
@@ -739,12 +739,25 @@ export default function App() {
             </div>
 
             <div className="space-y-1 text-center lg:text-left">
-              <p className="text-sm text-zinc-500">
+              <p className="text-sm text-zinc-505">
                 © {new Date().getFullYear()} Atzengold GbR. {lang === 'en' ? 'Unfiltered beer values.' : 'Naturtrübe Kellerbier-Kultur für beste Atzen.'}
               </p>
               <p className="text-xs text-zinc-650 font-mono">
                 Fürth Atzenhof (Bavaria) & Berlin Kreuzberg
               </p>
+              <div className="text-[11px] text-zinc-600 font-mono pt-2.5 flex flex-wrap justify-center lg:justify-start items-center gap-x-3 gap-y-1">
+                <span>
+                  E-Mail: <a href="mailto:info@atzengold.net" className="hover:text-accent underline transition-colors">info@atzengold.net</a>
+                </span>
+                <span className="text-zinc-800">|</span>
+                <span>
+                  Tel: <a href="tel:+4917662345740" className="hover:text-accent underline transition-colors">+49 (0) 176 623 457 40</a>
+                </span>
+                <span className="text-zinc-800">|</span>
+                <span>
+                  Adresse: <span className="text-zinc-650">Atzenhofer Str. 76, 90768 Fürth (Atzenhof)</span>
+                </span>
+              </div>
             </div>
             
             <div className="flex flex-wrap justify-center lg:justify-start items-center gap-2.5 pt-1 text-[11px] font-mono text-zinc-600">

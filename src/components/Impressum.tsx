@@ -285,12 +285,12 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                     <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">
                       {isEn ? 'Registered Office Address' : 'Ladungsfähige Anschrift'}
                     </p>
-                    <p className="text-brand-dark-900 select-all">Nürnberger Str. 97, 90762 Fürth, Germany</p>
+                    <p className="text-brand-dark-900 select-all">Atzenhofer Str. 76, 90768 Fürth (Atzenhof), Germany</p>
                     <p className="text-xs text-brand-dark-600 mt-1">
                       {isEn ? 'Bavaria (Atzenhof region)' : 'Mittelfranken (Regierungsbezirk Atzenhof)'}
                     </p>
                     <button 
-                      onClick={() => copyToClipboard('Nürnberger Str. 97, 90762 Fürth', 'address')}
+                      onClick={() => copyToClipboard('Atzenhofer Str. 76, 90768 Fürth (Atzenhof)', 'address')}
                       className="absolute right-3 top-3 opacity-0 group-hover:opacity-100 transition-opacity p-1 text-brand-dark-700 hover:text-brand-primary-500 cursor-pointer"
                       title={isEn ? 'Copy' : 'Kopieren'}
                     >
@@ -328,18 +328,18 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                     <Phone className="h-5 w-5 text-brand-dark-700 group-hover:text-brand-primary-500 shrink-0" />
                     <div className="font-mono text-sm leading-tight">
                       <p className="text-[10px] text-brand-dark-700 uppercase tracking-widest font-bold">Telefon (Direct Line)</p>
-                      <p className="text-brand-dark-900 group-hover:text-brand-dark-900 font-bold select-all mt-1">+49 176 6 2345 740</p>
+                      <p className="text-brand-dark-900 group-hover:text-brand-dark-900 font-bold select-all mt-1">+49 (0) 176 623 457 40</p>
                     </div>
                   </a>
 
                   <a 
-                    href="mailto:gp@atzengold.net" 
+                    href="mailto:info@atzengold.net" 
                     className="flex items-center gap-4 bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 hover:border-brand-primary-500/30 hover:bg-zinc-900/10 transition-all group cursor-pointer focus:outline-none focus:ring-1 focus:ring-amber-500"
                   >
                     <Mail className="h-5 w-5 text-brand-dark-700 group-hover:text-brand-primary-500 shrink-0" />
                     <div className="font-mono text-sm leading-tight truncate w-full">
                       <p className="text-[10px] text-brand-dark-700 uppercase tracking-widest font-bold">Elektronische Post (E-Mail)</p>
-                      <p className="text-brand-dark-900 group-hover:text-brand-dark-900 font-bold select-all mt-1 truncate">gp@atzengold.net</p>
+                      <p className="text-brand-dark-900 group-hover:text-brand-dark-900 font-bold select-all mt-1 truncate">info@atzengold.net</p>
                     </div>
                   </a>
                 </div>
@@ -407,10 +407,10 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                     {isEn ? 'Editor-in-Chief / Content Officer' : 'Verantwortliche Person'}
                   </p>
                   <p className="text-brand-dark-900 font-bold select-all">Gabriel Platt</p>
-                  <p className="text-brand-dark-800 select-all">Nürnberger Str. 97, 90762 Fürth</p>
+                  <p className="text-brand-dark-800 select-all">Atzenhofer Str. 76, 90768 Fürth (Atzenhof)</p>
                   
                   <button 
-                    onClick={() => copyToClipboard('Gabriel Platt, Nürnberger Str. 97, 90762 Fürth', 'responsible')}
+                    onClick={() => copyToClipboard('Gabriel Platt, Atzenhofer Str. 76, 90768 Fürth (Atzenhof)', 'responsible')}
                     className="absolute right-3 top-3 opacity-0 group-hover:opacity-100 transition-opacity p-1 text-brand-dark-700 hover:text-brand-primary-500 cursor-pointer"
                     title={isEn ? 'Copy' : 'Kopieren'}
                   >
