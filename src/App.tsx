@@ -248,7 +248,7 @@ export default function App() {
                 className="w-8 h-6 sm:w-12 sm:h-9 md:w-15 md:h-11 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
               />
             </div>
-            <span className="text-2xl sm:text-4xl md:text-5xl font-handwritten text-zinc-500 dark:text-zinc-400 leading-none mt-2 group-hover:text-magenta transition-colors">
+            <span className="text-2xl sm:text-3xl font-handwritten text-zinc-500 dark:text-zinc-400 leading-none mt-1 group-hover:text-magenta transition-colors">
               Franken x Berlin
             </span>
           </a>
@@ -403,16 +403,20 @@ export default function App() {
               {/* Top: Art Branding & Badge */}
               <div className="relative z-10 space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-3xl font-extrabold italic tracking-tighter text-primary font-sans">
-                    ATZENGOLD
+                  <span className="text-4xl font-handwritten text-primary font-bold tracking-normal leading-none">
+                    Atzengold
                   </span>
                   <span className="text-[10px] font-mono border border-amber-500/20 px-2 py-0.5 rounded text-amber-500 bg-amber-500/5 select-none uppercase font-bold tracking-wider">
                     HELL
                   </span>
                 </div>
-                <div className="inline-flex items-center gap-1.5 bg-ink text-canvas font-mono text-[10px] uppercase px-3 py-1 skew-x-3">
-                  <span>Naturtrübe Kultur //</span>
-                  <span className="font-handwritten text-2xl sm:text-3xl md:text-4xl normal-case tracking-normal text-accent font-bold">Franken x Berlin</span>
+                <div className="flex flex-col items-start gap-1">
+                  <div className="inline-block bg-ink text-canvas font-display text-sm px-3 py-1 skew-x-3 leading-none">
+                    Naturtrübe Kultur //
+                  </div>
+                  <div className="font-handwritten text-2xl sm:text-3xl normal-case tracking-normal text-accent font-bold mt-1">
+                    Franken x Berlin
+                  </div>
                 </div>
               </div>
 
@@ -590,12 +594,12 @@ export default function App() {
           
           <div className="flex flex-col items-start pt-12 lg:pt-0">
             <div className="flex items-center gap-3 mb-8 animate-ink-reveal" style={{ animationDelay: '0.1s' }}>
-              <span className="bg-ink text-canvas font-mono text-xs uppercase px-4 py-2" style={{ clipPath: 'polygon(0 0, 100% 0%, 95% 100%, 0% 100%)' }}>
+              <span className="bg-ink text-canvas font-display text-lg px-5 py-1.5 leading-none" style={{ clipPath: 'polygon(0 0, 100% 0%, 95% 100%, 0% 100%)' }}>
                 {lang === 'en' ? 'Unfiltered Heritage' : 'Naturtrübe Kultur'}
               </span>
             </div>
 
-            <h1 className="text-display-xxl text-ink dark:text-canvas leading-none mb-6 animate-flutter" style={{ animationDelay: '0.2s' }}>
+            <h1 className="font-handwritten text-[3.8rem] sm:text-[5.5rem] md:text-[7rem] text-ink dark:text-canvas leading-[0.95] mb-6 animate-flutter normal-case tracking-normal" style={{ textShadow: theme === 'dark' ? '1px 1px 0px oklch(0.96 0.02 90.0 / 0.2)' : '1px 1px 0px oklch(0.15 0.01 150.0 / 0.3)', animationDelay: '0.2s' }}>
               Atzen<span className="text-accent animate-misregistration">gold</span>
             </h1>
 
@@ -702,7 +706,7 @@ export default function App() {
                   className="w-8 h-6 sm:w-12 sm:h-9 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
                 />
               </div>
-              <span className="text-2xl sm:text-4xl md:text-5xl font-handwritten text-zinc-450 leading-none mt-3 bg-amber-500/10 px-4 py-1.5 rounded border border-amber-500/20 animate-pulse">
+              <span className="text-2xl sm:text-3xl font-handwritten text-zinc-450 leading-none mt-2 bg-amber-500/10 px-4 py-1.5 rounded border border-amber-500/20 animate-pulse">
                 Franken x Berlin
               </span>
             </div>

@@ -110,6 +110,9 @@ typography:
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "-0.39px"
+  handwritten:
+    fontFamily: "'Nerko One', cursive"
+    description: "Marker font used sparingly for signatures and raw brand marks (e.g. 'Atzengold', 'Franken x Berlin')."
 
 rounded:
   xs: 4px   # Subtle softening
@@ -187,9 +190,10 @@ The digital expression translates this into a screen-print / gig-poster / tattoo
 
 ## Typography
 
-- **Display:** `UnifrakturMaguntia`. The label typeface. Used for imposing headlines only. Fluid scaling via `clamp()`. Subtle text-shadow for depth, not blunt 2px offset.
+- **Display:** `UnifrakturMaguntia`. The label typeface. Used for imposing headlines, key category tags (e.g. "Naturtrübe Kultur"), and historical identifiers. Subtle text-shadow for depth, not blunt 2px offset.
 - **Body & Subheads:** `Space Grotesk`. Matches the blocky "HELL" stencil on the label. Uppercase is SELECTIVE (CTAs, spec labels), not forced on all headings.
 - **Technical/Specs:** `JetBrains Mono`. For ABV, coordinates, raw data.
+- **Handwritten / Marker:** `Nerko One`. Used sparingly for handwritten signatures, specific taglines (`Franken x Berlin`), and bold brand marks (`Atzengold` hero & menu titles) to create a street-level, raw, hand-painted texture that offsets the historic blackletter. Script fonts must never be all-caps or tracked wide.
 
 ## Surfaces & Containers
 
