@@ -248,7 +248,7 @@ export default function App() {
                 className="w-8 h-6 sm:w-12 sm:h-9 md:w-15 md:h-11 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
               />
             </div>
-            <span className="text-[9px] sm:text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-widest leading-none mt-2 group-hover:text-magenta transition-colors">
+            <span className="text-sm sm:text-base font-handwritten text-zinc-500 dark:text-zinc-400 leading-none mt-1 group-hover:text-magenta transition-colors">
               Franken x Berlin
             </span>
           </a>
@@ -410,8 +410,9 @@ export default function App() {
                     HELL
                   </span>
                 </div>
-                <div className="inline-block bg-ink text-canvas font-mono text-[10px] uppercase px-3 py-1 skew-x-3">
-                  Naturtrübe Kultur // Franken x Berlin
+                <div className="inline-flex items-center gap-1.5 bg-ink text-canvas font-mono text-[10px] uppercase px-3 py-1 skew-x-3">
+                  <span>Naturtrübe Kultur //</span>
+                  <span className="font-handwritten text-sm normal-case tracking-normal text-accent font-bold">Franken x Berlin</span>
                 </div>
               </div>
 
@@ -701,7 +702,7 @@ export default function App() {
                   className="w-8 h-6 sm:w-12 sm:h-9 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
                 />
               </div>
-              <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest leading-none mt-2.5 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 animate-pulse">
+              <span className="text-sm sm:text-base font-handwritten text-zinc-450 leading-none mt-2 bg-amber-500/10 px-3 py-1 rounded border border-amber-500/20 animate-pulse">
                 Franken x Berlin
               </span>
             </div>
