@@ -123,7 +123,9 @@ export default function App() {
     const root = window.document.documentElement;
     if (theme === 'light') {
       root.classList.add('light');
+      root.classList.remove('dark');
     } else {
+      root.classList.add('dark');
       root.classList.remove('light');
     }
   }, [theme]);
@@ -257,7 +259,7 @@ export default function App() {
             <button
               id="theme-toggle-desktop"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
+              className="text-zinc-900 dark:text-white hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
               style={{ background: 'none', border: 'none', padding: 0 }}
               title={theme === 'dark' ? 'Wechseln zu Kontrast-Lichtmodus' : 'Wechseln zu Dunkelmodus'}
             >
@@ -332,7 +334,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
+              className="text-zinc-900 dark:text-white hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
               style={{ background: 'none', border: 'none', padding: 0 }}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -344,7 +346,7 @@ export default function App() {
             <button
               id="theme-toggle-mobile"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
+              className="text-zinc-900 dark:text-white hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
               style={{ background: 'none', border: 'none', padding: 0 }}
               title="Wechseln zu Kontrast-Lichtmodus"
             >
@@ -368,7 +370,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
+              className="text-zinc-900 dark:text-white hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
               style={{ background: 'none', border: 'none', padding: 0 }}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
