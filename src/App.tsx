@@ -229,21 +229,21 @@ export default function App() {
             <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3">
               {/* Left Gold Bar Pile Motif */}
               <GoldBarsSVG 
-                className="w-7 h-5 sm:w-11 sm:h-8 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1_/_0.15)]"
+                className="w-7 h-5 sm:w-11 sm:h-8 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
               />
 
               {/* Main GIF Logo - Prominent, wider header layout */}
               <img 
                 src="https://static.wixstatic.com/media/f8d233_2bc00a5305a64a5da3d407506a80df3c~mv2.gif" 
                 alt="Atzengold Logo" 
-                className="h-11 sm:h-14 w-auto object-contain filter drop-shadow-[0_0_10px_oklch(0.77_0.155_81.1_/_0.35)] transition-transform duration-200 group-hover:scale-[1.02]"
+                className="h-11 sm:h-14 w-auto object-contain filter drop-shadow-[0_0_10px_oklch(0.77_0.155_81.1/0.35)] transition-transform duration-200 group-hover:scale-[1.02]"
                 referrerPolicy="no-referrer"
               />
 
               {/* Right Gold Bar Pile Motif */}
               <GoldBarsSVG 
                 mirrored={true}
-                className="w-7 h-5 sm:w-11 sm:h-8 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1_/_0.15)]"
+                className="w-7 h-5 sm:w-11 sm:h-8 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
               />
             </div>
             <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest leading-none mt-1.5 group-hover:text-magenta transition-colors">
@@ -577,12 +577,12 @@ export default function App() {
       </AnimatePresence>
 
       {/* 3. Hero Visual Canvas Showcase Area */}
-      <section className="relative min-h-[100vh] pt-28 pb-20 overflow-hidden flex items-center">
+      <section className="relative min-h-screen pt-28 pb-20 overflow-hidden flex items-center">
         {/* Swirling sunburst centered on logo */}
         <SunburstBg animated={true} className="hero-sunburst" />
 
         {/* Soft edge-softening overlay at section level */}
-        <div className="absolute inset-0 bg-gradient-to-t from-canvas via-transparent to-canvas opacity-65 pointer-events-none z-0"></div>
+        <div className="absolute inset-0 bg-linear-to-t from-canvas via-transparent to-canvas opacity-65 pointer-events-none z-0"></div>
         
         {/* Gritty urban texture overlay */}
         <div className="absolute inset-0 z-0 opacity-40 mix-blend-multiply dark:mix-blend-screen pointer-events-none">
@@ -688,21 +688,21 @@ export default function App() {
               <div className="flex items-center gap-1.5 sm:gap-3">
                 {/* Left Gold Bar Pile Motif */}
                 <GoldBarsSVG 
-                  className="w-8 h-6 sm:w-12 sm:h-9 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1_/_0.15)]"
+                  className="w-8 h-6 sm:w-12 sm:h-9 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
                 />
 
                 {/* Main GIF Logo - prominent and wider */}
                 <img 
                   src="https://static.wixstatic.com/media/f8d233_2bc00a5305a64a5da3d407506a80df3c~mv2.gif" 
                   alt="Atzengold Logo" 
-                  className="h-13 md:h-16 w-auto object-contain filter drop-shadow-[0_0_10px_oklch(0.77_0.155_81.1_/_0.3)] transition-transform duration-200 group-hover:scale-[1.02]"
+                  className="h-13 md:h-16 w-auto object-contain filter drop-shadow-[0_0_10px_oklch(0.77_0.155_81.1/0.3)] transition-transform duration-200 group-hover:scale-[1.02]"
                   referrerPolicy="no-referrer"
                 />
 
                 {/* Right Gold Bar Pile Motif */}
                 <GoldBarsSVG 
                   mirrored={true}
-                  className="w-8 h-6 sm:w-12 sm:h-9 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1_/_0.15)]"
+                  className="w-8 h-6 sm:w-12 sm:h-9 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
                 />
               </div>
               <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest leading-none mt-2.5 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 animate-pulse">

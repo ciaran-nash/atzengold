@@ -252,7 +252,7 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
                       className="bg-brand-light-100 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold transition-transform duration-300 shadow-sm"
                       style={{ transform: marketing ? 'translateX(24px)' : 'translateX(0px)' }}
                     >
-                      {marketing ? <Check className="h-2.5 w-2.5 text-brand-dark-900 stroke-[3]" /> : <X className="h-2.5 w-2.5 text-brand-dark-500 stroke-[3]" />}
+                      {marketing ? <Check className="h-2.5 w-2.5 text-brand-dark-900 stroke-3" /> : <X className="h-2.5 w-2.5 text-brand-dark-500 stroke-3" />}
                     </div>
                   </button>
                 </div>
@@ -270,7 +270,7 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
                       className="bg-brand-light-100 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold transition-transform duration-300 shadow-sm"
                       style={{ transform: functional ? 'translateX(24px)' : 'translateX(0px)' }}
                     >
-                      {functional ? <Check className="h-2.5 w-2.5 text-brand-dark-900 stroke-[3]" /> : <X className="h-2.5 w-2.5 text-brand-dark-500 stroke-[3]" />}
+                      {functional ? <Check className="h-2.5 w-2.5 text-brand-dark-900 stroke-3" /> : <X className="h-2.5 w-2.5 text-brand-dark-500 stroke-3" />}
                     </div>
                   </button>
                 </div>
@@ -280,7 +280,7 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
                   <span className="text-sm font-bold text-brand-dark-400 uppercase tracking-wide">{activeT.essential}</span>
                   <div className="w-12 h-6 rounded-full bg-brand-dark-200 flex items-center p-1 relative cursor-not-allowed opacity-80 shadow-inner">
                     <div className="bg-brand-light-100 w-4 h-4 rounded-full flex items-center justify-center translate-x-[24px] shadow-sm">
-                      <Check className="h-2.5 w-2.5 text-emerald-600 stroke-[3]" />
+                      <Check className="h-2.5 w-2.5 text-emerald-600 stroke-3" />
                     </div>
                   </div>
                 </div>
