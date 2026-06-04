@@ -248,9 +248,6 @@ export default function App() {
                 className="w-8 h-6 sm:w-12 sm:h-9 md:w-15 md:h-11 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
               />
             </div>
-            <span className="text-2xl sm:text-3xl font-handwritten text-zinc-500 dark:text-zinc-400 leading-none mt-1 group-hover:text-magenta transition-colors">
-              Franken x Berlin
-            </span>
           </a>
 
           {/* Right Header actions (Language switch + Quick cta + Hamburger menu) */}
