@@ -578,7 +578,7 @@ export default function App() {
         <SunburstBg animated={true} className="hero-sunburst" />
 
         {/* Soft edge-softening overlay at section level */}
-        <div className="absolute inset-0 bg-linear-to-t from-canvas via-transparent to-canvas opacity-65 pointer-events-none z-0"></div>
+        <div className="absolute inset-0 bg-linear-to-t from-canvas via-transparent to-canvas dark:from-primary-deep dark:to-primary-deep opacity-65 pointer-events-none z-0"></div>
         
         {/* Gritty urban texture overlay */}
         <div className="absolute inset-0 z-0 opacity-40 mix-blend-multiply dark:mix-blend-screen pointer-events-none">
