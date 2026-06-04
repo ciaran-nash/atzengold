@@ -599,8 +599,8 @@ export default function App() {
               </span>
             </div>
 
-            <h1 className="font-handwritten text-[3.8rem] sm:text-[5.5rem] md:text-[7rem] text-ink dark:text-canvas leading-[0.95] mb-6 animate-flutter normal-case tracking-normal" style={{ textShadow: theme === 'dark' ? '1px 1px 0px oklch(0.96 0.02 90.0 / 0.2)' : '1px 1px 0px oklch(0.15 0.01 150.0 / 0.3)', animationDelay: '0.2s' }}>
-              Atzen<span className="text-accent animate-misregistration">gold</span>
+            <h1 className="font-handwritten text-[2.5rem] sm:text-[4rem] md:text-[5.2rem] text-ink dark:text-canvas leading-[1.05] mb-6 animate-flutter normal-case tracking-normal" style={{ textShadow: theme === 'dark' ? '1px 1px 0px oklch(0.96 0.02 90.0 / 0.2)' : '1px 1px 0px oklch(0.15 0.01 150.0 / 0.3)', animationDelay: '0.2s' }}>
+              Atzen<span className="text-accent animate-misregistration">gold</span> Kellerbier {lang === 'en' ? 'Culture' : 'Kultur'}
             </h1>
 
             <p className="text-body-lg text-ink-secondary dark:text-zinc-300 max-w-lg mb-10 animate-ink-reveal" style={{ animationDelay: '0.3s' }}>
