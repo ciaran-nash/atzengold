@@ -221,53 +221,50 @@ export default function App() {
       )}
 
       {/* 2. Main Navigation Bar */}
-      <header className="fixed top-0 left-0 right-0 z-40 bg-canvas/80 backdrop-blur-md transition-all duration-300 dark:bg-primary-deep/80">
-        <div className="max-w-7xl mx-auto w-full h-16 sm:h-20 flex items-center justify-between px-4 sm:px-8">
+      <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+        <div className="max-w-7xl mx-auto w-full h-16 sm:h-20 flex items-center px-4 sm:px-8 relative">
           
-          {/* Brand Logo Banner */}
-          <a href="#" className="flex flex-col items-center justify-center group py-1 transition-all duration-200">
+          {/* Brand Logo Banner - breaks out of height and oversized on the left */}
+          <a href="#" className="absolute left-4 sm:left-8 top-2.5 sm:top-3 z-50 flex flex-col items-center justify-center group py-1 transition-all duration-200">
             <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3">
               {/* Left Gold Bar Pile Motif */}
               <GoldBarsSVG 
-                className="w-7 h-5 sm:w-11 sm:h-8 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
+                className="w-8 h-6 sm:w-12 sm:h-9 md:w-15 md:h-11 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
               />
 
-              {/* Main GIF Logo - Prominent, wider header layout */}
+              {/* Main GIF Logo - oversized to break out */}
               <img 
                 src="https://static.wixstatic.com/media/f8d233_2bc00a5305a64a5da3d407506a80df3c~mv2.gif" 
                 alt="Atzengold Logo" 
-                className="h-11 sm:h-14 w-auto object-contain filter drop-shadow-[0_0_10px_oklch(0.77_0.155_81.1/0.35)] transition-transform duration-200 group-hover:scale-[1.02]"
+                className="h-14 sm:h-20 md:h-26 w-auto object-contain filter drop-shadow-[0_0_10px_oklch(0.77_0.155_81.1/0.35)] transition-transform duration-200 group-hover:scale-[1.04]"
                 referrerPolicy="no-referrer"
               />
 
               {/* Right Gold Bar Pile Motif */}
               <GoldBarsSVG 
                 mirrored={true}
-                className="w-7 h-5 sm:w-11 sm:h-8 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
+                className="w-8 h-6 sm:w-12 sm:h-9 md:w-15 md:h-11 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1/0.15)]"
               />
             </div>
-            <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest leading-none mt-1.5 group-hover:text-magenta transition-colors">
+            <span className="text-[9px] sm:text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-widest leading-none mt-2 group-hover:text-magenta transition-colors">
               Franken x Berlin
             </span>
           </a>
 
           {/* Right Header actions (Language switch + Quick cta + Hamburger menu) */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-4 ml-auto">
             {/* Theme Switcher Toggle */}
             <button
               id="theme-toggle-desktop"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className={`cursor-pointer flex items-center justify-center rounded-lg border p-2.5 transition-all duration-150 whitespace-nowrap ${
-                theme === 'light'
-                  ? 'bg-white border-zinc-250 text-primary hover:bg-zinc-50 shadow-sm'
-                  : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white'
-              }`}
+              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
+              style={{ background: 'none', border: 'none', padding: 0 }}
               title={theme === 'dark' ? 'Wechseln zu Kontrast-Lichtmodus' : 'Wechseln zu Dunkelmodus'}
             >
               {theme === 'dark' ? (
-                <Sun className="h-4 w-4 text-amber-400" />
+                <Sun className="h-6 w-6" />
               ) : (
-                <Moon className="h-4 w-4 text-primary" />
+                <Moon className="h-6 w-6" />
               )}
             </button>
 
@@ -278,7 +275,7 @@ export default function App() {
                 aria-expanded={langDropdownOpen}
                 aria-haspopup="menu"
                 aria-label={`Language: ${lang === 'de' ? 'Deutsch' : lang === 'de-BY' ? 'Bayerisch' : 'English'}. Click to change.`}
-                className="cursor-pointer flex items-center gap-1.5 rounded-full border border-ink/20 bg-ink px-3 py-1.5 text-xs font-mono font-bold text-canvas hover:bg-ink-secondary hover:-translate-y-0.5 hover:shadow-lg transition-all whitespace-nowrap"
+                className="cursor-pointer flex items-center justify-center gap-1.5 rounded-full border border-ink/20 bg-ink px-4 h-10 text-xs font-mono font-bold text-canvas hover:bg-ink-secondary hover:-translate-y-0.5 hover:shadow-lg transition-all whitespace-nowrap"
               >
                 <Globe className="h-3.5 w-3.5 text-amber-400" />
                 <span>
@@ -324,7 +321,7 @@ export default function App() {
             
             <a
               href="#map-finder"
-              className="bg-accent text-on-accent px-5 py-2.5 rounded-full text-button-md hover:bg-accent-hover transition-colors inline-flex items-center gap-2 whitespace-nowrap"
+              className="bg-accent text-on-accent px-5 h-10 rounded-full text-button-md hover:bg-accent-hover transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
             >
               <Compass className="h-4 w-4" />
               {t.heroCtaFind}
@@ -335,7 +332,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0"
+              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
               style={{ background: 'none', border: 'none', padding: 0 }}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -343,21 +340,18 @@ export default function App() {
           </div>
 
           {/* Mobile responsive hamburger menu trigger */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-4 md:hidden ml-auto">
             <button
               id="theme-toggle-mobile"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className={`cursor-pointer flex items-center justify-center rounded-lg border p-1.5 transition-all duration-150 whitespace-nowrap ${
-                theme === 'light'
-                  ? 'bg-white border-zinc-250 text-primary shadow-sm'
-                  : 'bg-zinc-900 border-zinc-800 text-zinc-400'
-              }`}
+              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
+              style={{ background: 'none', border: 'none', padding: 0 }}
               title="Wechseln zu Kontrast-Lichtmodus"
             >
               {theme === 'dark' ? (
-                <Sun className="h-4 w-4 text-amber-400" />
+                <Sun className="h-6 w-6" />
               ) : (
-                <Moon className="h-4 w-4 text-primary" />
+                <Moon className="h-6 w-6" />
               )}
             </button>
 
@@ -374,7 +368,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0"
+              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0 flex items-center justify-center"
               style={{ background: 'none', border: 'none', padding: 0 }}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
