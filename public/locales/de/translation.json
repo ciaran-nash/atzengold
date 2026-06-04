@@ -1,0 +1,16 @@
+{
+  "common": {
+    "loading": "Lädt..."
+  },
+  "nav": {
+    "ourStory": "UNSERE GESCHICHTE",
+    "theBrew": "DAS BIER",
+    "locations": "STANDORTE",
+    "merch": "MERCH"
+  },
+  "hero": {
+    "title": "ATZENGOLD",
+    "subtitle": "FRÄNKISCHES BIER. BERLINER SEELE.",
+    "cta": "ENTDECKE DAS BIER"
+  }
+}

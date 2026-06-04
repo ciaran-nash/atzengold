@@ -1,0 +1,16 @@
+{
+  "common": {
+    "loading": "Loading..."
+  },
+  "nav": {
+    "ourStory": "OUR STORY",
+    "theBrew": "THE BREW",
+    "locations": "LOCATIONS",
+    "merch": "MERCH"
+  },
+  "hero": {
+    "title": "ATZENGOLD",
+    "subtitle": "FRANCONIAN BEER. BERLIN SOUL.",
+    "cta": "EXPLORE THE BREW"
+  }
+}

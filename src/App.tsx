@@ -1,0 +1,794 @@
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { 
+  Menu, 
+  X, 
+  Globe, 
+  Sparkles, 
+  Compass, 
+  History, 
+  ShoppingBag, 
+  Briefcase, 
+  Instagram, 
+  ShieldAlert,
+  Flame,
+  ArrowRight,
+  ChevronDown,
+  Sun,
+  Moon,
+  Youtube,
+  Mail
+} from 'lucide-react';
+import AgeGate from './components/AgeGate';
+import CookieBanner from './components/CookieBanner';
+import ThreeDMap from './components/ThreeDMap';
+import StoryAndBrew from './components/StoryAndBrew';
+import MerchShop from './components/MerchShop';
+import B2BPortal from './components/B2BPortal';
+import BrandHub from './components/BrandHub';
+import Datenschutz from './components/Datenschutz';
+import Impressum from './components/Impressum';
+import GoldBarsSVG from './components/GoldBarsSVG';
+import NotificationToast from './components/NotificationToast';
+import InstagramFeed from './components/InstagramFeed';
+import NewsletterSignup from './components/NewsletterSignup';
+import { SunburstBg } from './components/ornaments/SunburstBg';
+import { WheatDivider } from './components/ornaments/WheatDivider';
+import { translations } from './constants/translations';
+import { Language } from './types';
+
+// Custom Web Audio API synthesizer for the real-time notification chime
+function playNotificationChime() {
+  try {
+    const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    
+    // Low notification chime (dual oscillator harmony)
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+
+    osc1.connect(gainNode);
+    osc2.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    // Warm, rich bell-like frequencies (perfect for a premium beer clink/chime)
+    osc1.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+    osc2.frequency.setValueAtTime(880.00, audioCtx.currentTime); // A5
+
+    osc1.type = 'sine';
+    osc2.type = 'sine';
+
+    gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.65);
+
+    osc1.start();
+    osc2.start();
+    osc1.stop(audioCtx.currentTime + 0.7);
+    osc2.stop(audioCtx.currentTime + 0.7);
+  } catch (err) {
+    // Graceful fallback if block by browser policy or audio node failure
+    console.log('Audio chime played (muted by browser policy)');
+  }
+}
+
+export default function App() {
+  const [lang, setLang] = useState<Language>('de');
+  const [isVerified, setIsVerified] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
+  const [activeNotification, setActiveNotification] = useState<string | null>(null);
+  const [showCookieBanner, setShowCookieBanner] = useState(false);
+  const [showBrandHub, setShowBrandHub] = useState(false);
+  const [showDatenschutz, setShowDatenschutz] = useState(false);
+  const [showImpressum, setShowImpressum] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    return (localStorage.getItem('atzengold_theme') as 'dark' | 'light') || 'dark';
+  });
+
+  const langDropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close language dropdown on click outside or Escape
+  useEffect(() => {
+    if (!langDropdownOpen) return;
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (langDropdownRef.current && !langDropdownRef.current.contains(e.target as Node)) {
+        setLangDropdownOpen(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLangDropdownOpen(false);
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [langDropdownOpen]);
+
+  // Close mobile drawer on Escape
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    localStorage.setItem('atzengold_theme', theme);
+    const root = window.document.documentElement;
+    if (theme === 'light') {
+      root.classList.add('light');
+    } else {
+      root.classList.remove('light');
+    }
+  }, [theme]);
+
+  const t = translations[lang] || translations.de;
+
+  useEffect(() => {
+    // Show banner on initial visit if not consented
+    const stored = localStorage.getItem('atzold_cookie_consent_v1');
+    if (!stored) {
+      const timer = setTimeout(() => {
+        setShowCookieBanner(true);
+      }, 800);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  // Auto-dismiss push notification alerts after 7 seconds
+  useEffect(() => {
+    if (activeNotification) {
+      const timer = setTimeout(() => {
+        setActiveNotification(null);
+      }, 7500);
+      return () => clearTimeout(timer);
+    }
+  }, [activeNotification]);
+
+  // Hook up restocking trigger notifier
+  const handleTriggerNotification = (message: string) => {
+    setActiveNotification(message);
+    playNotificationChime();
+  };
+
+  const handleLanguageSwitch = () => {
+    setLang(prev => {
+      if (prev === 'de') return 'de-BY';
+      if (prev === 'de-BY') return 'en';
+      return 'de';
+    });
+  };
+
+  // Skip verified status if bypassed in development
+  const handleVerified = () => {
+    setIsVerified(true);
+  };
+
+  return (
+    <div className={`min-h-screen font-sans scroll-smooth ${
+      theme === 'light' 
+        ? 'light' 
+        : 'dark'
+    }`}>
+      
+      {/* Global raw film-grain texture overlay */}
+      <div className="noise-overlay" />
+      
+      {/* 0. Cookie Consent Manager Banner Popup */}
+      <CookieBanner 
+        lang={lang} 
+        isOpen={showCookieBanner}
+        onClose={() => setShowCookieBanner(false)}
+        onConsentSaved={(consents) => {
+          console.log('Active cookie consents:', consents);
+        }} 
+        onTriggerNotification={handleTriggerNotification}
+        onShowPrivacy={() => setShowDatenschutz(true)}
+        onShowImpressum={() => setShowImpressum(true)}
+      />
+
+      {/* 0.5. Interactive Brand & Design Guidelines System Hub Overlay */}
+      <BrandHub 
+        lang={lang}
+        isOpen={showBrandHub}
+        onClose={() => setShowBrandHub(false)}
+        onTriggerNotification={handleTriggerNotification}
+      />
+
+      {/* 0.7. Fully Accessible Datenschutz Privacy Policy Overlay */}
+      <Datenschutz 
+        lang={lang}
+        isOpen={showDatenschutz}
+        onClose={() => setShowDatenschutz(false)}
+      />
+
+      {/* 0.8. Fully Accessible Impressum Legal Disclosure Overlay */}
+      <Impressum 
+        lang={lang}
+        isOpen={showImpressum}
+        onClose={() => setShowImpressum(false)}
+      />
+      
+      {/* 1. On-Brand Age Gate popup check */}
+      {!isVerified && (
+        <AgeGate lang={lang} onVerified={handleVerified} />
+      )}
+
+      {/* 2. Main Navigation Bar */}
+      <header className="fixed top-0 left-0 right-0 z-40 bg-canvas/80 backdrop-blur-md transition-all duration-300 dark:bg-primary-deep/80">
+        <div className="max-w-7xl mx-auto w-full h-16 sm:h-20 flex items-center justify-between px-4 sm:px-8">
+          
+          {/* Brand Logo Banner */}
+          <a href="#" className="flex flex-col items-center justify-center group py-1 transition-all duration-200">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3">
+              {/* Left Gold Bar Pile Motif */}
+              <GoldBarsSVG 
+                className="w-7 h-5 sm:w-11 sm:h-8 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1_/_0.15)]"
+              />
+
+              {/* Main GIF Logo - Prominent, wider header layout */}
+              <img 
+                src="https://static.wixstatic.com/media/f8d233_2bc00a5305a64a5da3d407506a80df3c~mv2.gif" 
+                alt="Atzengold Logo" 
+                className="h-11 sm:h-14 w-auto object-contain filter drop-shadow-[0_0_10px_oklch(0.77_0.155_81.1_/_0.35)] transition-transform duration-200 group-hover:scale-[1.02]"
+                referrerPolicy="no-referrer"
+              />
+
+              {/* Right Gold Bar Pile Motif */}
+              <GoldBarsSVG 
+                mirrored={true}
+                className="w-7 h-5 sm:w-11 sm:h-8 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1_/_0.15)]"
+              />
+            </div>
+            <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest leading-none mt-1.5 group-hover:text-magenta transition-colors">
+              Franken x Berlin
+            </span>
+          </a>
+
+          {/* Right Header actions (Language switch + Quick cta + Hamburger menu) */}
+          <div className="hidden md:flex items-center gap-4">
+            {/* Theme Switcher Toggle */}
+            <button
+              id="theme-toggle-desktop"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              className={`cursor-pointer flex items-center justify-center rounded-lg border p-2.5 transition-all duration-150 whitespace-nowrap ${
+                theme === 'light'
+                  ? 'bg-white border-zinc-250 text-primary hover:bg-zinc-50 shadow-sm'
+                  : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white'
+              }`}
+              title={theme === 'dark' ? 'Wechseln zu Kontrast-Lichtmodus' : 'Wechseln zu Dunkelmodus'}
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4 text-amber-400" />
+              ) : (
+                <Moon className="h-4 w-4 text-primary" />
+              )}
+            </button>
+
+            <div className="relative" ref={langDropdownRef}>
+              <button
+                id="lang-switcher-dropdown"
+                onClick={() => setLangDropdownOpen(prev => !prev)}
+                aria-expanded={langDropdownOpen}
+                aria-haspopup="menu"
+                aria-label={`Language: ${lang === 'de' ? 'Deutsch' : lang === 'de-BY' ? 'Bayerisch' : 'English'}. Click to change.`}
+                className="cursor-pointer flex items-center gap-1.5 rounded-full border border-ink/20 bg-ink px-3 py-1.5 text-xs font-mono font-bold text-canvas hover:bg-ink-secondary hover:-translate-y-0.5 hover:shadow-lg transition-all whitespace-nowrap"
+              >
+                <Globe className="h-3.5 w-3.5 text-amber-400" />
+                <span>
+                  {lang === 'de' ? 'DE (Deutsch)' : lang === 'de-BY' ? 'DE-BY (Bayerisch)' : 'EN (English)'}
+                </span>
+                <ChevronDown className={`h-3 w-3 text-zinc-500 transition-transform duration-150 ${langDropdownOpen ? 'rotate-180 text-white' : ''}`} />
+              </button>
+              
+              {/* Accessible dropdown menu */}
+              {langDropdownOpen && (
+                <div
+                  role="menu"
+                  aria-label="Select language"
+                  className="absolute right-0 mt-2 w-48 rounded-xl bg-canvas border border-ink/20 shadow-lg z-50 p-1 animate-stamp text-ink"
+                >
+                  <button
+                    role="menuitem"
+                    onClick={() => { setLang('de'); setLangDropdownOpen(false); }}
+                    className={`w-full text-left px-3 py-1.5 text-[11px] font-mono rounded hover:bg-zinc-900 transition-colors flex items-center justify-between focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none whitespace-nowrap ${lang === 'de' ? 'text-amber-400 bg-zinc-900 font-bold' : 'text-zinc-400 hover:text-white'}`}
+                  >
+                    <span>Deutsch (Standard)</span>
+                    {lang === 'de' && <span className="text-[10px]" aria-hidden="true">●</span>}
+                  </button>
+                  <button
+                    role="menuitem"
+                    onClick={() => { setLang('de-BY'); setLangDropdownOpen(false); }}
+                    className={`w-full text-left px-3 py-1.5 text-[11px] font-mono rounded hover:bg-zinc-900 transition-colors flex items-center justify-between focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none whitespace-nowrap ${lang === 'de-BY' ? 'text-amber-400 bg-zinc-900 font-bold' : 'text-zinc-400 hover:text-white'}`}
+                  >
+                    <span>Bayerisch / Fränkisch</span>
+                    {lang === 'de-BY' && <span className="text-[10px]" aria-hidden="true">●</span>}
+                  </button>
+                  <button
+                    role="menuitem"
+                    onClick={() => { setLang('en'); setLangDropdownOpen(false); }}
+                    className={`w-full text-left px-3 py-1.5 text-[11px] font-mono rounded hover:bg-zinc-900 transition-colors flex items-center justify-between focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none whitespace-nowrap ${lang === 'en' ? 'text-amber-400 bg-zinc-900 font-bold' : 'text-zinc-400 hover:text-white'}`}
+                  >
+                    <span>English (Global)</span>
+                    {lang === 'en' && <span className="text-[10px]" aria-hidden="true">●</span>}
+                  </button>
+                </div>
+              )}
+            </div>
+            
+            <a
+              href="#map-finder"
+              className="bg-accent text-on-accent px-5 py-2.5 rounded-full text-button-md hover:bg-accent-hover transition-colors inline-flex items-center gap-2 whitespace-nowrap"
+            >
+              <Compass className="h-4 w-4" />
+              {t.heroCtaFind}
+            </a>
+
+            {/* Desktop Hamburger menu button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0"
+              style={{ background: 'none', border: 'none', padding: 0 }}
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+
+          {/* Mobile responsive hamburger menu trigger */}
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              id="theme-toggle-mobile"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              className={`cursor-pointer flex items-center justify-center rounded-lg border p-1.5 transition-all duration-150 whitespace-nowrap ${
+                theme === 'light'
+                  ? 'bg-white border-zinc-250 text-primary shadow-sm'
+                  : 'bg-zinc-900 border-zinc-800 text-zinc-400'
+              }`}
+              title="Wechseln zu Kontrast-Lichtmodus"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4 text-amber-400" />
+              ) : (
+                <Moon className="h-4 w-4 text-primary" />
+              )}
+            </button>
+
+            <button
+              onClick={handleLanguageSwitch}
+              className="cursor-pointer flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-mono font-bold text-zinc-400 uppercase whitespace-nowrap"
+              title="Tap to toggle between Standard DE, Bavarian BY, and EN"
+            >
+              <Globe className="h-3.5 w-3.5 text-amber-400" />
+              {lang === 'de-BY' ? 'BY' : lang.toUpperCase()}
+            </button>
+
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="text-zinc-900 dark:text-amber-50 hover:text-magenta dark:hover:text-accent transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none bg-transparent border-none p-0"
+              style={{ background: 'none', border: 'none', padding: 0 }}
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+
+        </div>
+
+      </header>
+
+      {/* Full Screen Menu Overlay acting as a canvas for art and narrative */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className={`fixed inset-0 z-50 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row ${
+              theme === 'light'
+                ? 'bg-brand-light-200 text-brand-dark-900'
+                : 'bg-zinc-950 text-amber-50'
+            }`}
+          >
+            {/* Left Panel: Graphic Art & Narrative Canvas (visible on lg screens, stacks on mobile) */}
+            <div className="relative w-full lg:w-[45%] h-auto lg:h-full p-8 sm:p-12 lg:p-16 flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-ink/10 bg-texture-paper min-h-[350px] lg:min-h-0">
+              {/* Slow spinning sunburst background inside the art canvas */}
+              <SunburstBg animated={true} className="opacity-[0.07] dark:opacity-[0.04] scale-150 pointer-events-none" />
+              
+              {/* Top: Art Branding & Badge */}
+              <div className="relative z-10 space-y-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-3xl font-extrabold italic tracking-tighter text-primary font-sans">
+                    ATZENGOLD
+                  </span>
+                  <span className="text-[10px] font-mono border border-amber-500/20 px-2 py-0.5 rounded text-amber-500 bg-amber-500/5 select-none uppercase font-bold tracking-wider">
+                    HELL
+                  </span>
+                </div>
+                <div className="inline-block bg-ink text-canvas font-mono text-[10px] uppercase px-3 py-1 skew-x-3">
+                  Naturtrübe Kultur // Franken x Berlin
+                </div>
+              </div>
+
+              {/* Middle: Poetry Narrative & Sketch */}
+              <div className="relative z-10 my-8 max-w-md">
+                <p className="font-heading uppercase italic text-lg sm:text-2xl font-black mb-3 tracking-tight">
+                  {lang === 'en' ? 'Unfiltered Heritage' : 'Das ehrliche Pavement-Bier'}
+                </p>
+                <p className="text-xs sm:text-sm font-medium leading-relaxed opacity-75 mb-6">
+                  {lang === 'en'
+                    ? 'Brewed with absolute respect. Shared over concrete. Atzengold is the unfiltered Franconian Kellerbier for best friends catching the first warm sunrays sitting on the pavement.'
+                    : lang === 'de-BY'
+                    ? 'Braut mit reinem Respekt. Getrunken aufm Pflaster. Atzengold is des unfiltrierte fränkische Kellerbier für echte Spezln, de wo den ersten warmen Sonnenstrahl auf der Bordsteinkanten genießen.'
+                    : 'Braut mit reinem Respekt. Getrunken auf dem Pflaster. Atzengold ist das unfiltrierte fränkische Kellerbier für beste Freunde, die den ersten warmen Sonnenstrahl auf der Bordsteinkante genießen.'}
+                </p>
+                
+                {/* Small decorative sketch/watermark */}
+                <div className="border-t border-dashed border-ink/20 pt-4 flex items-center gap-4 text-[10px] font-mono opacity-50 uppercase">
+                  <span>Code: AG-ST-998</span>
+                  <span>•</span>
+                  <span>Sude 14</span>
+                  <span>•</span>
+                  <span>Batch: Unfiltered</span>
+                </div>
+              </div>
+
+              {/* Bottom: Mini-Newsletter Block embedded in the canvas */}
+              <div className="relative z-10 border-t border-ink/10 pt-6">
+                <h4 className="font-mono text-xs uppercase tracking-wider font-bold mb-3 flex items-center gap-1.5">
+                  <Mail className="h-3.5 w-3.5 text-accent" />
+                  {lang === 'en' ? 'Join the corner list' : 'Pavement-Kanal abonnieren'}
+                </h4>
+                <form 
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const form = e.currentTarget;
+                    const emailInput = form.elements.namedItem('menu-email') as HTMLInputElement;
+                    if (emailInput && emailInput.value) {
+                      handleTriggerNotification(
+                        lang === 'en' 
+                          ? '✉️ Welcome to the corner crew! You have successfully subscribed.'
+                          : '✉️ Willkommen in der Pflaster-Crew! Erfolgreich abonniert.'
+                      );
+                      emailInput.value = '';
+                    }
+                  }}
+                  className="flex max-w-sm gap-2"
+                >
+                  <input 
+                    type="email" 
+                    name="menu-email"
+                    required
+                    placeholder="deine.mail@domain.de"
+                    className="flex-1 bg-transparent border-2 border-ink/20 rounded-xl px-4 py-2 text-xs font-mono focus:outline-none focus:border-accent transition-colors"
+                  />
+                  <button 
+                    type="submit"
+                    className="bg-brand-dark-900 text-brand-light-200 hover:bg-accent hover:text-brand-dark-900 rounded-xl px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {lang === 'en' ? 'JOIN' : 'ABO'}
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            {/* Right Panel: Immersive Navigation Links */}
+            <div className="w-full lg:w-[55%] min-h-[450px] lg:h-full p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative">
+              
+              {/* Top: Close Button */}
+              <div className="flex justify-end items-center absolute top-6 right-6 lg:top-10 lg:right-10 z-20">
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="p-3 rounded-full bg-ink text-canvas hover:scale-105 hover:bg-magenta transition-all duration-200 cursor-pointer shadow-lg flex items-center justify-center focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                >
+                  <X className="h-6 w-6" />
+                </button>
+              </div>
+
+              {/* Middle: Immersive Navigation Links (joyfully animated) */}
+              <div className="my-auto pt-12 lg:pt-0">
+                <motion.nav 
+                  initial="hidden"
+                  animate="visible"
+                  variants={{
+                    visible: {
+                      transition: {
+                        staggerChildren: 0.08
+                      }
+                    }
+                  }}
+                  className="flex flex-col gap-6 lg:gap-8"
+                >
+                  {[
+                    { href: "#story-narrative", label: t.navStory, desc: lang === 'en' ? 'Our Heritage' : 'Unsere Geschichte' },
+                    { href: "#utz-beer-profile", label: t.navBeer, desc: lang === 'en' ? 'Franconian Kellerbier' : 'Fränkisches Kellerbier' },
+                    { href: "#map-finder", label: t.navMap, desc: lang === 'en' ? 'Find Us Near You' : 'Späti & Kneipenfinder' },
+                    { href: "#merch-shop", label: t.navShop, desc: lang === 'en' ? 'Corner Goods' : 'Atzenmerch Shop' },
+                    { href: "#b2b-gastronomy", label: t.navB2b, desc: lang === 'en' ? 'Gastro & Retail' : 'Gastro & Handel Portal' },
+                    { href: "#instagram-feed", label: "Instagram", desc: lang === 'en' ? 'Corner Life' : 'Pavement Kultur' }
+                  ].map((link, idx) => (
+                    <motion.div
+                      key={idx}
+                      variants={{
+                        hidden: { y: 40, opacity: 0, rotate: -1 },
+                        visible: { y: 0, opacity: 1, rotate: 0, transition: { type: "spring", damping: 15 } }
+                      }}
+                    >
+                      <a
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="group inline-flex flex-col text-left focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                      >
+                        <span className="text-4xl sm:text-5.5xl font-black uppercase italic tracking-tighter transition-all duration-200 group-hover:text-accent group-hover:translate-x-3 group-hover:skew-x-3 inline-block whitespace-nowrap">
+                          {link.label}
+                        </span>
+                        <span className="text-[10px] font-mono tracking-widest uppercase opacity-40 group-hover:opacity-100 group-hover:text-magenta transition-all duration-200 mt-1 pl-1 whitespace-nowrap">
+                          // {link.desc}
+                        </span>
+                      </a>
+                    </motion.div>
+                  ))}
+                </motion.nav>
+              </div>
+
+              {/* Bottom: Social Media and Disclaimer links */}
+              <div className="border-t border-ink/10 pt-8 mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                {/* Social links */}
+                <div className="flex items-center gap-6">
+                  <a
+                    href="https://www.instagram.com/atzengold/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-bold hover:text-accent transition-colors whitespace-nowrap"
+                  >
+                    <Instagram className="h-4.5 w-4.5 text-magenta" />
+                    <span>Instagram</span>
+                  </a>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-bold hover:text-accent transition-colors whitespace-nowrap"
+                  >
+                    <Youtube className="h-4.5 w-4.5 text-accent" />
+                    <span>YouTube</span>
+                  </a>
+                </div>
+
+                {/* Footnote */}
+                <p className="text-[9px] font-mono uppercase tracking-wider opacity-50 italic max-w-xs leading-normal select-none">
+                  Kenner trinken verantwortungsvoll. Abgabe erst ab 16 Jahren.
+                </p>
+              </div>
+
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 3. Hero Visual Canvas Showcase Area */}
+      <section className="relative min-h-[100vh] pt-28 pb-20 overflow-hidden flex items-center">
+        {/* Swirling sunburst centered on logo */}
+        <SunburstBg animated={true} className="hero-sunburst" />
+
+        {/* Soft edge-softening overlay at section level */}
+        <div className="absolute inset-0 bg-gradient-to-t from-canvas via-transparent to-canvas opacity-65 pointer-events-none z-0"></div>
+        
+        {/* Gritty urban texture overlay */}
+        <div className="absolute inset-0 z-0 opacity-40 mix-blend-multiply dark:mix-blend-screen pointer-events-none">
+          <img src="/images/hero-bg.png" alt="" className="w-full h-full object-cover" />
+        </div>
+
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          <div className="flex flex-col items-start pt-12 lg:pt-0">
+            <div className="flex items-center gap-3 mb-8 animate-ink-reveal" style={{ animationDelay: '0.1s' }}>
+              <span className="bg-ink text-canvas font-mono text-xs uppercase px-4 py-2" style={{ clipPath: 'polygon(0 0, 100% 0%, 95% 100%, 0% 100%)' }}>
+                {lang === 'en' ? 'Unfiltered Heritage' : 'Naturtrübe Kultur'}
+              </span>
+            </div>
+
+            <h1 className="text-display-xxl text-ink dark:text-canvas leading-none mb-6 animate-flutter" style={{ animationDelay: '0.2s' }}>
+              Atzen<span className="text-accent animate-misregistration">gold</span>
+            </h1>
+
+            <p className="text-body-lg text-ink-secondary dark:text-zinc-300 max-w-lg mb-10 animate-ink-reveal" style={{ animationDelay: '0.3s' }}>
+              {t.heroSubtitle}
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center gap-6 animate-ink-reveal" style={{ animationDelay: '0.4s' }}>
+              <a
+                href="#map-finder"
+                className="group relative inline-flex items-center justify-center gap-3 bg-accent text-on-accent px-10 py-4 text-button-md transition-all hover:bg-accent-hover hover:-translate-y-1 shadow-md hover:shadow-xl whitespace-nowrap"
+                style={{ clipPath: 'polygon(5% 0, 100% 0%, 95% 100%, 0% 100%)' }}
+              >
+                <Compass className="h-5 w-5 group-hover:rotate-12 transition-transform" />
+                {t.heroCtaFind}
+              </a>
+            </div>
+            
+            {/* Soft Stats */}
+            <div className="flex gap-8 mt-12 pt-8 border-t border-hairline animate-ink-reveal" style={{ animationDelay: '0.5s' }}>
+              <div className="flex flex-col">
+                <span className="text-heading-md text-accent">5.2%</span>
+                <span className="text-caption text-ink-mute">ABV</span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-heading-md text-ink dark:text-canvas">100%</span>
+                <span className="text-caption text-ink-mute">UNFILTERED</span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-heading-md text-ink dark:text-canvas">CUCKOO</span>
+                <span className="text-caption text-ink-mute">BREWED</span>
+              </div>
+            </div>
+          </div>
+          
+          <div className="relative flex justify-center items-center lg:justify-end animate-ink-reveal" style={{ animationDelay: '0.3s' }}>
+            {/* The brewer character replacing the simple background watermark */}
+            <img 
+              src="/atzengold-logo.webp" 
+              alt="Atzengold Character" 
+              className="w-full max-w-[500px] h-auto object-contain filter drop-shadow-xl"
+            />
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* 4. Interactive Timeline Narrative Story & Ingredient Flavor breakdown */}
+      <StoryAndBrew lang={lang} />
+
+      {/* 5. Isometric Radar locator Map with Stocks & restock trigger notifications */}
+      <ThreeDMap 
+        lang={lang} 
+        onTriggerNotification={handleTriggerNotification} 
+      />
+
+      {/* 6. Merchandise Catalog & checkout modal flow */}
+      <MerchShop 
+        lang={lang} 
+        onAddCartFeedback={handleTriggerNotification} 
+      />
+
+      {/* 7. Frictionless Gastronomy & Retail Portal */}
+      <B2BPortal lang={lang} />
+
+      {/* 7.5. Dynamic Instagram Channel Feed Showcase Section */}
+      <InstagramFeed lang={lang} />
+
+      {/* 8. Active Push Notification banner popup overlays */}
+      {activeNotification && (
+        <NotificationToast 
+          message={activeNotification} 
+          lang={lang}
+          onClose={() => setActiveNotification(null)} 
+        />
+      )}
+
+      {/* 9. Site Footer */}
+      <footer className="bg-zinc-950 border-t border-zinc-900 py-16 px-4 md:px-8 relative overflow-hidden">
+        
+        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <div className="lg:col-span-7 space-y-4 flex flex-col items-center lg:items-start text-center lg:text-left">
+            {/* Logo image fully visible & tagline underneath it */}
+            <div className="flex flex-col items-center lg:items-start group select-none">
+              <div className="flex items-center gap-1.5 sm:gap-3">
+                {/* Left Gold Bar Pile Motif */}
+                <GoldBarsSVG 
+                  className="w-8 h-6 sm:w-12 sm:h-9 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1_/_0.15)]"
+                />
+
+                {/* Main GIF Logo - prominent and wider */}
+                <img 
+                  src="https://static.wixstatic.com/media/f8d233_2bc00a5305a64a5da3d407506a80df3c~mv2.gif" 
+                  alt="Atzengold Logo" 
+                  className="h-13 md:h-16 w-auto object-contain filter drop-shadow-[0_0_10px_oklch(0.77_0.155_81.1_/_0.3)] transition-transform duration-200 group-hover:scale-[1.02]"
+                  referrerPolicy="no-referrer"
+                />
+
+                {/* Right Gold Bar Pile Motif */}
+                <GoldBarsSVG 
+                  mirrored={true}
+                  className="w-8 h-6 sm:w-12 sm:h-9 shrink-0 select-none opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all filter drop-shadow-[0_0_4px_oklch(0.77_0.155_81.1_/_0.15)]"
+                />
+              </div>
+              <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest leading-none mt-2.5 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 animate-pulse">
+                Franken x Berlin
+              </span>
+            </div>
+
+            <div className="space-y-1 text-center lg:text-left">
+              <p className="text-sm text-zinc-500">
+                © {new Date().getFullYear()} Atzengold GbR. {lang === 'en' ? 'Unfiltered beer values.' : 'Naturtrübe Kellerbier-Kultur für beste Atzen.'}
+              </p>
+              <p className="text-xs text-zinc-650 font-mono">
+                Fürth Atzenhof (Bavaria) & Berlin Kreuzberg
+              </p>
+            </div>
+            
+            <div className="flex flex-wrap justify-center lg:justify-start items-center gap-2.5 pt-1 text-[11px] font-mono text-zinc-600">
+              <button 
+                onClick={() => setShowDatenschutz(true)} 
+                className="hover:text-amber-400 underline transition-colors cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none focus-visible:rounded-sm"
+              >
+                Datenschutz
+              </button>
+              <span>•</span>
+              <button 
+                onClick={() => setShowImpressum(true)} 
+                className="hover:text-amber-400 underline transition-colors cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none focus-visible:rounded-sm"
+              >
+                Impressum
+              </button>
+              <span>•</span>
+              <button 
+                onClick={() => {
+                  localStorage.removeItem('atzengold_age_verified');
+                  window.location.reload();
+                }} 
+                className="hover:text-amber-400 text-zinc-600 underline transition-colors cursor-pointer text-left font-mono focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none focus-visible:rounded-sm"
+              >
+                {lang === 'en' ? 'Reset Age Check' : 'Altersprüfung zurücksetzen'}
+              </button>
+              <span>•</span>
+              <button 
+                id="trigger-cookie-settings"
+                onClick={() => setShowCookieBanner(true)}
+                className="hover:text-amber-400 underline transition-colors cursor-pointer text-left font-mono focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none focus-visible:rounded-sm"
+              >
+                {lang === 'en' ? 'Cookie settings' : lang === 'de-BY' ? 'Keks-Einstellungen' : 'Cookie-Einstellungen'}
+              </button>
+              <span>•</span>
+              <button 
+                onClick={() => setShowBrandHub(true)}
+                className="hover:text-amber-500 text-amber-500 font-bold underline transition-colors cursor-pointer text-left font-mono inline-flex items-center gap-1.5 bg-amber-500/5 px-2 py-0.5 rounded border border-amber-500/10 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              >
+                <Sparkles className="h-3 w-3 text-amber-500 animate-pulse" />
+                {lang === 'en' ? 'Brand Guidelines' : 'Brand Guidelines'}
+              </button>
+            </div>
+          </div>
+
+          {/* Right Newsletter & Social columns combo */}
+          <div className="lg:col-span-5 space-y-6 flex flex-col items-center lg:items-stretch w-full">
+            <NewsletterSignup lang={lang} theme={theme} />
+
+            <div className="flex flex-col items-center lg:items-end gap-3.5 w-full">
+              <a 
+                href="https://www.instagram.com/atzengold/" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="flex items-center gap-2 rounded-xl bg-zinc-900 hover:bg-zinc-850 p-3 border border-zinc-800 text-xs font-mono font-bold text-zinc-300 hover:text-amber-400 transition-colors w-fit"
+              >
+                <Instagram className="h-4.5 w-4.5 shrink-0" />
+                @atzengold
+              </a>
+
+              {/* Responsible drinking notice (German Law / Ethics) */}
+              <div className="flex items-center gap-1.5 text-xs text-zinc-500 font-mono scale-90">
+                <ShieldAlert className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                <span>{lang === 'en' ? 'Please drink responsibly. Age limit 16+' : 'Genieß Atzengold verantwortungsbewusst ab 16 Jahren.'}</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </footer>
+
+    </div>
+  );
+}

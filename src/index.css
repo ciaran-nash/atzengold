@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "UnifrakturMaguntia", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Brand Colors in OKLCH (Screen-Print Palette) */
+  --color-primary: oklch(0.45 0.12 150.0);
+  --color-primary-deep: oklch(0.25 0.06 150.0);
+  --color-primary-press: oklch(0.35 0.10 150.0);
+  --color-primary-soft: oklch(0.45 0.12 150.0 / 0.15);
+  --color-fresh: oklch(0.45 0.18 160.0);
+  
+  --color-accent: oklch(0.75 0.15 85.0);
+  --color-accent-hover: oklch(0.80 0.16 85.0);
+  
+  --color-ink: oklch(0.15 0.01 150.0);
+  --color-ink-secondary: oklch(0.35 0.02 150.0);
+  --color-ink-mute: oklch(0.55 0.02 150.0);
+  
+  --color-canvas: oklch(0.96 0.02 90.0);
+  --color-canvas-soft: oklch(0.98 0.01 90.0);
+  --color-brand-dark-900: oklch(0.20 0.04 150.0);
+
+  --color-hairline: oklch(0.15 0.01 150.0 / 0.08);
+  --color-hairline-input: oklch(0.45 0.12 150.0 / 0.25);
+  --color-shadow-primary: oklch(0.45 0.12 150.0 / 0.15);
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink overflow-x-hidden antialiased selection:bg-accent selection:text-ink;
+    /* Apply paper grain texture overlay globally via CSS */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+  
+  html.dark body {
+    @apply bg-primary-deep text-canvas;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "UnifrakturMaguntia", serif !important;
+    letter-spacing: normal !important;
+    font-weight: normal !important;
+    text-transform: none !important;
+  }
+
+  /* Core Design.md Typography system classes */
+  .text-display-xxl {
+    font-family: "UnifrakturMaguntia", serif !important;
+    font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem) !important;
+    line-height: 1.0 !important;
+    letter-spacing: normal !important;
+    font-weight: 400 !important;
+    text-shadow: 1px 1px 0px oklch(0.15 0.01 150.0 / 0.3);
+  }
+  html.dark .text-display-xxl {
+    text-shadow: 1px 1px 0px oklch(0.96 0.02 90.0 / 0.2);
+  }
+  
+  .text-display-xl {
+    font-family: "UnifrakturMaguntia", serif !important;
+    font-size: clamp(2rem, 4vw + 0.8rem, 3.5rem) !important;
+    line-height: 1.05 !important;
+    letter-spacing: normal !important;
+    font-weight: 400 !important;
+  }
+  .text-display-lg {
+    font-family: "UnifrakturMaguntia", serif !important;
+    font-size: clamp(1.75rem, 3vw + 0.5rem, 2.5rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: normal !important;
+    font-weight: 400 !important;
+  }
+  .text-display-md {
+    font-family: "UnifrakturMaguntia", serif !important;
+    font-size: clamp(1.5rem, 2vw + 0.5rem, 2rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: normal !important;
+    font-weight: 400 !important;
+  }
+  .text-heading-lg {
+    font-family: "UnifrakturMaguntia", serif !important;
+    font-size: 24px !important;
+    line-height: 1.1 !important;
+    letter-spacing: normal !important;
+    font-weight: 400 !important;
+  }
+  .text-heading-md {
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px !important;
+    text-transform: none !important;
+  }
+  .text-heading-sm {
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    text-transform: none !important;
+  }
+  .text-body-lg {
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+    font-weight: 500 !important;
+  }
+  .text-body-md {
+    font-family: "Space Grotesk", sans-serif !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    font-weight: 500 !important;
+  }
+  .text-body-tabular {
+    font-family: "JetBrains Mono", monospace !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    font-feature-settings: "tnum" !important;
+    font-weight: 400 !important;
+  }
+  .text-caption {
+    font-family: "JetBrains Mono", monospace !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    font-weight: 400 !important;
+  }
+}
+
+/* Custom Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-ink-mute);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink);
+}
+
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-primary-soft);
+}
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* ==========================================
+   PRINT-CULTURE ANIMATIONS
+   ========================================== */
+
+@keyframes flutter {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-1deg) scale(1.01);
+  }
+  75% {
+    transform: rotate(1.5deg) scale(0.99);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes ink-reveal {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+@keyframes misregistration {
+  0% { text-shadow: 0 0 0 transparent; }
+  20% { text-shadow: -1px 0 0 rgba(0,255,255,0.5), 1px 0 0 rgba(255,0,255,0.5); }
+  40% { text-shadow: 1px 0 0 rgba(0,255,255,0.5), -1px 0 0 rgba(255,0,255,0.5); }
+  60% { text-shadow: -1px 0 0 rgba(0,255,255,0.5), 1px 0 0 rgba(255,0,255,0.5); }
+  100% { text-shadow: 0 0 0 transparent; }
+}
+
+@keyframes gradient-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-flutter {
+  animation: flutter 0.4s ease-in-out;
+}
+
+.animate-ink-reveal {
+  animation: ink-reveal 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.animate-misregistration:hover {
+  animation: misregistration 0.3s ease-out;
+}
+
+/* Sunburst background from the physical label */
+.bg-sunburst {
+  background: repeating-conic-gradient(
+    from 0deg,
+    var(--color-primary-deep) 0deg 10deg,
+    var(--color-primary) 10deg 20deg
+  );
+}
+
+.bg-sunburst-animated {
+  background: repeating-conic-gradient(
+    from 0deg,
+    var(--color-primary-deep) 0deg 10deg,
+    var(--color-primary) 10deg 20deg
+  );
+  animation: gradient-rotate 60s linear infinite;
+}
+
+html.light .bg-sunburst {
+  background: repeating-conic-gradient(
+    from 0deg,
+    var(--color-canvas) 0deg 10deg,
+    var(--color-canvas-soft) 10deg 20deg
+  );
+}
+
+html.light .bg-sunburst-animated {
+  background: repeating-conic-gradient(
+    from 0deg,
+    var(--color-canvas) 0deg 10deg,
+    var(--color-canvas-soft) 10deg 20deg
+  );
+  animation: gradient-rotate 60s linear infinite;
+}
+
+/* Utility to add halftone dot pattern overlay to images */
+.halftone-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--color-ink) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+}
+
+html.dark .halftone-overlay::after {
+  background-image: radial-gradient(var(--color-canvas) 1px, transparent 1px);
+  opacity: 0.1;
+  mix-blend-mode: screen;
+}
+
+/* Custom positioning for the hero sunburst to center exactly on the logo */
+.hero-sunburst {
+  left: 50%;
+  top: 72%;
+}
+
+@media (min-width: 1024px) {
+  .hero-sunburst {
+    left: 72%;
+    top: 50%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-sunburst {
+    left: calc(50% + 320px);
+    top: 50%;
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
