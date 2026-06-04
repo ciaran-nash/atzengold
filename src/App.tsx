@@ -603,18 +603,17 @@ export default function App() {
               Atzen<span className="text-accent animate-misregistration">gold</span> Kellerbier {lang === 'en' ? 'Culture' : 'Kultur'}
             </h1>
 
-            <p className="text-body-lg text-ink-secondary dark:text-canvas/80 max-w-lg mb-10 animate-ink-reveal text-pretty" style={{ animationDelay: '0.3s' }}>
+            <p className="text-xl md:text-2xl text-ink-secondary dark:text-canvas/80 max-w-2xl mb-10 animate-ink-reveal text-pretty font-sans font-medium leading-relaxed" style={{ animationDelay: '0.3s' }}>
               {t.heroSubtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-6 animate-ink-reveal" style={{ animationDelay: '0.4s' }}>
               <a
                 href="#map-finder"
-                className="group relative inline-flex items-center justify-center gap-3 bg-accent text-on-accent px-10 py-4 text-button-md transition-all hover:bg-accent-hover hover:-translate-y-1 active:translate-y-0 shadow-md hover:shadow-xl active:shadow-md whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent focus-visible:outline-none focus-visible:-translate-y-1"
-                style={{ clipPath: 'polygon(5% 0, 100% 0%, 95% 100%, 0% 100%)' }}
+                className="group relative inline-flex items-center justify-center gap-3 bg-accent text-on-accent px-10 py-4 text-button-md border-4 border-ink rounded-xl shadow-[4px_4px_0px_oklch(0.15_0.01_150.0)] transition-all hover:bg-accent-hover hover:-translate-y-0.5 hover:-translate-x-0.5 hover:shadow-[6px_6px_0px_oklch(0.15_0.01_150.0)] active:translate-y-0.5 active:translate-x-0.5 active:shadow-[2px_2px_0px_oklch(0.15_0.01_150.0)] whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent focus-visible:outline-none before:absolute before:inset-[3px] before:border before:border-ink before:rounded-[8px] before:pointer-events-none"
               >
-                <Compass className="h-5 w-5 group-hover:rotate-45 transition-transform duration-300" />
-                {t.heroCtaFind}
+                <Compass className="h-5 w-5 group-hover:rotate-45 transition-transform duration-300 relative z-10" />
+                <span className="relative z-10">{t.heroCtaFind}</span>
               </a>
             </div>
             
