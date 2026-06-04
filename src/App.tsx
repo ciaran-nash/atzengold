@@ -618,20 +618,36 @@ export default function App() {
               </a>
             </div>
             
-            {/* Soft Stats - styled like a screen-print certificate ticket */}
-            <div className="flex flex-wrap gap-y-6 mt-12 pt-8 border-t border-dashed border-ink/20 dark:border-canvas/20 animate-ink-reveal w-full" style={{ animationDelay: '0.5s' }}>
-              <div className="flex-1 min-w-[100px] border-r border-dashed border-ink/15 dark:border-canvas/15 pr-6 last:border-none">
-                <span className="block text-2xl font-extrabold text-accent leading-none font-sans tracking-tight">5.2%</span>
-                <span className="block text-[10px] font-mono tracking-widest text-ink-mute dark:text-canvas/60 uppercase mt-2">ABV SPEC //</span>
+            {/* Soft Stats - styled as a collage of overlapping hand-pasted stickers */}
+            <div className="flex flex-wrap gap-4 sm:gap-6 mt-12 pt-8 border-t border-dashed border-ink/20 dark:border-canvas/20 animate-ink-reveal w-full select-none" style={{ animationDelay: '0.5s' }}>
+              
+              {/* Sticker 1: ABV (Gold Sticker) */}
+              <div 
+                className="bg-accent text-on-accent px-5 py-3.5 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-205 transform -rotate-3 border-2 border-canvas dark:border-zinc-800 flex flex-col justify-center min-w-[120px]"
+                style={{ clipPath: 'polygon(0% 0%, 100% 2%, 98% 98%, 2% 100%)' }}
+              >
+                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight">5.2%</span>
+                <span className="text-[9px] font-mono font-bold tracking-widest opacity-75 mt-2 uppercase leading-none">ABV SPEC //</span>
               </div>
-              <div className="flex-1 min-w-[100px] border-r border-dashed border-ink/15 dark:border-canvas/15 pr-6 last:border-none">
-                <span className="block text-2xl font-extrabold text-ink dark:text-canvas leading-none font-sans tracking-tight">100%</span>
-                <span className="block text-[10px] font-mono tracking-widest text-ink-mute dark:text-canvas/60 uppercase mt-2">UNFILTERED</span>
+
+              {/* Sticker 2: Unfiltered (Ink Black Sticker with Gold Border) */}
+              <div 
+                className="bg-ink text-canvas px-5 py-3.5 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-205 transform rotate-2 border-2 border-accent flex flex-col justify-center min-w-[120px]"
+                style={{ clipPath: 'polygon(2% 0%, 98% 2%, 100% 100%, 0% 98%)' }}
+              >
+                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight">100%</span>
+                <span className="text-[9px] font-mono font-bold tracking-widest text-accent uppercase mt-2 leading-none">UNFILTERED</span>
               </div>
-              <div className="flex-1 min-w-[100px] last:border-none">
-                <span className="block text-2xl font-extrabold text-ink dark:text-canvas leading-none font-sans tracking-tight">Cuckoo</span>
-                <span className="block text-[10px] font-mono tracking-widest text-ink-mute dark:text-canvas/60 uppercase mt-2">BREWED</span>
+
+              {/* Sticker 3: Cuckoo Brewed (Emerald Green Sticker) */}
+              <div 
+                className="bg-primary text-canvas px-5 py-3.5 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-205 transform -rotate-1 border-2 border-canvas-soft dark:border-zinc-800 flex flex-col justify-center min-w-[120px]"
+                style={{ clipPath: 'polygon(1% 1%, 100% 0%, 97% 100%, 0% 97%)' }}
+              >
+                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight">Cuckoo</span>
+                <span className="text-[9px] font-mono font-bold tracking-widest opacity-85 mt-2 uppercase leading-none">BREWED</span>
               </div>
+
             </div>
           </div>
           
