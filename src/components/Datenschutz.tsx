@@ -115,7 +115,7 @@ export default function Datenschutz({ lang, isOpen, onClose }: DatenschutzProps)
         id="datenschutz-interactive-overlay"
       >
         {/* Header Section */}
-        <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg border-b border-brand-dark-900 px-4 sm:px-6 lg:px-8 h-20 shrink-0 flex items-center justify-between">
+        <div className="bg-brand-light-200 border-b border-brand-dark-900 shadow-lg px-4 sm:px-6 lg:px-8 h-20 shrink-0 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="p-2 border border-brand-primary-500/25 rounded bg-brand-primary-500/10 text-brand-primary-500 font-mono text-xs font-bold animate-pulse">
               GDPR // DSGVO
@@ -184,7 +184,7 @@ export default function Datenschutz({ lang, isOpen, onClose }: DatenschutzProps)
                       className={`w-full text-left group flex items-center justify-between text-xs py-2 px-3 rounded-lg border font-mono font-bold transition-all focus:outline-none focus:ring-1 focus:ring-amber-500 truncate cursor-pointer ${
                         isActive 
                           ? 'bg-brand-primary-500/10 text-brand-primary-500 border-brand-primary-500/20 shadow-md translate-x-1.5 font-black' 
-                          : 'bg-brand-light-200 border border-brand-dark-900/10 shadow-lg text-brand-dark-800 border-brand-dark-900 hover:text-brand-dark-900 hover:bg-brand-light-300 hover:border-zinc-850'
+                          : 'bg-brand-light-200 border border-brand-dark-900 shadow-lg text-brand-dark-800 hover:text-brand-dark-900 hover:bg-brand-light-300 hover:border-zinc-850'
                       }`}
                     >
                       <span className="truncate">{sec.title}</span>
@@ -236,24 +236,24 @@ export default function Datenschutz({ lang, isOpen, onClose }: DatenschutzProps)
                 </div>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 text-sm font-mono text-brand-dark-900">
+                  <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl space-y-1 text-sm font-mono text-brand-dark-900">
                     <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">Firma</p>
                     <p className="text-brand-dark-900 font-bold">Atzengold</p>
                   </div>
                   
-                  <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 text-sm font-mono text-brand-dark-900">
+                  <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl space-y-1 text-sm font-mono text-brand-dark-900">
                     <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">Anschrift</p>
                     <p className="text-brand-dark-900">Atzenhofer Str. 76, 90768 Fürth (Atzenhof)</p>
                   </div>
                   
-                  <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 text-sm font-mono text-brand-dark-900">
+                  <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl space-y-1 text-sm font-mono text-brand-dark-900">
                     <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">Telefon</p>
                     <p className="text-brand-dark-900 hover:text-brand-primary-500 transition-colors">
                       <a href="tel:+4917662345740" aria-label="Rufnummer anrufen">+49 (0) 176 623 457 40</a>
                     </p>
                   </div>
                   
-                  <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 text-sm font-mono text-brand-dark-900">
+                  <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl space-y-1 text-sm font-mono text-brand-dark-900">
                     <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">E-Mail</p>
                     <p className="text-brand-primary-500 hover:underline">
                       <a href="mailto:info@atzengold.net" aria-label="E-Mail senden">info@atzengold.net</a>
@@ -314,7 +314,7 @@ export default function Datenschutz({ lang, isOpen, onClose }: DatenschutzProps)
                     { term: 'Dritter', desc: '"Dritter" ist eine natürliche oder juristische Person, Behörde, Einrichtung oder andere Stelle, außer der betroffenen Person, dem Verantwortlichen, dem Auftragsverarbeiter und den Personen, die unter der unmittelbaren Verantwortung des Verantwortlichen oder des Auftragsverarbeiters befugt sind, die personenbezogenen Daten zu verarbeiten.' },
                     { term: 'Einwilligung', desc: 'Eine "Einwilligung" der betroffenen Person ist jede freiwillig für den bestimmten Fall, in informierter Weise und unmissverständlich abgegebene Willensbekundung in Form einer Erklärung oder einer sonstigen eindeutigen bestätigenden Handlung, mit der die betroffene Person zu verstehen gibt, dass sie mit der Verarbeitung der sie betreffenden personenbezogenen Daten einverstanden ist.' }
                   ].map((item, idx) => (
-                    <div key={idx} className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 block hover:border-brand-dark-900 transition-colors">
+                    <div key={idx} className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl space-y-1 block hover:border-brand-dark-900 transition-colors">
                       <p className="text-xs font-mono font-bold text-brand-primary-500 uppercase tracking-widest">{item.term}</p>
                       <p className="text-xs sm:text-sm text-brand-dark-800 leading-relaxed mt-1">{item.desc}</p>
                     </div>
@@ -407,7 +407,7 @@ export default function Datenschutz({ lang, isOpen, onClose }: DatenschutzProps)
                     Bei der bloß informatorischen Nutzung der Website, also wenn Sie sich nicht registrieren oder uns anderweitig Informationen übermitteln, erheben wir nur die personenbezogenen Daten, die Ihr Browser an unseren Server übermittelt. Wenn Sie unsere Website betrachten möchten, erheben wir die folgenden Daten, die für uns technisch erforderlich sind, um Ihnen unsere Website anzuzeigen und die Stabilität und Sicherheit zu gewährleisten (Rechtsgrundlage ist Art. 6 Abs. 1 S. 1 lit. f DSGVO):
                   </p>
                   
-                  <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-brand-dark-800">
+                  <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-brand-dark-800">
                     <div className="flex items-center gap-2">
                       <span className="h-1.5 w-1.5 bg-brand-primary-500 rounded-full" /> IP-Adresse
                     </div>
@@ -523,47 +523,47 @@ export default function Datenschutz({ lang, isOpen, onClose }: DatenschutzProps)
                   </p>
                   
                   <div className="space-y-3.5 font-mono text-xs text-brand-dark-800">
-                    <p className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-3.5 rounded border border-brand-dark-900">
+                    <p className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-3.5 rounded">
                       <strong className="text-brand-primary-500 block text-[10px] uppercase tracking-wider mb-1">(1) Widerruf der Einwilligung</strong>
                       Sofern die Verarbeitung der personenbezogenen Daten auf einer erteilten Einwilligung beruht, haben Sie jederzeit das Recht, diese zu widerrufen.
                     </p>
 
-                    <p className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-3.5 rounded border border-brand-dark-900">
+                    <p className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-3.5 rounded">
                       <strong className="text-brand-primary-500 block text-[10px] uppercase tracking-wider mb-1">(2) Recht auf Bestätigung & (3) Auskunftsrecht</strong>
                       Sie können Bestätigung und Auskunft über die über Sie erhobenen Daten, Zwecke und Empfänger anfordern.
                     </p>
 
-                    <p className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-3.5 rounded border border-brand-dark-900">
+                    <p className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-3.5 rounded">
                       <strong className="text-brand-primary-500 block text-[10px] uppercase tracking-wider mb-1">(4) Recht auf Berichtigung</strong>
                       Verlangen Sie unverzüglich Berichtigung unrichtiger oder Vervollständigung unvollständiger personenbezogener Daten.
                     </p>
 
-                    <p className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-3.5 rounded border border-brand-dark-900">
+                    <p className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-3.5 rounded">
                       <strong className="text-brand-primary-500 block text-[10px] uppercase tracking-wider mb-1">(5) Recht auf Löschung (&quot;Recht auf Vergessenwerden&quot;)</strong>
                       Daten können gelöscht werden, wenn sie nicht mehr notwendig sind, Sie Einwilligungen widerrufen oder kein rechtmäßiger Grund vorliegt.
                     </p>
 
-                    <p className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-3.5 rounded border border-brand-dark-900">
+                    <p className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-3.5 rounded">
                       <strong className="text-brand-primary-500 block text-[10px] uppercase tracking-wider mb-1">(6) Recht auf Einschränkung der Verarbeitung</strong>
                       Unter bestimmten Umständen können Sie das Einfrieren der Datenverwendung verlangen.
                     </p>
 
-                    <p className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-3.5 rounded border border-brand-dark-900">
+                    <p className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-3.5 rounded">
                       <strong className="text-brand-primary-500 block text-[10px] uppercase tracking-wider mb-1">(7) Recht auf Datenübertragbarkeit</strong>
                       Sie dürfen personenbezogene Daten in einem gängigen Format abrufen oder direkt übertragen lassen.
                     </p>
 
-                    <p className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-3.5 rounded border border-brand-dark-900 bg-brand-primary-500/5 hover:border-brand-primary-500/10">
+                    <p className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-3.5 rounded bg-brand-primary-500/5 hover:border-brand-primary-500/10">
                       <strong className="text-brand-primary-500 block text-[10px] uppercase tracking-wider mb-grow mb-1">🛑 (8) WIDERSPRUCHSRECHT</strong>
                       Sie haben das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch gegen die Datenverarbeitung nach Art. 6 Abs. 1 lit. e oder f DSGVO einzulegen. Wir stellen die Verarbeitung ein, es sei denn, zwingende schutzwürdige Interessen überwiegen.
                     </p>
 
-                    <p className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-3.5 rounded border border-brand-dark-900">
+                    <p className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-3.5 rounded">
                       <strong className="text-brand-primary-500 block text-[10px] uppercase tracking-wider mb-1">(9) Automatisierte Entscheidungsfindung & Profiling</strong>
                       Atzengold führt ausdrücklich keine automatisierten Entscheidungen oder Profiling-Abläufe auf dieser Webpräsenz durch.
                     </p>
 
-                    <p className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-3.5 rounded border border-brand-dark-900">
+                    <p className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-3.5 rounded">
                       <strong className="text-brand-primary-500 block text-[10px] uppercase tracking-wider mb-1">(10) Beschwerderecht</strong>
                       Sie haben das Recht auf einreichen einer Beschwerde bei einer anerkannten Datenschutz-Aufsichtsbehörde Ihres Arbeitsplatzes oder Wohnsitzes.
                     </p>
@@ -595,7 +595,7 @@ export default function Datenschutz({ lang, isOpen, onClose }: DatenschutzProps)
                   </p>
                   
                   {/* Interactive Opt-out check with alert feedback */}
-                  <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 border border-brand-dark-900 rounded-xl space-y-3">
+                  <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl space-y-3">
                     <p className="text-xs font-mono font-bold text-brand-primary-500 uppercase tracking-widest">
                       Interaktives Wix Opt-Out Tool
                     </p>
@@ -610,7 +610,7 @@ export default function Datenschutz({ lang, isOpen, onClose }: DatenschutzProps)
                             alert("Opt-out abgeschlossen: Ein Opt-Out cookie blockiert nun jegliche zukünftige Erfassung durch Wix Analytics auf diesem Browser.");
                           }
                         }}
-                        className="h-4.5 w-4.5 rounded text-brand-primary-500 border-brand-dark-900 focus:ring-amber-500 focus:ring-opacity-25 bg-brand-light-200 border border-brand-dark-900/10 shadow-lg" 
+                        className="h-4.5 w-4.5 rounded text-brand-primary-500 border-brand-dark-900 focus:ring-amber-500 focus:ring-opacity-25 bg-brand-light-200 shadow-lg" 
                       />
                       <span>Opt-out Cookie setzen und Wix Analytics auf diesem Browser vollständig deaktivieren</span>
                     </label>

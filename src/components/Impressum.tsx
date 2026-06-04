@@ -121,7 +121,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
         id="impressum-interactive-overlay"
       >
         {/* Header Section */}
-        <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg border-b border-brand-dark-900 px-4 sm:px-6 lg:px-8 h-20 shrink-0 flex items-center justify-between">
+        <div className="bg-brand-light-200 border-b border-brand-dark-900 shadow-lg px-4 sm:px-6 lg:px-8 h-20 shrink-0 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="p-2 border border-brand-primary-500/25 rounded bg-brand-primary-500/10 text-brand-primary-500 font-mono text-xs font-bold animate-pulse">
               TMG // § 5
@@ -190,7 +190,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                       className={`w-full text-left group flex items-center justify-between text-xs py-2 px-3 rounded-lg border font-mono font-bold transition-all focus:outline-none focus:ring-1 focus:ring-amber-500 truncate cursor-pointer ${
                         isActive 
                           ? 'bg-brand-primary-500/10 text-brand-primary-500 border-brand-primary-500/20 shadow-md translate-x-1.5 font-black' 
-                          : 'bg-brand-light-200 border border-brand-dark-900/10 shadow-lg text-brand-dark-800 border-brand-dark-900 hover:text-brand-dark-900 hover:bg-brand-light-300 hover:border-zinc-850'
+                          : 'bg-brand-light-200 border border-brand-dark-900 shadow-lg text-brand-dark-800 hover:text-brand-dark-900 hover:bg-brand-light-300 hover:border-zinc-850'
                       }`}
                     >
                       <span className="truncate">{isEn ? sec.labelEn : sec.label}</span>
@@ -253,7 +253,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                 </p>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 text-sm font-mono text-brand-dark-900 relative group">
+                  <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl space-y-1 text-sm font-mono text-brand-dark-900 relative group">
                     <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">
                       {isEn ? 'Legal Entity Name' : 'Name des Unternehmens'}
                     </p>
@@ -267,7 +267,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                     </button>
                   </div>
                   
-                  <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 text-sm font-mono text-brand-dark-900 relative group">
+                  <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl space-y-1 text-sm font-mono text-brand-dark-900 relative group">
                     <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">
                       {isEn ? 'Authorized Representative / Managing Director' : 'Geschäftsführer / Vertreten durch'}
                     </p>
@@ -281,7 +281,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                     </button>
                   </div>
 
-                  <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 text-sm font-mono text-brand-dark-900 sm:col-span-2 relative group">
+                  <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl space-y-1 text-sm font-mono text-brand-dark-900 sm:col-span-2 relative group">
                     <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">
                       {isEn ? 'Registered Office Address' : 'Ladungsfähige Anschrift'}
                     </p>
@@ -323,7 +323,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <a 
                     href="tel:+4917662345740" 
-                    className="flex items-center gap-4 bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 hover:border-brand-primary-500/30 hover:bg-zinc-900/10 transition-all group cursor-pointer focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    className="flex items-center gap-4 bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl hover:border-brand-primary-500/30 hover:bg-zinc-900/10 transition-all group cursor-pointer focus:outline-none focus:ring-1 focus:ring-amber-500"
                   >
                     <Phone className="h-5 w-5 text-brand-dark-700 group-hover:text-brand-primary-500 shrink-0" />
                     <div className="font-mono text-sm leading-tight">
@@ -334,7 +334,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
 
                   <a 
                     href="mailto:info@atzengold.net" 
-                    className="flex items-center gap-4 bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 hover:border-brand-primary-500/30 hover:bg-zinc-900/10 transition-all group cursor-pointer focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    className="flex items-center gap-4 bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl hover:border-brand-primary-500/30 hover:bg-zinc-900/10 transition-all group cursor-pointer focus:outline-none focus:ring-1 focus:ring-amber-500"
                   >
                     <Mail className="h-5 w-5 text-brand-dark-700 group-hover:text-brand-primary-500 shrink-0" />
                     <div className="font-mono text-sm leading-tight truncate w-full">
@@ -365,7 +365,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                   )}
                 </p>
 
-                <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-5 rounded-xl border border-brand-dark-900 flex justify-between items-center group relative font-mono select-all">
+                <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-5 rounded-xl flex justify-between items-center group relative font-mono select-all">
                   <div>
                     <span className="text-[10px] text-brand-dark-700 uppercase tracking-widest font-bold block mb-1">
                       {isEn ? 'VAT Identification Number (USt-IdNr.)' : 'Umsatzsteuer-ID'}
@@ -374,7 +374,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                   </div>
                   <button 
                     onClick={() => copyToClipboard('DE346497049', 'ustid')}
-                    className="p-2 border border-brand-dark-900 rounded bg-brand-light-300 hover:border-brand-primary-500/20 text-brand-dark-800 hover:text-brand-dark-900 cursor-pointer group-hover:bg-brand-light-200 border border-brand-dark-900/10 shadow-lg transition-all"
+                    className="p-2 border border-brand-dark-900 rounded bg-brand-light-300 hover:border-brand-primary-500/20 text-brand-dark-800 hover:text-brand-dark-900 cursor-pointer group-hover:bg-brand-light-200 shadow-lg transition-all"
                     title={isEn ? 'Copy' : 'Kopieren'}
                   >
                     {copiedText === 'ustid' ? <Check className="h-4.5 w-4.5 text-emerald-500" /> : <Copy className="h-4.5 w-4.5" />}
@@ -402,7 +402,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                   )}
                 </p>
 
-                <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 space-y-1 text-sm font-mono text-brand-dark-900 relative group">
+                <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl space-y-1 text-sm font-mono text-brand-dark-900 relative group">
                   <p className="text-xs text-brand-dark-700 uppercase tracking-widest font-bold">
                     {isEn ? 'Editor-in-Chief / Content Officer' : 'Verantwortliche Person'}
                   </p>
@@ -439,7 +439,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                       "Die durch die Seitenbetreiber erstellten Inhalte, Designs, Logos, Layouts und Fotografien auf diesen Seiten unterliegen dem deutschen Urheberrecht (UrhG). Jede Art der Vervielfältigung, Bearbeitung, Verbreitung und Verwertung außerhalb der Grenzen des Urheberrechtes bedarf der ausdrücklichen schriftlichen Zustimmung des Urhebers."
                     )}
                   </p>
-                  <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-lg border border-brand-dark-900 space-y-2 mt-4">
+                  <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-lg space-y-2 mt-4">
                     <span className="text-[10px] font-mono font-bold text-brand-primary-500 uppercase tracking-wider block">
                       {isEn ? 'OFFICIAL PHOTO & ASSET LICENSES' : 'BILDNACHWEIS / URHEBER SCHÖPFER'}
                     </span>
@@ -471,7 +471,7 @@ export default function Impressum({ lang, isOpen, onClose }: ImpressumProps) {
                     )}
                   </p>
 
-                  <div className="bg-brand-light-200 border border-brand-dark-900/10 shadow-lg p-4 rounded-xl border border-brand-dark-900 flex flex-wrap items-center justify-between gap-3 font-mono">
+                  <div className="bg-brand-light-200 border border-brand-dark-900 shadow-lg p-4 rounded-xl flex flex-wrap items-center justify-between gap-3 font-mono">
                     <div className="truncate">
                       <span className="text-[9px] text-brand-dark-700 uppercase tracking-widest font-black block mb-1">
                         {isEn ? 'Consumer ODR Portal Web Link' : 'Offizielle OS-Plattform Adresse'}
