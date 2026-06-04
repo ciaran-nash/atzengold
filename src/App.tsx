@@ -594,43 +594,43 @@ export default function App() {
           
           <div className="flex flex-col items-start pt-12 lg:pt-0">
             <div className="flex items-center gap-3 mb-8 animate-ink-reveal" style={{ animationDelay: '0.1s' }}>
-              <span className="bg-ink text-canvas font-display text-lg px-5 py-1.5 leading-none" style={{ clipPath: 'polygon(0 0, 100% 0%, 95% 100%, 0% 100%)' }}>
-                {lang === 'en' ? 'Unfiltered Heritage' : 'Naturtrübe Kultur'}
+              <span className="bg-ink text-canvas font-display text-lg px-5 py-2 leading-none relative shadow-md select-none transform -rotate-1 border border-canvas/10" style={{ clipPath: 'polygon(0 0, 100% 0%, 95% 100%, 0% 100%)' }}>
+                <span className="text-accent mr-1">✦</span> {lang === 'en' ? 'Unfiltered Heritage' : 'Naturtrübe Kultur'}
               </span>
             </div>
 
-            <h1 className="font-handwritten text-[2.5rem] sm:text-[4rem] md:text-[5.2rem] text-ink dark:text-canvas leading-[1.05] mb-6 animate-flutter normal-case tracking-normal" style={{ textShadow: theme === 'dark' ? '1px 1px 0px oklch(0.96 0.02 90.0 / 0.2)' : '1px 1px 0px oklch(0.15 0.01 150.0 / 0.3)', animationDelay: '0.2s' }}>
+            <h1 className="font-handwritten text-[2.5rem] sm:text-[4rem] md:text-[5.2rem] text-ink dark:text-canvas leading-[1.05] mb-6 animate-flutter normal-case tracking-normal text-balance" style={{ textShadow: theme === 'dark' ? '-2px 2px 0px oklch(0.25 0.06 150.0), 2px -2px 0px oklch(0.75 0.15 85.0 / 0.3)' : '-2px 2px 0px oklch(0.96 0.02 90.0), 2px -2px 0px oklch(0.45 0.12 150.0 / 0.2)', animationDelay: '0.2s' }}>
               Atzen<span className="text-accent animate-misregistration">gold</span> Kellerbier {lang === 'en' ? 'Culture' : 'Kultur'}
             </h1>
 
-            <p className="text-body-lg text-ink-secondary dark:text-zinc-300 max-w-lg mb-10 animate-ink-reveal" style={{ animationDelay: '0.3s' }}>
+            <p className="text-body-lg text-ink-secondary dark:text-canvas/80 max-w-lg mb-10 animate-ink-reveal text-pretty" style={{ animationDelay: '0.3s' }}>
               {t.heroSubtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-6 animate-ink-reveal" style={{ animationDelay: '0.4s' }}>
               <a
                 href="#map-finder"
-                className="group relative inline-flex items-center justify-center gap-3 bg-accent text-on-accent px-10 py-4 text-button-md transition-all hover:bg-accent-hover hover:-translate-y-1 shadow-md hover:shadow-xl whitespace-nowrap"
+                className="group relative inline-flex items-center justify-center gap-3 bg-accent text-on-accent px-10 py-4 text-button-md transition-all hover:bg-accent-hover hover:-translate-y-1 active:translate-y-0 shadow-md hover:shadow-xl active:shadow-md whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-accent focus-visible:outline-none focus-visible:-translate-y-1"
                 style={{ clipPath: 'polygon(5% 0, 100% 0%, 95% 100%, 0% 100%)' }}
               >
-                <Compass className="h-5 w-5 group-hover:rotate-12 transition-transform" />
+                <Compass className="h-5 w-5 group-hover:rotate-45 transition-transform duration-300" />
                 {t.heroCtaFind}
               </a>
             </div>
             
-            {/* Soft Stats */}
-            <div className="flex gap-8 mt-12 pt-8 border-t border-hairline animate-ink-reveal" style={{ animationDelay: '0.5s' }}>
-              <div className="flex flex-col">
-                <span className="text-heading-md text-accent">5.2%</span>
-                <span className="text-caption text-ink-mute">ABV</span>
+            {/* Soft Stats - styled like a screen-print certificate ticket */}
+            <div className="flex flex-wrap gap-y-6 mt-12 pt-8 border-t border-dashed border-ink/20 dark:border-canvas/20 animate-ink-reveal w-full" style={{ animationDelay: '0.5s' }}>
+              <div className="flex-1 min-w-[100px] border-r border-dashed border-ink/15 dark:border-canvas/15 pr-6 last:border-none">
+                <span className="block text-2xl font-extrabold text-accent leading-none font-sans tracking-tight">5.2%</span>
+                <span className="block text-[10px] font-mono tracking-widest text-ink-mute dark:text-canvas/60 uppercase mt-2">ABV SPEC //</span>
               </div>
-              <div className="flex flex-col">
-                <span className="text-heading-md text-ink dark:text-canvas">100%</span>
-                <span className="text-caption text-ink-mute">UNFILTERED</span>
+              <div className="flex-1 min-w-[100px] border-r border-dashed border-ink/15 dark:border-canvas/15 pr-6 last:border-none">
+                <span className="block text-2xl font-extrabold text-ink dark:text-canvas leading-none font-sans tracking-tight">100%</span>
+                <span className="block text-[10px] font-mono tracking-widest text-ink-mute dark:text-canvas/60 uppercase mt-2">UNFILTERED</span>
               </div>
-              <div className="flex flex-col">
-                <span className="text-heading-md text-ink dark:text-canvas">CUCKOO</span>
-                <span className="text-caption text-ink-mute">BREWED</span>
+              <div className="flex-1 min-w-[100px] last:border-none">
+                <span className="block text-2xl font-extrabold text-ink dark:text-canvas leading-none font-sans tracking-tight">Cuckoo</span>
+                <span className="block text-[10px] font-mono tracking-widest text-ink-mute dark:text-canvas/60 uppercase mt-2">BREWED</span>
               </div>
             </div>
           </div>
