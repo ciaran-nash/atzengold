@@ -244,16 +244,16 @@ html.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
 html.light .bg-sunburst {
   background: repeating-conic-gradient(
     from 0deg,
-    var(--color-canvas) 0deg 10deg,
-    var(--color-canvas-soft) 10deg 20deg
+    oklch(0.45 0.12 150.0 / 0.22) 0deg 10deg,
+    oklch(0.25 0.06 150.0 / 0.08) 10deg 20deg
   );
 }
 
 html.light .bg-sunburst-animated {
   background: repeating-conic-gradient(
     from 0deg,
-    var(--color-canvas) 0deg 10deg,
-    var(--color-canvas-soft) 10deg 20deg
+    oklch(0.45 0.12 150.0 / 0.22) 0deg 10deg,
+    oklch(0.25 0.06 150.0 / 0.08) 10deg 20deg
   );
   animation: gradient-rotate 60s linear infinite;
 }

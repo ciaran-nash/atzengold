@@ -191,10 +191,10 @@ export default function StoryAndBrew({ lang }: StoryAndBrewProps) {
 
                 <div className="flex items-start gap-4 pb-6 mb-6">
                   {/* Simulated Yellow German District Sign "Fürth Atzenhof" */}
-                  <div className="relative bg-accent p-3.5 text-on-accent transform -rotate-2 flex-1 text-center font-sans border-4 border-ink rounded-lg shadow-md before:absolute before:inset-[3px] before:border before:border-ink before:rounded-[4px] before:pointer-events-none">
-                    <p className="text-[10px] font-bold tracking-widest uppercase border-b border-ink/30 pb-1 mb-1 relative z-10">Stadt Fürth</p>
-                    <p className="text-xl font-extrabold uppercase relative z-10">Atzenhof</p>
-                    <p className="text-[9px] font-bold tracking-wider mt-1 uppercase relative z-10">Ortsteil</p>
+                  <div className="bg-accent p-3 text-on-accent transform -rotate-2 flex-1 text-center font-sans shadow-md" style={{ clipPath: 'polygon(1% 1%, 99% 0%, 100% 98%, 0% 100%)' }}>
+                    <p className="text-[10px] font-bold tracking-widest uppercase border-b border-on-accent/30 pb-1 mb-1">Stadt Fürth</p>
+                    <p className="text-xl font-extrabold uppercase">Atzenhof</p>
+                    <p className="text-[9px] font-bold tracking-wider mt-1 uppercase">Ortsteil</p>
                   </div>
 
                   <div className="h-6 w-6 text-ink shrink-0 font-mono text-center flex items-center justify-center">
