@@ -617,46 +617,46 @@ export default function App() {
               </a>
             </div>
             
-            {/* Soft Stats - styled as a collage of overlapping U-Bahn signs/stickers */}
+            {/* Soft Stats - styled as a collage of German street and transit signs */}
             <div className="flex flex-wrap gap-4 sm:gap-6 mt-12 pt-8 border-t border-dashed border-ink/20 dark:border-canvas/20 w-full select-none">
               
-              {/* Sticker 1: ABV (U-Bahn Blue Sticker) */}
+              {/* Sticker 1: ABV (Yellow German Place Sign / Ortsschild) */}
               <motion.div 
                 initial={{ opacity: 0, scale: 1.4, rotate: -15, y: -20 }}
                 animate={{ opacity: 1, scale: 1, rotate: -3, y: 0 }}
                 whileHover={{ scale: 1.05, rotate: -1, zIndex: 10 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 500, damping: 25, delay: 0.5 }}
-                className="bg-[#0033A0] text-white px-5 py-3.5 shadow-md border-4 border-white rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
+                className="relative bg-[#FFCC00] text-black px-5 py-3.5 shadow-md border-4 border-black rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center before:absolute before:inset-[3px] before:border before:border-black before:rounded-[4px] before:pointer-events-none"
               >
-                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight text-white">5.2%</span>
-                <span className="text-[9px] font-mono font-bold tracking-widest text-white/90 mt-2 uppercase leading-none">ABV SPEC //</span>
+                <span className="relative z-10 text-2xl font-extrabold font-sans leading-none tracking-tight text-black">5.2%</span>
+                <span className="relative z-10 text-[9px] font-mono font-bold tracking-widest text-black/80 mt-2 uppercase leading-none">ABV SPEC //</span>
               </motion.div>
 
-              {/* Sticker 2: Unfiltered (U-Bahn Blue Sticker) */}
+              {/* Sticker 2: Unfiltered (Green German Autobahn Direction Sign) */}
               <motion.div 
                 initial={{ opacity: 0, scale: 1.4, rotate: 15, y: -20 }}
                 animate={{ opacity: 1, scale: 1, rotate: 2, y: 0 }}
                 whileHover={{ scale: 1.05, rotate: 4, zIndex: 10 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 500, damping: 25, delay: 0.65 }}
-                className="bg-[#0033A0] text-white px-5 py-3.5 shadow-md border-4 border-white rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
+                className="relative bg-[#007A33] text-white px-5 py-3.5 shadow-md border-4 border-white rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center before:absolute before:inset-[3px] before:border before:border-white before:rounded-[4px] before:pointer-events-none"
               >
-                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight text-white">100%</span>
-                <span className="text-[9px] font-mono font-bold tracking-widest text-white/90 mt-2 uppercase leading-none">UNFILTERED</span>
+                <span className="relative z-10 text-2xl font-extrabold font-sans leading-none tracking-tight text-white">100%</span>
+                <span className="relative z-10 text-[9px] font-mono font-bold tracking-widest text-white/90 mt-2 uppercase leading-none">UNFILTERED</span>
               </motion.div>
 
-              {/* Sticker 3: Cuckoo Brewed (U-Bahn Blue Sticker) */}
+              {/* Sticker 3: Cuckoo Brewed (Blue Berlin U-Bahn Sign) */}
               <motion.div 
                 initial={{ opacity: 0, scale: 1.4, rotate: -12, y: -20 }}
                 animate={{ opacity: 1, scale: 1, rotate: -1, y: 0 }}
                 whileHover={{ scale: 1.05, rotate: 1, zIndex: 10 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 500, damping: 25, delay: 0.8 }}
-                className="bg-[#0033A0] text-white px-5 py-3.5 shadow-md border-4 border-white rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center"
+                className="relative bg-[#0033A0] text-white px-5 py-3.5 shadow-md border-4 border-white rounded-lg flex flex-col justify-center min-w-[120px] cursor-pointer origin-center before:absolute before:inset-[3px] before:border before:border-white before:rounded-[4px] before:pointer-events-none"
               >
-                <span className="text-2xl font-extrabold font-sans leading-none tracking-tight text-white">Cuckoo</span>
-                <span className="text-[9px] font-mono font-bold tracking-widest text-white/90 mt-2 uppercase leading-none">BREWED</span>
+                <span className="relative z-10 text-2xl font-extrabold font-sans leading-none tracking-tight text-white">Cuckoo</span>
+                <span className="relative z-10 text-[9px] font-mono font-bold tracking-widest text-white/90 mt-2 uppercase leading-none">BREWED</span>
               </motion.div>
 
             </div>
