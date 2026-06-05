@@ -128,3 +128,14 @@
 - [ ] Both light and dark mode screenshot audit passed
 - [ ] Pre-flight checklist (design-taste-frontend Section 14) passed
 - [ ] Mobile viewport verified
+
+## Backlog
+
+### Phase 999.1: SVG art for the gauges (lemon, hops, yeast) (BACKLOG)
+
+**Goal:** Integrate custom, branded SVG artwork for the Yeast, Hops, and Lemon/Citrus indicators inside the flavor gauges card.
+**Requirements:** TBD
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (promote with /gsd-review-backlog when ready)
