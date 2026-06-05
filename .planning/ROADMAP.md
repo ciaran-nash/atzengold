@@ -139,3 +139,12 @@
 
 Plans:
 - [ ] TBD (promote with /gsd-review-backlog when ready)
+
+### Phase 999.2: Poster background improvements (BACKLOG)
+
+**Goal:** Improve poster and background visual styling, texture details, and depth overlays.
+**Requirements:** TBD
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (promote with /gsd-review-backlog when ready)
