@@ -180,7 +180,7 @@ export default function BrandHub({ lang, isOpen, onClose, onTriggerNotification 
                 </div>
                 <div className="flex justify-between border-b border-brand-dark-900 pb-2">
                   <span className="text-brand-dark-700">Primary Core Font:</span>
-                  <span className="text-brand-dark-900 font-mono font-bold">Inter / UnifrakturMaguntia</span>
+                  <span className="text-brand-dark-900 font-mono font-bold">Inter / Plus Jakarta Sans</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-brand-dark-700">Brand Vibe:</span>
@@ -543,7 +543,7 @@ export default function BrandHub({ lang, isOpen, onClose, onTriggerNotification 
                         {/* Font specifications sheet */}
                         <div className="pt-4 border-t border-zinc-850 space-y-2.5 text-[10px] font-mono text-brand-dark-700">
                           <p className="text-brand-dark-800 font-bold uppercase tracking-wider">Font Specifications sheet</p>
-                          <p>✓ H1–H4: <span className="text-brand-dark-900">UnifrakturMaguntia Gothic</span> (Classic German blackletter type, uppercase/lowercase)</p>
+                          <p>✓ H1–H4: <span className="text-brand-dark-900">Plus Jakarta Sans Gothic</span> (Classic German blackletter type, uppercase/lowercase)</p>
                           <p>✓ Body text: <span className="text-brand-dark-900">Inter Regular</span> (leading-relaxed, tracking-tight, text-brand-dark-900)</p>
                           <p>✓ Tech / Status labels: <span className="text-brand-dark-900">JetBrains Mono</span> (tracking-widest, uppercase)</p>
                         </div>
@@ -866,7 +866,7 @@ export default function BrandHub({ lang, isOpen, onClose, onTriggerNotification 
 
                       <div className="pt-4 border-t border-brand-dark-900">
                         <button 
-                          onClick={() => handleCopy('Atzengold Instagram Spec: 1080x1080px, Adobe Lightroom Profile Atzen-Warm, Grain Index 45, Typography UnifrakturMaguntia absolute tag.', 'Instagram Spec')}
+                          onClick={() => handleCopy('Atzengold Instagram Spec: 1080x1080px, Adobe Lightroom Profile Atzen-Warm, Grain Index 45, Typography Plus Jakarta Sans absolute tag.', 'Instagram Spec')}
                           className="w-full cursor-pointer bg-brand-light-300 hover:bg-zinc-850 text-brand-dark-900 rounded-lg p-2 flex items-center justify-center gap-2 text-xs font-mono font-bold"
                         >
                           <Copy className="h-3.5 w-3.5" /> Copy Specs Template
@@ -883,13 +883,13 @@ export default function BrandHub({ lang, isOpen, onClose, onTriggerNotification 
                         </div>
                         <h3 className="text-base font-black text-brand-dark-900 uppercase leading-tight">Minimalist, Stark Text & Cream Banners</h3>
                         <p className="text-xs text-brand-dark-800 leading-relaxed font-sans">
-                          Keep all marketing dispatches stark and primarily plain-text driven. Utilize rich cream background `oklch(0.907 0.039 80)` only for top header strips or primary CTA banners. Heading layout must utilize UnifrakturMaguntia. Bullet points should use the classic square character '▪' for visual weight.
+                          Keep all marketing dispatches stark and primarily plain-text driven. Utilize rich cream background `oklch(0.907 0.039 80)` only for top header strips or primary CTA banners. Heading layout must utilize Plus Jakarta Sans. Bullet points should use the classic square character '▪' for visual weight.
                         </p>
                       </div>
 
                       <div className="pt-4 border-t border-brand-dark-900">
                         <button 
-                          onClick={() => handleCopy('Atzengold Stark Email HTML Blueprint:\n- Background: oklch(0.192 0.004 286)\n- Text color: oklch(0.985 0.001 78.0)\n- Base Accent color: oklch(0.77 0.155 81.1)\n- Typography: UnifrakturMaguntia & Inter font fallback.', 'Email Blueprint')}
+                          onClick={() => handleCopy('Atzengold Stark Email HTML Blueprint:\n- Background: oklch(0.192 0.004 286)\n- Text color: oklch(0.985 0.001 78.0)\n- Base Accent color: oklch(0.77 0.155 81.1)\n- Typography: Plus Jakarta Sans & Inter font fallback.', 'Email Blueprint')}
                           className="w-full cursor-pointer bg-brand-light-300 hover:bg-zinc-850 text-brand-dark-900 rounded-lg p-2 flex items-center justify-center gap-2 text-xs font-mono font-bold"
                         >
                           <Copy className="h-3.5 w-3.5" /> Copy Email CSS Setup
@@ -912,7 +912,7 @@ export default function BrandHub({ lang, isOpen, onClose, onTriggerNotification 
 
                       <div className="pt-4 border-t border-brand-dark-900">
                         <button 
-                          onClick={() => handleCopy('Atzengold Presentation Pitch Layout Structure: Slide ratio 16:9, Dark asphalt background, H1 Gold UnifrakturMaguntia, Left-anchored summary lines, right column full scale grain image block.', 'Presentation Master Specs')}
+                          onClick={() => handleCopy('Atzengold Presentation Pitch Layout Structure: Slide ratio 16:9, Dark asphalt background, H1 Gold Plus Jakarta Sans, Left-anchored summary lines, right column full scale grain image block.', 'Presentation Master Specs')}
                           className="w-full cursor-pointer bg-brand-light-300 hover:bg-zinc-850 text-brand-dark-900 rounded-lg p-2 flex items-center justify-center gap-2 text-xs font-mono font-bold"
                         >
                           <Copy className="h-3.5 w-3.5" /> Copy Master Decks Guide
@@ -999,7 +999,7 @@ export default function BrandHub({ lang, isOpen, onClose, onTriggerNotification 
           </p>
           <div className="flex gap-4">
             <button 
-              onClick={() => handleCopy('Atzengold Full Design System Guideline Suite, OKLCH Rules:\nAccent: oklch(0.77 0.155 81.1)\nForest: oklch(0.54 0.107 170.1)\nCream: oklch(0.907 0.039 80)\nAsphalt: oklch(0.192 0.004 286)\nFonts: Inter & UnifrakturMaguntia.', 'Complete Guideline Suite')}
+              onClick={() => handleCopy('Atzengold Full Design System Guideline Suite, OKLCH Rules:\nAccent: oklch(0.77 0.155 81.1)\nForest: oklch(0.54 0.107 170.1)\nCream: oklch(0.907 0.039 80)\nAsphalt: oklch(0.192 0.004 286)\nFonts: Inter & Plus Jakarta Sans.', 'Complete Guideline Suite')}
               className="hover:underline flex items-center gap-1 cursor-pointer font-bold"
               style={{ color: 'oklch(0.77 0.155 81.1)' }}
             >

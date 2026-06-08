@@ -1,834 +1,673 @@
-import { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { 
-  Building2, 
+  CheckCircle2, 
+  Navigation, 
+  Filter as FilterIcon, 
+  ChevronDown, 
   MapPin, 
-  Search, 
-  Volume2, 
-  VolumeX, 
-  Check, 
-  Bell, 
-  BellOff, 
-  Filter, 
-  Flame, 
-  RotateCcw,
-  Sparkles,
+  Star,
   Utensils,
   PawPrint,
+  Clock,
+  Search,
+  X,
+  List,
+  Locate,
+  Plus,
+  Minus,
   Compass,
-  Layers,
-  ShoppingBag,
-  Terminal,
-  Activity,
-  Heart,
-  Truck,
-  Radio,
-  Coffee
+  Layers
 } from 'lucide-react';
+import Map, { Marker } from 'react-map-gl/maplibre';
+import type { MapRef } from 'react-map-gl/maplibre';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import useSupercluster from 'use-supercluster';
 
-const renderSpotIcon = (type: string, isSelectedPin: boolean) => {
-  const iconClass = `h-3.5 w-3.5 shrink-0 ${isSelectedPin ? 'text-zinc-950 font-bold' : 'text-brand-primary-500 font-bold'}`;
-  if (type === 'Späti') return <ShoppingBag className={iconClass} />;
-  if (type === 'Biergarten') return <Compass className={iconClass} />;
-  return <Flame className={iconClass} />;
-};
-import { Venue, City, Language, BeerType, BeerStock } from '../types';
-import { translations } from '../constants/translations';
-import { motion, AnimatePresence } from 'motion/react';
-import { WheatDivider } from './ornaments/WheatDivider';
+interface Venue {
+  id: string;
+  name: string;
+  type: string;
+  isGastronomy: boolean; // true = Gastronomy, false = Retail
+  address: string;
+  distance: number; // in km
+  rating: string;
+  isOpen: boolean;
+  openingHours: string;
+  hasFood: boolean;
+  dogFriendly: boolean;
+  coordinates: { longitude: number; latitude: number };
+}
 
-// Pre-defined set of high-quality samplevenues equipped with multiple beer varieties
-const INITIAL_VENUES: Venue[] = [
-  // Franconia (Fürth / Nuremberg)
+const MOCK_VENUES: Venue[] = [
   {
-    id: 'f1',
-    name: 'Atzenhof Braustüberl',
-    city: 'Franconia',
+    id: 'v1',
+    name: 'REWE Supermarkt',
+    type: 'Supermarkt',
+    isGastronomy: false,
+    address: 'Königstraße 120, 90762 Fürth',
+    distance: 0.32,
+    rating: '4.2',
+    isOpen: true,
+    openingHours: '07:00 - 20:00',
+    hasFood: true,
+    dogFriendly: false,
+    coordinates: { longitude: 11.015, latitude: 49.457 }
+  },
+  {
+    id: 'v2',
+    name: 'EDEKA Schätz',
+    type: 'Supermarkt',
+    isGastronomy: false,
+    address: 'Waldstraße 101, 90763 Fürth',
+    distance: 0.5,
+    rating: '4.5',
+    isOpen: true,
+    openingHours: '07:00 - 20:00',
+    hasFood: true,
+    dogFriendly: false,
+    coordinates: { longitude: 11.020, latitude: 49.454 }
+  },
+  {
+    id: 'v3',
+    name: 'Späti am Heizhaus',
+    type: 'Späti',
+    isGastronomy: false,
+    address: 'Wandererstraße 89, 90429 Nürnberg',
+    distance: 0.1,
+    rating: '4.8',
+    isOpen: true,
+    openingHours: '14:00 - 02:00',
+    hasFood: false,
+    dogFriendly: true,
+    coordinates: { longitude: 11.017, latitude: 49.456 }
+  },
+  {
+    id: 'v4',
+    name: 'Getränkemarkt',
+    type: 'Getränkemarkt',
+    isGastronomy: false,
+    address: 'Leyher Straße 70, 90431 Nürnberg',
+    distance: 0.8,
+    rating: '4.0',
+    isOpen: false,
+    openingHours: '09:00 - 18:00',
+    hasFood: false,
+    dogFriendly: false,
+    coordinates: { longitude: 11.022, latitude: 49.458 }
+  },
+  {
+    id: 'v5',
+    name: 'Biergarten Wöhrder Wiese',
     type: 'Biergarten',
-    address: 'Atzenhofer Str. 12, 90768 Fürth',
-    district: 'Atzenhof',
-    amenities: { outdoor: true, dogFriendly: true, food: true },
-    stockLevel: 'full',
-    beers: [
-      { id: 'hell', name: 'Atzengold Hell', stockLevel: 'full' },
-      { id: 'dunkel', name: 'Atzengold Dunkel (Tradition)', stockLevel: 'full' },
-      { id: 'alkoholfrei', name: 'Atzengold Alkoholfrei', stockLevel: 'low' }
-    ],
-    lastUpdated: '10 Min.',
-    coordinates: { x: 25, y: 35, z: 2 }
-  },
-  {
-    id: 'f2',
-    name: 'Mo\'s Kicker-Kneipe',
-    city: 'Franconia',
-    type: 'Kneipe',
-    address: 'Gustavstraße 18, 90762 Fürth',
-    district: 'Altstadt',
-    amenities: { outdoor: true, dogFriendly: true, food: false },
-    stockLevel: 'low',
-    beers: [
-      { id: 'hell', name: 'Atzengold Hell', stockLevel: 'low' },
-      { id: 'dunkel', name: 'Atzengold Dunkel (Tradition)', stockLevel: 'empty' },
-      { id: 'alkoholfrei', name: 'Atzengold Alkoholfrei', stockLevel: 'full' }
-    ],
-    lastUpdated: '2 Min.',
-    coordinates: { x: 50, y: 65, z: 1.5 }
-  },
-  {
-    id: 'f3',
-    name: 'Pegnitz Späti',
-    city: 'Franconia',
-    type: 'Späti',
-    address: 'Gostenhofer Hauptstraße 44, 90443 Nürnberg',
-    district: 'Gostenhof',
-    amenities: { outdoor: false, dogFriendly: true, food: false },
-    stockLevel: 'full',
-    beers: [
-      { id: 'hell', name: 'Atzengold Hell', stockLevel: 'full' },
-      { id: 'dunkel', name: 'Atzengold Dunkel (Tradition)', stockLevel: 'low' },
-      { id: 'alkoholfrei', name: 'Atzengold Alkoholfrei', stockLevel: 'full' }
-    ],
-    lastUpdated: '45 Min.',
-    coordinates: { x: 75, y: 30, z: 1 }
-  },
-  {
-    id: 'f4',
-    name: 'Biergarten Zum Kutscher',
-    city: 'Franconia',
-    type: 'Biergarten',
-    address: 'Königstraße 112, 90762 Fürth',
-    district: 'Dambach',
-    amenities: { outdoor: true, dogFriendly: true, food: true },
-    stockLevel: 'empty',
-    beers: [
-      { id: 'hell', name: 'Atzengold Hell', stockLevel: 'empty' },
-      { id: 'dunkel', name: 'Atzengold Dunkel (Tradition)', stockLevel: 'empty' },
-      { id: 'alkoholfrei', name: 'Atzengold Alkoholfrei', stockLevel: 'empty' }
-    ],
-    lastUpdated: 'Just now',
-    coordinates: { x: 45, y: 15, z: 2.2 }
-  },
-  
-  // Berlin
-  {
-    id: 'b1',
-    name: 'Atzen-Späti 36',
-    city: 'Berlin',
-    type: 'Späti',
-    address: 'Oranienstraße 185, 10999 Berlin',
-    district: 'Kreuzberg 36',
-    amenities: { outdoor: false, dogFriendly: true, food: false },
-    stockLevel: 'full',
-    beers: [
-      { id: 'hell', name: 'Atzengold Hell', stockLevel: 'full' },
-      { id: 'dunkel', name: 'Atzengold Dunkel (Tradition)', stockLevel: 'low' },
-      { id: 'alkoholfrei', name: 'Atzengold Alkoholfrei', stockLevel: 'full' }
-    ],
-    lastUpdated: '12 Min.',
-    coordinates: { x: 30, y: 40, z: 1.2 }
-  },
-  {
-    id: 'b2',
-    name: 'Göhrener Eck',
-    city: 'Berlin',
-    type: 'Bar',
-    address: 'Göhrener Str. 6, 10437 Berlin',
-    district: 'Prenzlauer Berg',
-    amenities: { outdoor: true, dogFriendly: true, food: true },
-    stockLevel: 'low',
-    beers: [
-      { id: 'hell', name: 'Atzengold Hell', stockLevel: 'low' },
-      { id: 'dunkel', name: 'Atzengold Dunkel (Tradition)', stockLevel: 'low' },
-      { id: 'alkoholfrei', name: 'Atzengold Alkoholfrei', stockLevel: 'full' }
-    ],
-    lastUpdated: '5 Min.',
-    coordinates: { x: 65, y: 55, z: 1.8 }
-  },
-  {
-    id: 'b3',
-    name: 'Späti am Boxhagener Platz',
-    city: 'Berlin',
-    type: 'Späti',
-    address: 'Krossener Str. 22, 10245 Berlin',
-    district: 'Friedrichshain',
-    amenities: { outdoor: true, dogFriendly: true, food: false },
-    stockLevel: 'full',
-    beers: [
-      { id: 'hell', name: 'Atzengold Hell', stockLevel: 'full' },
-      { id: 'dunkel', name: 'Atzengold Dunkel (Tradition)', stockLevel: 'full' },
-      { id: 'alkoholfrei', name: 'Atzengold Alkoholfrei', stockLevel: 'full' }
-    ],
-    lastUpdated: '1 Hour',
-    coordinates: { x: 45, y: 75, z: 1 }
-  },
-  {
-    id: 'b4',
-    name: 'Kneipe Weddinger Jungs',
-    city: 'Berlin',
-    type: 'Kneipe',
-    address: 'Müllerstraße 138, 13353 Berlin',
-    district: 'Wedding',
-    amenities: { outdoor: false, dogFriendly: false, food: true },
-    stockLevel: 'empty',
-    beers: [
-      { id: 'hell', name: 'Atzengold Hell', stockLevel: 'empty' },
-      { id: 'dunkel', name: 'Atzengold Dunkel (Tradition)', stockLevel: 'empty' },
-      { id: 'alkoholfrei', name: 'Atzengold Alkoholfrei', stockLevel: 'low' }
-    ],
-    lastUpdated: '3 Min.',
-    coordinates: { x: 20, y: 20, z: 1.6 }
+    isGastronomy: true,
+    address: 'Wassertorstraße 5, 90489 Nürnberg',
+    distance: 1.2,
+    rating: '4.7',
+    isOpen: true,
+    openingHours: '11:00 - 23:00',
+    hasFood: true,
+    dogFriendly: true,
+    coordinates: { longitude: 11.025, latitude: 49.453 }
   }
 ];
 
-interface ThreeDMapProps {
-  lang: Language;
-  onTriggerNotification: (message: string) => void;
+// Haversine formula to calculate dynamic distances
+function getDistance(lat1: number, lon1: number, lat2: number, lon2: number) {
+  const R = 6371; // km
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = 
+    Math.sin(dLat/2) * Math.sin(dLat/2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+    Math.sin(dLon/2) * Math.sin(dLon/2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  return parseFloat((R * c).toFixed(2));
 }
 
-export default function ThreeDMap({ lang, onTriggerNotification }: ThreeDMapProps) {
-  const t = translations[lang];
-  
-  // App States
-  const [selectedCity, setSelectedCity] = useState<City>('Franconia');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedType, setSelectedType] = useState<string>('all');
-  const [selectedVenueId, setSelectedVenueId] = useState<string | null>(null);
-  
-  // Filter amenities
-  const [outdoorFilter, setOutdoorFilter] = useState(false);
-  const [dogFriendlyFilter, setDogFriendlyFilter] = useState(false);
-  const [foodFilter, setFoodFilter] = useState(false);
-  
-  // Real-time inventory status
-  const [venues, setVenues] = useState<Venue[]>(INITIAL_VENUES);
-  const [subscribedVenues, setSubscribedVenues] = useState<Record<string, boolean>>({
-    'f1': true, // Auto-subscribe to a couple for immediate demo representation
-    'b2': true
+export default function ThreeDMap() {
+  const [viewport, setViewport] = useState({
+    longitude: 11.0182, // Heizhaus Nürnberg
+    latitude: 49.4566,
+    zoom: 14.5,
+    pitch: 50,
+    bearing: -15
   });
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [radius, setRadius] = useState(2);
+  const [userLocation, setUserLocation] = useState<{ latitude: number; longitude: number } | null>(null);
   
-  // User Alert Configuration
-  const [preferredBeer, setPreferredBeer] = useState<BeerType>('hell');
-  const [liveLogs, setLiveLogs] = useState<string[]>([
-    "📢 System online: Atzengold GPS & Multi-Beer Tracker initialized.",
-    "📡 Listening to live partner terminal events.",
-    "💡 Tip: Select your preferred beer & subscribe to venues to receive priority restock alerts."
-  ]);
-  
-  // 3D Tilt View Angle State
-  const [is3DView, setIs3DView] = useState(true);
+  const [filters, setFilters] = useState({
+    food: false,
+    dogFriendly: false,
+    openNow: false,
+    gastronomy: false, // On-Premise
+    retail: false,      // Off-Premise
+  });
 
-  // Filter venues based on user state
-  const filteredVenues = useMemo(() => {
-    return venues.filter(v => {
-      // City check
-      if (v.city !== selectedCity) return false;
-      
-      // Search query check (name or district)
-      if (searchQuery) {
-        const query = searchQuery.toLowerCase();
-        const matchName = v.name.toLowerCase().includes(query);
-        const matchDist = v.district.toLowerCase().includes(query);
-        const matchAddr = v.address.toLowerCase().includes(query);
-        if (!matchName && !matchDist && !matchAddr) return false;
-      }
-      
-      // Type filter
-      if (selectedType !== 'all') {
-        if (selectedType === 'Kneipe' && v.type !== 'Kneipe' && v.type !== 'Bar') return false;
-        if (selectedType === 'Späti' && v.type !== 'Späti') return false;
-        if (selectedType === 'Biergarten' && v.type !== 'Biergarten') return false;
-      }
-      
-      // Amenities check
-      if (outdoorFilter && !v.amenities.outdoor) return false;
-      if (dogFriendlyFilter && !v.amenities.dogFriendly) return false;
-      if (foodFilter && !v.amenities.food) return false;
-      
-      return true;
-    });
-  }, [venues, selectedCity, searchQuery, selectedType, outdoorFilter, dogFriendlyFilter, foodFilter]);
+  const [mobileView, setMobileView] = useState<'list' | 'map'>('list');
+  const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
+  const [announcement, setAnnouncement] = useState('');
 
-  // Handle selected spot default
-  useEffect(() => {
-    if (filteredVenues.length > 0) {
-      // Find matches
-      const exists = filteredVenues.some(v => v.id === selectedVenueId);
-      if (!exists) {
-        setSelectedVenueId(filteredVenues[0].id);
-      }
-    } else {
-      setSelectedVenueId(null);
-    }
-  }, [filteredVenues, selectedVenueId]);
+  const mapRef = useRef<MapRef>(null);
+  const [highContrast, setHighContrast] = useState(false);
+  const mapStyle = highContrast
+    ? "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json"
+    : "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
 
-  // Selected venue details
-  const selectedVenueDetails = useMemo(() => {
-    return venues.find(v => v.id === selectedVenueId) || null;
-  }, [venues, selectedVenueId]);
+  const [bounds, setBounds] = useState<[number, number, number, number] | null>(null);
 
-  // Subscribed venues count
-  const subscribedLocationsCount = useMemo(() => {
-    return Object.values(subscribedVenues).filter(Boolean).length;
-  }, [subscribedVenues]);
-
-  // Push new lines into the live log box
-  const addLog = (text: string) => {
-    const timestamp = new Date().toLocaleTimeString('de-DE', { hour12: false });
-    setLiveLogs(prev => [`[${timestamp}] ${text}`, ...prev.slice(0, 19)]);
+  const toggleFilter = (key: keyof typeof filters) => {
+    setFilters(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
-  // Restock logic for a specific beer variety
-  const handleBeerRestock = (venueId: string, beerId: BeerType, forceFull: boolean = false) => {
-    const venue = venues.find(v => v.id === venueId);
-    if (!venue) return;
+  // Calculate dynamic distances based on viewport center (or user location if preferred)
+  const venuesWithDynamicDistance = useMemo(() => {
+    return MOCK_VENUES.map(venue => {
+      const dist = getDistance(
+        viewport.latitude,
+        viewport.longitude,
+        venue.coordinates.latitude,
+        venue.coordinates.longitude
+      );
+      return { ...venue, distance: dist };
+    });
+  }, [viewport.latitude, viewport.longitude]);
 
-    let updatedBeerStock: 'full' | 'low' | 'empty' = 'full';
-    
-    setVenues(prev => prev.map(v => {
-      if (v.id === venueId) {
-        const updatedBeers = v.beers.map(b => {
-          if (b.id === beerId) {
-            // Determine next stock state
-            let nextStock: 'full' | 'low' | 'empty' = 'full';
-            if (!forceFull) {
-              if (b.stockLevel === 'empty') nextStock = 'full';
-              else if (b.stockLevel === 'low') nextStock = 'full';
-              else nextStock = 'low';
-            }
-            updatedBeerStock = nextStock;
-            return { ...b, stockLevel: nextStock };
-          }
-          return b;
-        });
+  // Filter and sort the results
+  const filteredVenues = useMemo(() => {
+    return venuesWithDynamicDistance
+      .filter(venue => {
+        if (venue.distance > radius) return false;
+        if (filters.openNow && !venue.isOpen) return false;
+        if (filters.food && !venue.hasFood) return false;
+        if (filters.dogFriendly && !venue.dogFriendly) return false;
+        if (filters.gastronomy && !venue.isGastronomy) return false;
+        if (filters.retail && venue.isGastronomy) return false;
+        return true;
+      })
+      .sort((a, b) => a.distance - b.distance);
+  }, [venuesWithDynamicDistance, radius, filters]);
 
-        // Recalculate Legacy composite stock level for map colors representation
-        const hasFull = updatedBeers.some(b => b.stockLevel === 'full');
-        const hasLow = updatedBeers.some(b => b.stockLevel === 'low');
-        const compositeStock: 'full' | 'low' | 'empty' = hasFull ? 'full' : hasLow ? 'low' : 'empty';
+  const points = useMemo(() => {
+    return filteredVenues.map(venue => ({
+      type: "Feature" as const,
+      properties: { cluster: false, venueId: venue.id, venue },
+      geometry: { type: "Point" as const, coordinates: [venue.coordinates.longitude, venue.coordinates.latitude] }
+    }));
+  }, [filteredVenues]);
 
-        return {
-          ...v,
-          beers: updatedBeers,
-          stockLevel: compositeStock,
-          lastUpdated: 'Ganz frisch'
-        };
-      }
-      return v;
+  const { clusters, supercluster } = useSupercluster({
+    points,
+    bounds,
+    zoom: viewport.zoom,
+    options: { radius: 75, maxZoom: 20 }
+  });
+
+  const handleZoomIn = () => { setViewport(v => ({ ...v, zoom: Math.min(v.zoom + 1, 20) })); setAnnouncement("Karte vergrößert."); };
+  const handleZoomOut = () => { setViewport(v => ({ ...v, zoom: Math.max(v.zoom - 1, 0) })); setAnnouncement("Karte verkleinert."); };
+  const handleResetNorth = () => { setViewport(v => ({ ...v, bearing: 0, pitch: 0 })); setAnnouncement("Kartenansicht auf Norden zurückgesetzt."); };
+  const handleToggleContrast = () => {
+    setHighContrast(prev => {
+      const next = !prev;
+      setAnnouncement(`Hoher Kontrast ${next ? 'aktiviert' : 'deaktiviert'}.`);
+      return next;
+    });
+  };
+
+  const updateBounds = () => {
+    if (mapRef.current) {
+      const b = mapRef.current.getMap().getBounds().toArray().flat() as [number, number, number, number];
+      setBounds(b);
+    }
+  };
+
+  // Dynamic screen reader announcements
+  useEffect(() => {
+    const filterDesc = [];
+    if (filters.gastronomy) filterDesc.push("Gastronomie");
+    if (filters.retail) filterDesc.push("Einzelhandel");
+    if (filters.openNow) filterDesc.push("Geöffnet");
+    const filterText = filterDesc.length > 0 ? ` (${filterDesc.join(', ')})` : '';
+    setAnnouncement(`${filteredVenues.length} Standorte gefunden im Umkreis von ${radius} km${filterText}.`);
+  }, [filteredVenues.length, radius, filters]);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!searchQuery.trim()) return;
+
+    const query = searchQuery.toLowerCase();
+    let newCenter = { latitude: 49.4566, longitude: 11.0182 }; // Default Nürnberg
+    let name = "Nürnberg";
+
+    if (query.includes('fürth')) {
+      newCenter = { latitude: 49.455, longitude: 11.018 };
+      name = "Fürth";
+    }
+
+    setViewport(prev => ({
+      ...prev,
+      latitude: newCenter.latitude,
+      longitude: newCenter.longitude,
+      zoom: 14.5,
+      pitch: 50,
+      bearing: -15
     }));
 
-    const beerObj = venue.beers.find(b => b.id === beerId);
-    const beerName = beerObj ? beerObj.name : beerId;
+    setAnnouncement(`Suche nach "${searchQuery}" erfolgreich. Karte zentriert auf ${name}.`);
+  };
 
-    // Log the event in our retro telemetry logger
-    addLog(`[RESTOCK EVENT] "${venue.name}" in ${venue.district} updated status of (${beerName}) to [${updatedBeerStock.toUpperCase()}].`);
-
-    // Priority Check: Does the user have active interest in this location or this beer?
-    const userIsInterestedInLocation = !!subscribedVenues[venueId];
-    const userPrefersThisBeer = beerId === preferredBeer;
-
-    if (updatedBeerStock === 'full') {
-      if (userPrefersThisBeer) {
-        // High-Priority Favorite Beer Restock Toast Notification!
-        const alertMsg = lang === 'en'
-          ? `🏆 PRIORITY RESTOCK ALERT! Your favorite "${beerName}" is fully back on tap at "${venue.name}" (${venue.district})! Grab your crew!`
-          : lang === 'de-BY'
-          ? `🏆 PROST-ALARM! Dei Lieblingsbier "${beerName}" gits wieder randvoll vom Fass im "${venue.name}" (${venue.district})! Geh schnell hie!`
-          : `🏆 FAVORITEN-ALARM! Dein bevorzugtes "${beerName}" ist wieder frisch eingetroffen bei "${venue.name}" (${venue.district})! Guten Durst!`;
-        
-        onTriggerNotification(alertMsg);
-        addLog(`🔥 [PRIORITY EMITTED] User expressed interest in ${beerName}. Restock match dispatched to user.`);
-      } else if (userIsInterestedInLocation) {
-        // Location subscription restock notification
-        const alertMsg = lang === 'en'
-          ? `🔔 RESTOCK WATCH: Fresh crates of Atzengold beer arrived at your subscribed venue: "${venue.name}"!`
-          : lang === 'de-BY'
-          ? `🔔 WECKER-ALARM: Frischer Atzengold Nachschub is eingetroffen bei deiner Kneipen: "${venue.name}"!`
-          : `🔔 RESTOCK-WECKER: Ein frischer Schwung Atzengold-Kisten wurde gerade abgeliefert bei: "${venue.name}"!`;
-          
-        onTriggerNotification(alertMsg);
-        addLog(`📡 [ALARM DISPATCHED] Restock alerts sent to location subscribers of "${venue.name}".`);
-      }
+  const handleGeolocation = () => {
+    if (!navigator.geolocation) {
+      setAnnouncement("Geolocation wird nicht von diesem Browser unterstützt.");
+      return;
     }
-  };
 
-  // Toggle Restock Notification subscription
-  const toggleNotificationSubscription = (id: string, name: string) => {
-    setSubscribedVenues(prev => {
-      const active = !prev[id];
-      if (active) {
-        const text = lang === 'en' 
-          ? `Subscribed to restock alerts for ${name}! We'll ping you the second the brewery truck rolls in.`
-          : lang === 'de-BY'
-          ? `Verfolgst jetzt "${name}"! Wir hauen dir a Nachricht raus, sobald frische Fässer abgeladen wern.`
-          : `Restock-Wecker für "${name}" aktiviert! Wir senden dir eine Push-Benachrichtigung, sobald frisches Hopfen eintrifft.`;
-        onTriggerNotification(text);
-        addLog(`🔔 user subscribed to live alert stream of: "${name}".`);
-      } else {
-        addLog(`🔕 user unsubscribed from: "${name}".`);
+    setAnnouncement("Standortsuche gestartet...");
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        setUserLocation({ latitude, longitude });
+        setViewport(prev => ({
+          ...prev,
+          latitude,
+          longitude,
+          zoom: 15,
+          pitch: 50,
+          bearing: -15
+        }));
+        setAnnouncement("Standort erfolgreich ermittelt. Karte zentriert auf Ihre Position.");
+      },
+      () => {
+        setAnnouncement("Standort konnte nicht ermittelt werden.");
       }
-      return {
-        ...prev,
-        [id]: active
-      };
-    });
+    );
   };
 
-  // Simulate an automated brewery truck route updating random partner taps
-  const simulateLiveTruckDelivery = () => {
-    // Pick 1-2 random locations and restock their empty or low beers
-    setLiveLogs(prev => [`🚛 [TRUCK ROUTE] Atzengold logistics truck departed Nuremberg warehouse.`, ...prev]);
-    
-    setTimeout(() => {
-      const randomIndex = Math.floor(Math.random() * venues.length);
-      const randomVenue = venues[randomIndex];
-      
-      const beerIds: BeerType[] = ['hell', 'dunkel', 'alkoholfrei'];
-      const randomBeerId = beerIds[Math.floor(Math.random() * beerIds.length)];
-      
-      handleBeerRestock(randomVenue.id, randomBeerId, true);
-    }, 1200);
-  };
-
-  // Restock All empty spots to fast play
-  const restockAllDrySpots = () => {
-    setLiveLogs(prev => ["⚡ [OVERRIDE PREP] Emergency restock command received. Deploying draft logistics.", ...prev]);
-    
-    venues.forEach(v => {
-      // Find empty beers and fill them up!
-      v.beers.forEach(b => {
-        if (b.stockLevel === 'empty') {
-          handleBeerRestock(v.id, b.id, true);
-        }
-      });
-    });
-
-    const text = lang === 'en'
-      ? `🚚 Emergency Restock completed! All taps replenished with fresh Kellerbier!`
-      : `🚚 Blitz-Nachschub erfolgreich! Alle Standorte haben wieder frische Kisten erhalten!`;
-    onTriggerNotification(text);
+  const handleSelectVenue = (venue: Venue) => {
+    setSelectedVenue(venue);
+    setViewport(prev => ({
+      ...prev,
+      latitude: venue.coordinates.latitude,
+      longitude: venue.coordinates.longitude,
+      zoom: 15.5,
+      pitch: 50,
+      bearing: -15
+    }));
+    setAnnouncement(`Ausgewählt: ${venue.name}. Details geladen.`);
   };
 
   return (
-    <section id="map-finder" className="relative bg-texture-paper py-24 px-4 md:px-8 overflow-hidden">
-      {/* Dynamic backdrop using misregistration effects */}
-      <div className="absolute inset-0 pointer-events-none opacity-20" style={{
-        backgroundImage: 'radial-gradient(circle at 50% 50%, var(--color-ink) 1px, transparent 1px)',
-        backgroundSize: '24px 24px'
-      }} />
-      <div className="absolute -top-[10%] -left-[10%] w-[120%] h-[120%] bg-gradient-to-b from-brand-light-200/50 to-transparent pointer-events-none mix-blend-overlay" />
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header */}
-        <div className="max-w-2xl mb-16 relative">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-light-300/80 mb-6 transform -rotate-2">
-            <Radio className="h-4 w-4 text-brand-dark-900 animate-pulse" />
-            <span className="text-sm font-mono font-bold text-brand-dark-900 tracking-widest uppercase">Live Supply Grid</span>
-          </div>
-          <h2 className="text-5xl sm:text-7xl font-black uppercase text-brand-dark-900 font-heading leading-none mb-6 tracking-tighter mix-blend-multiply">
-            FIND THE <span className="text-[var(--color-accent)]">GOLD</span>
-          </h2>
-          <p className="text-xl font-bold font-sans text-brand-dark-800 max-w-xl">
-            Real-time tracking of our kegs and bottles across the city. Green means go. Red means you're too late.
-          </p>
-          <div className="mt-8 max-w-xs">
-            <WheatDivider />
-          </div>
+    <section id="map-finder" className="relative w-full py-16 bg-brand-light-200 dark:bg-primary-deep">
+      {/* ARIA Live Region for accessibility announcements */}
+      <div className="sr-only" aria-live="polite" role="status">
+        {announcement}
+      </div>
+
+      <div className="max-w-7xl mx-auto flex flex-col rounded-2xl overflow-hidden shadow-2xl border border-brand-dark-900/10 dark:border-canvas/10 bg-white dark:bg-brand-dark-900">
+        
+        {/* Mobile View Toggles */}
+        <div className="flex lg:hidden bg-gray-50 dark:bg-brand-dark-900 border-b border-gray-100 dark:border-canvas/10 p-2 justify-center gap-2">
+          <button 
+            onClick={() => setMobileView('list')}
+            className={`flex-1 py-2.5 px-4 text-sm font-bold rounded-lg transition-colors flex items-center justify-center gap-2 ${mobileView === 'list' ? 'bg-primary text-white' : 'bg-white dark:bg-primary-deep text-gray-700 dark:text-canvas hover:bg-gray-100 dark:hover:bg-brand-dark-900 border dark:border-canvas/15'}`}
+            aria-label="Ergebnisse als Liste anzeigen"
+          >
+            <List className="w-4 h-4" /> Liste
+          </button>
+          <button 
+            onClick={() => setMobileView('map')}
+            className={`flex-1 py-2.5 px-4 text-sm font-bold rounded-lg transition-colors flex items-center justify-center gap-2 ${mobileView === 'map' ? 'bg-primary text-white' : 'bg-white dark:bg-primary-deep text-gray-700 dark:text-canvas hover:bg-gray-100 dark:hover:bg-brand-dark-900 border dark:border-canvas/15'}`}
+            aria-label="Ergebnisse auf Karte anzeigen"
+          >
+            <MapPin className="w-4 h-4" /> Karte
+          </button>
         </div>
 
-        {/* Main Grid: Control bar + Left Finder + Right interactive map */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          
-          {/* Filter, list, and details column (Left Side, 5 Cols) */}
-          <div className="lg:col-span-5 flex flex-col space-y-6">
+        <div className="h-[750px] flex flex-row relative">
+          {/* Left Panel: Beer Finder UI & Results */}
+          <div className={`w-full lg:w-[450px] bg-white dark:bg-brand-dark-900 h-full overflow-y-auto border-r border-brand-dark-900/10 dark:border-canvas/10 z-10 flex flex-col custom-scrollbar ${mobileView === 'list' ? 'block' : 'hidden lg:flex'}`}>
             
-            {/* Interactive Control Panel */}
-            <div className="bg-brand-light-300/80 backdrop-blur-sm p-6 relative rounded-xl border border-brand-dark-900/10 mix-blend-multiply">
-              <div className="absolute -top-3 -right-3 bg-[var(--color-accent)] text-brand-dark-900 text-[10px] font-mono font-bold px-3 py-1.5 rotate-3">
-                FILTERS
-              </div>
-              <h3 className="text-lg font-black text-brand-dark-900 uppercase font-heading mb-4 flex items-center gap-2">
-                <Filter className="h-5 w-5 text-brand-dark-900" />
-                Network Filters
-              </h3>
+            <div className="p-6 space-y-6">
               
-              {/* City Selection Toggle */}
-              <div className="flex p-1 bg-brand-light-200 rounded-lg mb-6 shadow-inner border border-brand-dark-900/10">
-                <button
-                  onClick={() => setSelectedCity('Franconia')}
-                  className={`relative flex-1 py-2 text-xs font-mono font-bold uppercase transition-all z-10 rounded-md ${
-                    selectedCity === 'Franconia' ? 'bg-brand-dark-900 text-brand-light-200 shadow-md' : 'text-brand-dark-600 hover:text-brand-dark-900'
-                  }`}
+              {/* Card 1: Geolocation & Search */}
+              <div className="bg-white dark:bg-primary-deep rounded-xl border border-gray-200 dark:border-canvas/10 p-5 shadow-sm">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-canvas">Standort bestimmen</h3>
+                  <CheckCircle2 className="w-5 h-5 text-primary" fill="currentColor" stroke="white" />
+                </div>
+
+                <button 
+                  onClick={handleGeolocation}
+                  className="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-[0.98]"
+                  aria-label="Aktuellen GPS-Standort verwenden"
                 >
-                  Franconia
+                  <Locate className="w-4 h-4" />
+                  Mein GPS-Standort
                 </button>
-                <button
-                  onClick={() => setSelectedCity('Berlin')}
-                  className={`relative flex-1 py-2 text-xs font-mono font-bold uppercase transition-all z-10 rounded-md ${
-                    selectedCity === 'Berlin' ? 'bg-brand-dark-900 text-brand-light-200 shadow-md' : 'text-brand-dark-600 hover:text-brand-dark-900'
-                  }`}
-                >
-                  Berlin
-                </button>
+
+                <div className="mt-5 pt-4 border-t border-gray-100 dark:border-canvas/10">
+                  <form onSubmit={handleSearch} className="space-y-2">
+                    <label htmlFor="address-search" className="text-sm font-medium text-gray-700 dark:text-canvas/80 block">
+                      Oder Adresse eingeben:
+                    </label>
+                    <div className="flex gap-2">
+                      <input 
+                        id="address-search"
+                        type="text" 
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="z.B. Nürnberg, Fürth" 
+                        className="flex-1 border border-gray-300 dark:border-canvas/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-gray-900 dark:text-canvas bg-white dark:bg-brand-dark-900"
+                      />
+                      <button 
+                        type="submit"
+                        className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium transition-transform active:scale-[0.98] hover:opacity-90 flex items-center gap-1"
+                        aria-label="Ort suchen"
+                      >
+                        <Search className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </form>
+                </div>
               </div>
 
-              {/* Filter toggles (Späti, Biergarten, Kneipe) */}
-              <div className="space-y-3">
-                <label className="flex items-center justify-between p-3 bg-brand-light-200 rounded-lg cursor-pointer hover:bg-brand-light-100 transition-colors group border border-brand-dark-900/5 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xl group-hover:scale-110 transition-transform">🏪</span>
-                    <span className="text-sm font-bold text-brand-dark-900 font-sans uppercase">Spätis & Shops</span>
-                  </div>
-                  <div className={`w-10 h-5 rounded-full p-0.5 transition-colors ${selectedType === 'Späti' ? 'bg-brand-dark-900' : 'bg-brand-dark-900/20'}`}>
-                    <div className={`w-4 h-4 rounded-full bg-white transition-transform ${selectedType === 'Späti' ? 'translate-x-5' : 'translate-x-0'}`} />
-                  </div>
-                </label>
-                
-                <label className="flex items-center justify-between p-3 bg-brand-light-200 rounded-lg cursor-pointer hover:bg-brand-light-100 transition-colors group border border-brand-dark-900/5 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xl group-hover:scale-110 transition-transform">🌳</span>
-                    <span className="text-sm font-bold text-brand-dark-900 font-sans uppercase">Biergärten</span>
-                  </div>
-                  <div className={`w-10 h-5 rounded-full p-0.5 transition-colors ${selectedType === 'Biergarten' ? 'bg-brand-dark-900' : 'bg-brand-dark-900/20'}`}>
-                    <div className={`w-4 h-4 rounded-full bg-white transition-transform ${selectedType === 'Biergarten' ? 'translate-x-5' : 'translate-x-0'}`} />
-                  </div>
-                </label>
+              {/* Card 2: Filter Options */}
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-canvas">Suchoptionen</h3>
+                  <p className="text-sm text-gray-500 dark:text-canvas/60">Filter werden automatisch angewendet</p>
+                </div>
 
-                <label className="flex items-center justify-between p-3 bg-brand-light-200 rounded-lg cursor-pointer hover:bg-brand-light-100 transition-colors group border border-brand-dark-900/5 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xl group-hover:scale-110 transition-transform">🍻</span>
-                    <span className="text-sm font-bold text-brand-dark-900 font-sans uppercase">Kneipen & Bars</span>
+                {/* Radius Slider */}
+                <div className="pt-2">
+                  <div className="flex justify-between items-center mb-3">
+                    <label htmlFor="radius-slider" className="text-sm font-medium text-gray-900 dark:text-canvas">Suchradius</label>
+                    <span className="text-sm text-gray-600 dark:text-canvas/80 font-mono font-bold">{radius} km</span>
                   </div>
-                  <div className={`w-10 h-5 rounded-full p-0.5 transition-colors ${selectedType === 'Kneipe' ? 'bg-brand-dark-900' : 'bg-brand-dark-900/20'}`}>
-                    <div className={`w-4 h-4 rounded-full bg-white transition-transform ${selectedType === 'Kneipe' ? 'translate-x-5' : 'translate-x-0'}`} />
+                  <input 
+                    id="radius-slider"
+                    type="range" 
+                    min="0.5" 
+                    max="10" 
+                    step="0.5"
+                    value={radius}
+                    onChange={(e) => setRadius(parseFloat(e.target.value))}
+                    className="w-full h-2 bg-gray-200 dark:bg-canvas/10 text-gray-200 dark:text-canvas/10 rounded-lg appearance-none cursor-pointer accent-primary"
+                    style={{ background: `linear-gradient(to right, var(--color-primary) 0%, var(--color-primary) ${(radius - 0.5) / 9.5 * 100}%, currentColor ${(radius - 0.5) / 9.5 * 100}%, currentColor 100%)` }}
+                  />
+                </div>
+
+                {/* High-Contrast Toggle Badges */}
+                <div className="pt-2 border-t border-gray-100 dark:border-canvas/10 space-y-3">
+                  <div>
+                    <label className="text-xs font-bold text-gray-500 dark:text-canvas/50 uppercase tracking-widest block mb-2">Betriebsart</label>
+                    <div className="flex flex-wrap gap-2">
+                      <button 
+                        onClick={() => toggleFilter('gastronomy')}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${filters.gastronomy ? 'bg-primary text-white border-primary' : 'bg-white dark:bg-brand-dark-900 text-gray-700 dark:text-canvas/80 border-gray-200 dark:border-canvas/10 hover:bg-gray-50 dark:hover:bg-primary-deep'}`}
+                        aria-pressed={filters.gastronomy}
+                      >
+                        Gastronomie (On-Premise)
+                      </button>
+                      <button 
+                        onClick={() => toggleFilter('retail')}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${filters.retail ? 'bg-primary text-white border-primary' : 'bg-white dark:bg-brand-dark-900 text-gray-700 dark:text-canvas/80 border-gray-200 dark:border-canvas/10 hover:bg-gray-50 dark:hover:bg-primary-deep'}`}
+                        aria-pressed={filters.retail}
+                      >
+                        Einzelhandel (Off-Premise)
+                      </button>
+                    </div>
                   </div>
-                </label>
+
+                  <div>
+                    <label className="text-xs font-bold text-gray-500 dark:text-canvas/50 uppercase tracking-widest block mb-2">Zusatzfilter</label>
+                    <div className="flex flex-wrap gap-2">
+                      <button 
+                        onClick={() => toggleFilter('openNow')}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${filters.openNow ? 'bg-primary text-white border-primary' : 'bg-white dark:bg-brand-dark-900 text-gray-700 dark:text-canvas/80 border-gray-200 dark:border-canvas/10 hover:bg-gray-50 dark:hover:bg-primary-deep'}`}
+                        aria-pressed={filters.openNow}
+                      >
+                        <Clock className="w-3.5 h-3.5" />
+                        Jetzt geöffnet
+                      </button>
+                      <button 
+                        onClick={() => toggleFilter('food')}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${filters.food ? 'bg-primary text-white border-primary' : 'bg-white dark:bg-brand-dark-900 text-gray-700 dark:text-canvas/80 border-gray-200 dark:border-canvas/10 hover:bg-gray-50 dark:hover:bg-primary-deep'}`}
+                        aria-pressed={filters.food}
+                      >
+                        <Utensils className="w-3.5 h-3.5" />
+                        Speisen
+                      </button>
+                      <button 
+                        onClick={() => toggleFilter('dogFriendly')}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${filters.dogFriendly ? 'bg-primary text-white border-primary' : 'bg-white dark:bg-brand-dark-900 text-gray-700 dark:text-canvas/80 border-gray-200 dark:border-canvas/10 hover:bg-gray-50 dark:hover:bg-primary-deep'}`}
+                        aria-pressed={filters.dogFriendly}
+                      >
+                        <PawPrint className="w-3.5 h-3.5" />
+                        Hundefreundlich
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Dynamic Results List */}
-            <div className="flex-1 min-h-[300px] bg-brand-light-200 rounded-xl flex flex-col relative overflow-hidden border border-brand-dark-900/10 shadow-sm mix-blend-multiply">
-              <div className="p-4 border-b border-brand-dark-900/10 bg-brand-light-300 flex justify-between items-center">
-                <h3 className="text-sm font-black text-brand-dark-900 uppercase tracking-widest flex items-center gap-2 font-heading">
-                  <MapPin className="h-4 w-4 text-brand-dark-900" />
-                  Active Locations
-                </h3>
-                <span className="text-[10px] font-mono text-brand-dark-900 bg-brand-dark-900/5 px-2 py-1 rounded-full">
-                  {filteredVenues.length} {filteredVenues.length === 1 ? 'SPOT' : 'SPOTS'}
-                </span>
+            {/* Divider */}
+            <div className="h-2 w-full bg-gray-50 dark:bg-brand-dark-900 border-y border-gray-100 dark:border-canvas/10" />
+
+            {/* Ordered List View (WCAG Savior) */}
+            <div className="p-6 flex-1 bg-white dark:bg-brand-dark-900">
+              <div className="mb-6">
+                <h2 className="text-xl font-bold text-gray-900 dark:text-canvas mb-2">Atzengold Verkaufsstellen</h2>
+                <div className="inline-block bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
+                  {filteredVenues.length} Partner gefunden
+                </div>
               </div>
-              
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar bg-transparent">
+
+              <ol id="venue-list-start" tabIndex={-1} className="space-y-4 pb-20 focus:outline-none">
                 {filteredVenues.length === 0 ? (
-                  <div className="h-full flex flex-col items-center justify-center text-brand-dark-600 space-y-2 p-8 text-center">
-                    <Coffee className="h-8 w-8 opacity-20" />
-                    <p className="text-sm font-mono font-bold uppercase">No locations match your current filters.</p>
-                  </div>
+                  <p className="text-gray-500 dark:text-canvas/60 text-sm py-4">Keine Verkaufsstellen im ausgewählten Umkreis gefunden.</p>
                 ) : (
-                  filteredVenues.map((v) => (
-                    <div 
-                      key={`list-${v.id}`}
-                      onClick={() => setSelectedVenueId(v.id)}
-                      className={`p-4 rounded-xl transition-all cursor-pointer group relative ${
-                        selectedVenueId === v.id 
-                          ? 'bg-brand-light-300 border border-[var(--color-accent)] shadow-md -translate-y-1' 
-                          : 'bg-white border border-brand-dark-900/5 hover:shadow-md hover:-translate-y-1'
-                      }`}
+                  filteredVenues.map((venue, idx) => (
+                    <li 
+                      key={venue.id}
+                      onClick={() => handleSelectVenue(venue)}
+                      className={`border rounded-xl p-4 transition-all cursor-pointer shadow-sm focus-within:ring-2 focus-within:ring-primary ${selectedVenue?.id === venue.id ? 'border-primary bg-primary/5 dark:bg-primary/10' : 'border-gray-200 dark:border-canvas/10 hover:border-gray-300 dark:hover:border-canvas/20 bg-white dark:bg-primary-deep'}`}
                     >
-                      <div className="flex justify-between items-start mb-2">
-                        <h4 className="font-black text-brand-dark-900 text-lg uppercase leading-none font-heading">
-                          {v.name}
-                        </h4>
-                        <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full ${
-                          v.stockLevel === 'full' ? 'bg-emerald-100 text-emerald-800' : 
-                          v.stockLevel === 'low' ? 'bg-amber-100 text-amber-800' : 
-                          'bg-red-100 text-red-800'
-                        }`}>
-                          {v.stockLevel}
-                        </span>
-                      </div>
-                      
-                      <div className="flex justify-between items-end mt-4">
-                        <p className="text-xs text-brand-dark-700 font-mono font-bold flex items-center gap-1 uppercase">
-                          {v.type === 'Späti' ? '🏪' : v.type === 'Biergarten' ? '🌳' : '🍻'} {v.type}
-                        </p>
-                        
-                        <button 
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleNotificationSubscription(v.id, v.name);
-                          }}
-                          className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full transition-all flex items-center gap-1 ${
-                            subscribedVenues[v.id] 
-                              ? 'bg-brand-dark-900 text-brand-light-200' 
-                              : 'bg-brand-light-200 text-brand-dark-900 hover:bg-brand-light-300'
-                          }`}
-                        >
-                          <Bell className={`h-3 w-3 ${subscribedVenues[v.id] ? 'fill-current' : ''}`} />
-                          {subscribedVenues[v.id] ? 'Subscribed' : 'Alert Me'}
-                        </button>
-                      </div>
-                    </div>
+                      <button 
+                        className="w-full text-left focus:outline-none" 
+                        aria-label={`${idx + 1}. ${venue.name}, ${venue.type}, Entfernung: ${venue.distance} Kilometer. Klicken für Details.`}
+                      >
+                        <div className="flex justify-between items-start mb-2">
+                          <h4 className="font-bold text-lg text-gray-900 dark:text-canvas leading-tight">{venue.name}</h4>
+                          <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${venue.isOpen ? 'bg-emerald-600 text-white' : 'bg-gray-200 dark:bg-brand-dark-900 text-gray-700 dark:text-canvas/70'}`}>
+                            {venue.isOpen ? 'Geöffnet' : 'Geschlossen'}
+                          </span>
+                        </div>
+
+                        <div className="flex justify-between items-center mb-3">
+                          <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-canvas/70 font-bold">
+                            <MapPin className="w-4 h-4 text-gray-400 dark:text-canvas/40" />
+                            {venue.distance} km
+                          </div>
+                          <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-canvas/70 font-bold">
+                            <Clock className="w-4 h-4 text-gray-400 dark:text-canvas/40" />
+                            {venue.openingHours}
+                          </div>
+                        </div>
+
+                        <div className="flex justify-between items-center">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-bold text-gray-800 dark:text-canvas px-2.5 py-1 border border-gray-200 dark:border-canvas/10 bg-gray-50 dark:bg-brand-dark-900 rounded-full">
+                              {venue.type}
+                            </span>
+                            {venue.hasFood && (
+                              <div className="bg-orange-50 dark:bg-orange-950 text-orange-700 dark:text-orange-300 p-1.5 rounded-full" title="Speisenangebot">
+                                <Utensils className="w-3.5 h-3.5" />
+                              </div>
+                            )}
+                            {venue.dogFriendly && (
+                              <div className="bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 p-1.5 rounded-full" title="Hundefreundlich">
+                                <PawPrint className="w-3.5 h-3.5" />
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Star className="w-4 h-4 text-amber-500" fill="currentColor" />
+                            <span className="text-sm font-bold text-gray-800 dark:text-canvas">{venue.rating}</span>
+                          </div>
+                        </div>
+                      </button>
+                    </li>
                   ))
                 )}
-              </div>
+              </ol>
             </div>
           </div>
 
-          {/* Interactive Isometric / flat custom map column (Right Side, 7 Cols) */}
-          <div className="lg:col-span-7 flex flex-col">
-            <div className="relative flex-1 min-h-[480px] lg:min-h-full rounded-3xl bg-texture-paper p-1.5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col border border-brand-dark-900/10 mix-blend-multiply">
-              <div 
-                className="relative flex-1 rounded-[calc(1.5rem-0.375rem)] border border-brand-dark-900/5 bg-brand-light-200/50 p-6 overflow-hidden flex flex-col justify-between"
-              >
-                {/* Overlay brand logo watermark */}
-                <div className="absolute top-5 right-5 pointer-events-none select-none z-10 text-right opacity-15">
-                  <p className="text-xl font-black font-sans tracking-tight text-brand-dark-900 leading-none">ATZENGOLD</p>
-                  <p className="text-[10px] font-mono text-magenta">MAP SYSTEM // V2.2</p>
+          {/* Right Panel: MapLibre Map */}
+          <div className={`flex-1 relative h-full bg-[#EFEFE8] ${mobileView === 'map' ? 'block' : 'hidden lg:block'}`}>
+            <a href="#venue-list-start" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:text-primary focus:p-4 focus:font-bold focus:shadow-xl rounded-lg top-4 left-4 outline-none border-2 border-primary">
+              Zur Liste überspringen (Skip Map)
+            </a>
+            
+            <Map
+              {...viewport}
+              ref={mapRef}
+              onLoad={updateBounds}
+              onMove={evt => {
+                setViewport(evt.viewState);
+                updateBounds();
+              }}
+              mapStyle={mapStyle}
+              attributionControl={false}
+            >
+              {/* On-Map Accessibility Controls */}
+              <div className="absolute top-4 right-4 flex flex-col gap-2 z-10 pointer-events-auto">
+                <div className="bg-white dark:bg-brand-dark-900 rounded-lg shadow-xl border border-gray-200 dark:border-canvas/10 overflow-hidden flex flex-col">
+                  <button onClick={handleZoomIn} aria-label="Hineinzoomen" title="Hineinzoomen" className="w-[44px] h-[44px] flex items-center justify-center text-gray-700 dark:text-canvas hover:bg-gray-100 dark:hover:bg-primary-deep hover:text-accent focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary border-b border-gray-200 dark:border-canvas/10">
+                    <Plus strokeWidth={3} className="w-5 h-5" />
+                  </button>
+                  <button onClick={handleZoomOut} aria-label="Herauszoomen" title="Herauszoomen" className="w-[44px] h-[44px] flex items-center justify-center text-gray-700 dark:text-canvas hover:bg-gray-100 dark:hover:bg-primary-deep hover:text-accent focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary">
+                    <Minus strokeWidth={3} className="w-5 h-5" />
+                  </button>
                 </div>
 
-                {/* Grid map stage context */}
-                <div className="absolute top-4 left-4 z-10 bg-brand-light-300/80 px-4 py-2 rounded-full border border-brand-dark-900/10 backdrop-blur-md shadow-sm">
-                  <p className="text-xs font-mono text-brand-dark-900 flex items-center gap-2 uppercase font-bold">
-                    <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-                    Showing: {selectedCity === 'Franconia' ? 'Franconia (Fürth/Nürnberg)' : 'Berlin Core'}
-                  </p>
-                </div>
+                {(viewport.bearing !== 0 || viewport.pitch !== 0) && (
+                  <button onClick={handleResetNorth} aria-label="Nach Norden ausrichten" title="Nach Norden ausrichten" className="w-[44px] h-[44px] bg-white dark:bg-brand-dark-900 rounded-lg shadow-xl border border-gray-200 dark:border-canvas/10 flex items-center justify-center text-gray-700 dark:text-canvas hover:bg-gray-100 dark:hover:bg-primary-deep hover:text-accent focus:outline-none focus:ring-2 focus:ring-primary">
+                    <Compass className="w-5 h-5" style={{ transform: `rotate(${-viewport.bearing}deg)` }} />
+                  </button>
+                )}
 
-                {/* Map Canvas Outer Boundary */}
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="absolute h-[80%] w-[80%] rounded-full bg-gradient-to-tr from-magenta/5 to-transparent blur-3xl opacity-60" />
-                </div>
+                <button onClick={handleGeolocation} aria-label="Eigenen Standort auf der Karte finden" title="Eigenen Standort auf der Karte finden" className="w-[44px] h-[44px] bg-white dark:bg-brand-dark-900 rounded-lg shadow-xl border border-gray-200 dark:border-canvas/10 flex items-center justify-center text-gray-700 dark:text-canvas hover:bg-gray-100 dark:hover:bg-primary-deep hover:text-accent focus:outline-none focus:ring-2 focus:ring-primary">
+                  <Locate className="w-5 h-5" />
+                </button>
 
-                <div className="relative w-full h-[380px] lg:h-[400px] mx-auto flex items-center justify-center">
-                  <div 
-                    className="relative w-full max-w-[500px] h-[350px] transition-all duration-700 ease-out flex items-center justify-center transform-gpu"
-                    style={{
-                      transform: is3DView 
-                        ? 'perspective(1000px) rotateX(46deg) rotateY(-5deg) rotateZ(-12deg)'
-                        : 'perspective(1000px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)',
-                    }}
-                  >
-                    <div 
-                      className="absolute inset-0 rounded-3xl bg-texture-paper p-4 pointer-events-auto flex flex-col justify-between border border-brand-dark-900/10"
-                      style={{ boxShadow: '0 20px 40px oklch(0 0 0 / 0.2)' }}
-                    >
-                      <div 
-                        className="absolute inset-0 rounded-3xl bg-[size:24px_24px] opacity-30 pointer-events-none" 
-                        style={{ backgroundImage: 'radial-gradient(var(--color-ink) 1px, transparent 1px)' }}
-                      />
-                      
-                      <div className="absolute inset-x-0 top-1/3 h-5 bg-brand-light-300 border-y border-brand-dark-900/80 transform translate-y-2 pointer-events-none rotate-6" />
-                      <div className="absolute inset-y-0 left-1/4 w-4 bg-brand-light-300 border-x border-brand-dark-900/80 transform translate-x-4 pointer-events-none -rotate-12" />
-                      <div className="absolute inset-y-0 left-2/3 w-6 bg-magenta/10 border-x border-magenta/20 transform translate-x-2 pointer-events-none rotate-45 flex items-center justify-center">
-                        <span className="text-[9px] text-magenta/30 tracking-widest font-mono uppercase whitespace-nowrap rotate-90 select-none">
-                          {selectedCity === 'Franconia' ? 'PEGNITZ CANAL' : 'SPREE RIVERWAY'}
-                        </span>
-                      </div>
-
-                      <div className="absolute top-10 left-10 text-[10px] uppercase font-mono text-brand-dark-600 tracking-wider rotate-12 select-none pointer-events-none">
-                        {selectedCity === 'Franconia' ? '📍 FÜ-Atzenhof' : '📍 X-Berg 36'}
-                      </div>
-                      <div className="absolute bottom-16 right-16 text-[10px] uppercase font-mono text-brand-dark-600 tracking-wider -rotate-6 select-none pointer-events-none">
-                        {selectedCity === 'Franconia' ? '🏰 Kaiserburg' : '🗼 Alexanderplatz'}
-                      </div>
-
-                      {/* Animated Hotspot Pins Overlay */}
-                      <div className="absolute inset-0 p-6 pointer-events-auto">
-                        {filteredVenues.map((v) => {
-                          const isSelected = v.id === selectedVenueId;
-                          const isSubscribed = !!subscribedVenues[v.id];
-                          
-                          // Icon mapping
-                          const iconText = v.type === 'Späti' ? '🏪' : v.type === 'Biergarten' ? '🌳' : '🍻';
-
-                          // Stock colors based on whether preferred beer is stocked!
-                          const preferredBeerStock = v.beers?.find(b => b.id === preferredBeer)?.stockLevel || 'full';
-                          
-                          let glowColor = 'bg-emerald-500 ring-emerald-400/40 text-emerald-400';
-                          if (preferredBeerStock === 'low') {
-                            glowColor = 'bg-magenta ring-magenta/40 text-magenta';
-                          } else if (preferredBeerStock === 'empty') {
-                            glowColor = 'bg-red-500 ring-red-400/40 text-red-500';
-                          }
-
-                          // Determine unique position
-                          const styleX = `${v.coordinates.x}%`;
-                          const styleY = `${v.coordinates.y}%`;
-
-                          return (
-                            <div
-                              key={v.id}
-                              className="absolute transition-all duration-300 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer z-20 group"
-                              style={{ left: styleX, top: styleY }}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedVenueId(v.id);
-                              }}
-                            >
-                              
-                              {/* Visual Hotspot 3D Stack */}
-                              <div className="relative flex flex-col items-center">
-                                
-                                {/* Glowing Ring Ripple */}
-                                <span className={`absolute inline-flex h-12 w-12 rounded-full opacity-60 animate-ping pointer-events-none ${
-                                  isSelected ? 'bg-magenta/20' : 'bg-transparent'
-                                }`} />
-
-                                {/* Glowing Pin Bubble */}
-                                <div 
-                                  className={`flex items-center justify-center p-2 rounded-xl transition-all duration-300 border shadow-lg ${
-                                    isSelected 
-                                      ? 'bg-magenta text-zinc-950 border-magenta scale-125 z-30 ring-4 ring-magenta/30' 
-                                      : 'bg-brand-light-300 hover:bg-zinc-850 text-brand-dark-900 border-brand-dark-900'
-                                    }`}
-                                  style={{
-                                    // Counteract tilt perspective so labels face the reader cleanly
-                                    transform: is3DView 
-                                      ? 'rotateZ(12deg) rotateY(0) rotateX(-46deg) translateZ(10px)'
-                                      : 'none',
-                                  }}
-                                >
-                                  {renderSpotIcon(v.type, isSelected)}
-                                  
-                                  {/* Micro-led notifier representing preferred beer's live stock! */}
-                                  <span className={`absolute -top-1 -right-1 h-3 w-3 rounded-full border border-zinc-950 ${glowColor}`} />
-                                  
-                                  {/* Active notification bell indicator */}
-                                  {isSubscribed && (
-                                    <span className="absolute -bottom-1 -left-1 flex h-4 w-4 items-center justify-center rounded-full bg-magenta text-zinc-950 text-[8px] font-bold ring-1 ring-zinc-950">
-                                      <Bell className="h-2.5 w-2.5 fill-current" strokeWidth={1.2} />
-                                    </span>
-                                  )}
-                                </div>
-
-                                {/* Rich Interactive Pin Popup Details Bubble */}
-                                {isSelected && (
-                                  <div 
-                                    className="absolute -top-44 bg-brand-light-200/95 backdrop-blur-md border border-brand-dark-900/10 text-left p-4 rounded-2xl w-56 z-50 animate-scaleUp pointer-events-auto cursor-default font-sans shadow-xl"
-                                    style={{
-                                      transform: is3DView 
-                                        ? 'rotateZ(12deg) rotateY(0) rotateX(-46deg) translateY(-20px)'
-                                        : 'none',
-                                    }}
-                                    onClick={(e) => {
-                                      // Prevent clicks inside popup from resetting selections
-                                      e.stopPropagation();
-                                    }}
-                                  >
-                                    <div className="flex justify-between items-start border-b border-zinc-850 pb-2 mb-2">
-                                      <span className="text-[9px] font-mono font-bold text-magenta uppercase tracking-widest leading-none bg-magenta/10 px-1.5 py-0.5 rounded">
-                                        {v.type}
-                                      </span>
-                                      <button 
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setSelectedVenueId(null);
-                                        }}
-                                        className="text-brand-dark-700 hover:text-brand-dark-900 text-xs leading-none p-0.5 cursor-pointer font-bold"
-                                        title="Close Popup"
-                                      >
-                                        ✕
-                                      </button>
-                                    </div>
-                                    
-                                    <h4 className="text-xs font-black text-brand-dark-900 uppercase leading-snug tracking-tight m-0 select-none">
-                                      {v.name}
-                                    </h4>
-                                    
-                                    <p className="text-[10px] text-brand-dark-800 mt-1 select-all flex items-center gap-1">
-                                      <MapPin className="h-3 w-3 text-magenta shrink-0" strokeWidth={1.2} />
-                                      {v.address}
-                                    </p>
-                                    
-                                    {/* Amenities list on the popup itself */}
-                                    <div className="flex flex-wrap gap-1 mt-2 mb-1">
-                                      {v.amenities.outdoor && (
-                                        <span className="text-[8px] font-mono bg-brand-light-300 border border-brand-dark-900 text-zinc-350 px-1.5 py-0.5 rounded hover:text-brand-dark-900 inline-flex items-center gap-1 leading-none">
-                                          <Compass className="h-2 w-2 text-brand-dark-800" strokeWidth={1.2} /> Outdoor
-                                        </span>
-                                      )}
-                                      {v.amenities.dogFriendly && (
-                                        <span className="text-[8px] font-mono bg-brand-light-300 border border-brand-dark-900 text-zinc-350 px-1.5 py-0.5 rounded hover:text-brand-dark-900 inline-flex items-center gap-1 leading-none">
-                                          <PawPrint className="h-2 w-2 text-brand-dark-800" strokeWidth={1.2} /> Dogs
-                                        </span>
-                                      )}
-                                      {v.amenities.food && (
-                                        <span className="text-[8px] font-mono bg-brand-light-300 border border-brand-dark-900 text-zinc-350 px-1.5 py-0.5 rounded hover:text-brand-dark-900 inline-flex items-center gap-1 leading-none">
-                                          <Utensils className="h-2 w-2 text-brand-dark-800" strokeWidth={1.2} /> Menu
-                                        </span>
-                                      )}
-                                    </div>
-
-                                    {/* Stock level info badge */}
-                                    <div className="mt-2 text-[9px] font-mono flex items-center justify-between text-brand-dark-700 border-t border-zinc-850 pt-2 select-none">
-                                      <span>Inventory:</span>
-                                      <span className={`font-mono font-bold uppercase text-[8px] px-1.5 py-0.2 rounded border ${
-                                        v.stockLevel === 'full' 
-                                          ? 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10' 
-                                          : v.stockLevel === 'low' 
-                                          ? 'text-magenta border-magenta/20 bg-magenta/10' 
-                                          : 'text-red-550 border-red-500/20 bg-red-500/15'
-                                      }`}>
-                                        {v.stockLevel}
-                                      </span>
-                                    </div>
-                                  </div>
-                                )}
-
-                                {/* Mini Name Label displayed above active hovered spots when NOT selected */}
-                                {!isSelected && (
-                                  <div 
-                                    className="absolute -bottom-8 bg-brand-dark-900 text-brand-light-200 py-1 px-2 rounded-full text-[10px] font-mono font-bold whitespace-nowrap shadow-lg pointer-events-none transition-all duration-200 opacity-0 translate-y-1 scale-90 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100"
-                                    style={{
-                                      transform: is3DView 
-                                        ? 'rotateZ(12deg) rotateY(0) rotateX(-46deg) translateY(6px)'
-                                        : 'none',
-                                    }}
-                                  >
-                                    {v.name}
-                                  </div>
-                                )}
-
-                                {/* Isometric Vertical Stand Pipe to anchor pin on flat surface */}
-                                {is3DView && (
-                                  <div className="w-0.5 h-6 bg-gradient-to-t from-zinc-700 to-zinc-600 mt-1 opacity-60 shadow" />
-                                )}
-
-                              </div>
-
-                            </div>
-                          );
-                        })}
-                      </div>
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-                {/* Map Help Legend Panel */}
-                <div className="mt-4 bg-brand-light-200/80 p-4 rounded-2xl border border-brand-dark-900/10 flex flex-wrap justify-between items-center gap-3 z-10 backdrop-blur-md shadow-sm">
-                  <span className="text-xs font-mono text-brand-dark-700 uppercase tracking-tight flex items-center gap-1.5 font-bold">
-                    <Flame className="h-3 w-3 text-red-500" strokeWidth={1.2} />
-                    Preferred Beer Status Indicator:
-                  </span>
-                  <div className="flex flex-wrap items-center gap-4 text-xs">
-                    <span className="flex items-center gap-1.5 text-brand-dark-900">
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 border border-brand-dark-900" />
-                      Preferred in Stock
-                    </span>
-                    <span className="flex items-center gap-1.5 text-brand-dark-900">
-                      <span className="h-2.5 w-2.5 rounded-full bg-magenta border border-brand-dark-900" />
-                      Preferred Low
-                    </span>
-                    <span className="flex items-center gap-1.5 text-brand-dark-900">
-                      <span className="h-2.5 w-2.5 rounded-full bg-red-500 border border-brand-dark-900" />
-                      Preferred Empty
-                    </span>
-                  </div>
-                </div>
-
+                <button onClick={handleToggleContrast} aria-label={highContrast ? "Standard-Kontrast aktivieren" : "Hohen Kontrast aktivieren"} title="Karten-Kontrast umschalten" className="w-[44px] h-[44px] bg-white dark:bg-brand-dark-900 rounded-lg shadow-xl border border-gray-200 dark:border-canvas/10 flex items-center justify-center text-gray-700 dark:text-canvas hover:bg-gray-100 dark:hover:bg-primary-deep hover:text-accent focus:outline-none focus:ring-2 focus:ring-primary">
+                  <Layers className="w-5 h-5" />
+                </button>
               </div>
-            </div>
+
+              {/* User Location Marker */}
+              {userLocation && (
+                <Marker longitude={userLocation.longitude} latitude={userLocation.latitude} anchor="center">
+                  <div className="w-6 h-6 bg-blue-600 rounded-full border-2 border-white shadow-xl animate-pulse" />
+                </Marker>
+              )}
+
+              {/* Clusters and Venues */}
+              {clusters.map(cluster => {
+                const [longitude, latitude] = cluster.geometry.coordinates;
+                const { cluster: isCluster, point_count: pointCount } = cluster.properties;
+
+                if (isCluster) {
+                  return (
+                    <Marker key={`cluster-${cluster.id}`} longitude={longitude} latitude={latitude} anchor="center">
+                      <button
+                        className="w-[44px] h-[44px] bg-ink text-white font-bold rounded-full shadow-2xl border-4 border-white flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-primary/50 transform transition-transform hover:scale-110 cursor-pointer pointer-events-auto"
+                        aria-label={`${pointCount} Standorte in diesem Bereich. Klicken zum Vergrößern.`}
+                        onClick={() => {
+                          const expansionZoom = Math.min(supercluster.getClusterExpansionZoom(cluster.id), 20);
+                          setViewport(prev => ({ ...prev, latitude, longitude, zoom: expansionZoom, pitch: 50, bearing: -15 }));
+                        }}
+                      >
+                        {pointCount}
+                      </button>
+                    </Marker>
+                  );
+                }
+
+                const venue = cluster.properties.venue;
+                const isSelected = selectedVenue?.id === venue.id;
+                return (
+                  <Marker 
+                    key={venue.id} 
+                    longitude={longitude} 
+                    latitude={latitude}
+                    anchor="bottom"
+                  >
+                    <button 
+                      onClick={() => handleSelectVenue(venue)}
+                      className={`relative group cursor-pointer focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-full w-[44px] h-[44px] flex items-center justify-center pointer-events-auto transition-all duration-300 ${isSelected ? 'scale-125 z-30' : 'z-10'}`}
+                      aria-label={`Markierung für ${venue.name} anzeigen`}
+                    >
+                      <div className={`w-9 h-9 rounded-full flex items-center justify-center text-white shadow-xl border-2 border-white transform transition-transform group-hover:scale-110 ${isSelected ? 'bg-emerald-500 ring-4 ring-emerald-500/30' : (venue.isGastronomy ? 'bg-primary' : 'bg-ink')}`}>
+                        <MapPin className="w-4 h-4" />
+                      </div>
+                      <div className={`w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-8 absolute bottom-0 left-1/2 -translate-x-1/2 ${isSelected ? 'border-t-emerald-500' : (venue.isGastronomy ? 'border-t-primary' : 'border-t-ink')}`} />
+                    </button>
+                  </Marker>
+                );
+              })}
+            </Map>
+
+            {/* Custom high-contrast Location Detail Card overlay */}
+            {selectedVenue && (
+              <div 
+                className="absolute bottom-4 left-4 right-4 bg-white dark:bg-brand-dark-900 border border-gray-200 dark:border-canvas/10 p-5 rounded-2xl shadow-2xl z-40 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 transition-all"
+                role="dialog"
+                aria-label={`Details zu ${selectedVenue.name}`}
+              >
+                <button 
+                  onClick={() => setSelectedVenue(null)} 
+                  className="absolute top-3 right-3 p-1.5 text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary rounded-full bg-gray-50 dark:bg-primary-deep border border-gray-200 dark:border-canvas/10"
+                  aria-label="Schließen"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+                
+                <div className="space-y-1 pr-6">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold font-mono uppercase tracking-widest text-primary bg-primary/10 dark:bg-primary/20 px-2 py-0.5 rounded">
+                      {selectedVenue.type}
+                    </span>
+                    <span className="text-xs font-bold text-gray-500 dark:text-canvas/50 font-mono">
+                      Nur als Flasche verfügbar (0,5l)
+                    </span>
+                  </div>
+                  <h4 className="font-display text-xl text-gray-900 dark:text-canvas font-bold leading-tight mt-1">{selectedVenue.name}</h4>
+                  <p className="text-sm text-gray-700 dark:text-canvas/80">{selectedVenue.address}</p>
+                  <div className="flex flex-wrap gap-x-4 text-xs font-bold text-gray-600 dark:text-canvas/60 mt-2 font-mono">
+                    <span>Entfernung: {selectedVenue.distance} km</span>
+                    <span>•</span>
+                    <span>Öffnungszeiten: {selectedVenue.openingHours}</span>
+                  </div>
+                </div>
+
+                <div className="w-full md:w-auto flex flex-col sm:flex-row gap-2 self-stretch md:self-auto items-stretch md:items-center">
+                  <a 
+                    href={`https://maps.google.com/?q=${selectedVenue.coordinates.latitude},${selectedVenue.coordinates.longitude}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 md:flex-initial bg-primary hover:bg-primary/90 text-white font-bold py-3.5 px-6 rounded-xl text-center shadow-lg transition-transform active:scale-[0.98] flex items-center justify-center gap-2"
+                  >
+                    <Navigation className="w-5 h-5" /> Wegbeschreibung
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

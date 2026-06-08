@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Nerko+One&family=UnifrakturMaguntia&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nerko+One&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "UnifrakturMaguntia", serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --font-handwritten: "Nerko One", cursive;
 
@@ -31,11 +31,99 @@
   --color-hairline: oklch(0.15 0.01 150.0 / 0.08);
   --color-hairline-input: oklch(0.45 0.12 150.0 / 0.25);
   --color-shadow-primary: oklch(0.45 0.12 150.0 / 0.15);
+
+  --color-hightlight-light: #DADBF8;
+  --color-accent-light: #D9EAE3;
+  --color-primary-light: #FFCFE1;
+  --color-secondary-light: #FFFCE5;
+  --color-secondary: #FFF07C;
+  --color-secondary-content: #0A0A0A;
+  --color-neutral: #222222;
+  --color-neutral-content: #FFFFFF;
+  --color-base-100: #f0f0f0;
+  --color-base-200: #ffffff;
+  --color-base-300: #F2F2F2;
+  --color-base-content: #0A0A0A;
+  --color-info: #3ABFF8;
+  --color-success: #36D399;
+  --color-warning: #FBBD23;
+  --color-error: #F87272;
+  --color-highlight: #454ADE;
+  --color-muted: #777777;
 }
+
+.demo-theme {
+  --font-display: 'Outfit', sans-serif;
+  --font-sans: 'Inter Tight', sans-serif;
+  --color-primary: #FF0F67;
+  --color-accent: #439775;
+}
+
+/* Faded frayed edge wheatpaste glued torn edge dot matrix poster */
+.wheatpaste-poster {
+  position: relative;
+  /* Organic ripped-paper edges using a detailed organic polygon clip-path */
+  clip-path: polygon(
+    /* Top Edge - organic torn shape */
+    0% 2.5%, 6% 1.2%, 12% 4.8%, 18% 1.5%, 25% 3.8%, 32% 0.8%, 40% 5.2%, 48% 1.5%, 55% 4.2%, 62% 0.5%, 70% 4.9%, 78% 1.2%, 85% 3.8%, 92% 0.8%, 100% 3.5%,
+    /* Right Edge - frayed but mostly vertical */
+    98.8% 12%, 100% 25%, 98.5% 38%, 99.6% 50%, 98.2% 63%, 99.8% 76%, 98.5% 88%, 99.5% 100%,
+    /* Bottom Edge - organic deep tears */
+    93% 97.5%, 86% 99.2%, 78% 95.8%, 71% 98.5%, 64% 96.2%, 56% 99.5%, 48% 95.0%, 41% 98.2%, 34% 96.8%, 26% 99.0%, 18% 95.5%, 11% 98.8%, 0% 96.5%,
+    /* Left Edge - frayed */
+    1.2% 88%, 0.2% 75%, 1.5% 62%, 0.4% 50%, 1.8% 37%, 0.8% 25%, 1.5% 12%
+  );
+  /* Organic weathered pulpy paper background texture */
+  background-color: #f5f3eb;
+  background-image: 
+    radial-gradient(circle at 30% 20%, rgba(0,0,0,0.02) 1px, transparent 1.5px),
+    radial-gradient(circle at 75% 60%, rgba(0,0,0,0.03) 1.2px, transparent 1.8px);
+  background-size: 12px 12px, 16px 16px;
+  /* Use drop-shadow filter so the shadow follows the jagged torn edge shape! */
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.06)) drop-shadow(0 10px 20px rgba(0,0,0,0.1)) contrast(0.92) brightness(0.96) saturate(0.88);
+  transition: filter 0.3s ease;
+}
+
+.wheatpaste-poster:hover {
+  /* Interactive response: feels slightly responsive to hover */
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.08)) drop-shadow(0 14px 28px rgba(0,0,0,0.12)) contrast(0.95) brightness(0.98) saturate(0.92);
+}
+
+/* Dot Matrix / Halftone overlay pattern */
+.wheatpaste-poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 0.8px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  z-index: 20;
+}
+
+/* Wrinkled paper texture overlay */
+.wheatpaste-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Subtle white/dark wrinkled lines representing paper creases and 3D folds */
+  background: 
+    linear-gradient(105deg, transparent 46%, rgba(255,255,255,0.08) 47%, rgba(0,0,0,0.12) 48%, transparent 50%),
+    linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.06) 49%, rgba(0,0,0,0.1) 50%, transparent 52%),
+    linear-gradient(175deg, transparent 50%, rgba(255,255,255,0.05) 51%, rgba(0,0,0,0.08) 52%, transparent 54%);
+  background-size: 160px 160px, 200px 200px, 240px 240px;
+  opacity: 0.85;
+  mix-blend-mode: overlay;
+  z-index: 30;
+}
+
+
 
 @layer base {
   body {
-    @apply bg-canvas text-ink overflow-x-hidden antialiased selection:bg-accent selection:text-ink;
+    @apply bg-canvas text-ink overflow-x-clip antialiased selection:bg-accent selection:text-ink font-sans;
     /* Apply paper grain texture overlay globally via CSS */
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
   }
@@ -46,15 +134,27 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "UnifrakturMaguntia", serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
     letter-spacing: normal;
     font-weight: normal;
     text-transform: none;
   }
 
+  /* Blackletter/Fraktur fonts must never under any circumstances be uppercase */
+  h1, h2, h3, h4, h5, h6,
+  .font-display,
+  .font-unifraktur,
+  .text-display-xxl,
+  .text-display-xl,
+  .text-display-lg,
+  .text-display-md,
+  .text-heading-lg {
+    text-transform: none !important;
+  }
+
   /* Core Design.md Typography system classes */
   .text-display-xxl {
-    font-family: "UnifrakturMaguntia", serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
     line-height: 1.0;
     letter-spacing: normal;
@@ -66,36 +166,36 @@
   }
   
   .text-display-xl {
-    font-family: "UnifrakturMaguntia", serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: clamp(2rem, 4vw + 0.8rem, 3.5rem);
     line-height: 1.05;
     letter-spacing: normal;
     font-weight: 400;
   }
   .text-display-lg {
-    font-family: "UnifrakturMaguntia", serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: clamp(1.75rem, 3vw + 0.5rem, 2.5rem);
     line-height: 1.1;
     letter-spacing: normal;
     font-weight: 400;
   }
   .text-display-md {
-    font-family: "UnifrakturMaguntia", serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: clamp(1.5rem, 2vw + 0.5rem, 2rem);
     line-height: 1.12;
     letter-spacing: normal;
     font-weight: 400;
   }
   .text-heading-lg {
-    font-family: "UnifrakturMaguntia", serif;
-    font-size: 24px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 1.5rem;
     line-height: 1.1;
     letter-spacing: normal;
     font-weight: 400;
   }
   .text-heading-md {
     font-family: "Space Grotesk", sans-serif;
-    font-size: 20px;
+    font-size: 1.25rem;
     line-height: 1.3;
     font-weight: 700;
     letter-spacing: -0.5px;
@@ -103,36 +203,36 @@
   }
   .text-heading-sm {
     font-family: "Space Grotesk", sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.4;
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: none;
   }
   .text-body-lg {
-    font-family: "Space Grotesk", sans-serif !important;
-    font-size: 18px !important;
-    line-height: 1.5 !important;
-    font-weight: 500 !important;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    font-weight: 500;
   }
   .text-body-md {
-    font-family: "Space Grotesk", sans-serif !important;
-    font-size: 16px !important;
-    line-height: 1.5 !important;
-    font-weight: 500 !important;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 500;
   }
   .text-body-tabular {
-    font-family: "JetBrains Mono", monospace !important;
-    font-size: 14px !important;
-    line-height: 1.4 !important;
-    font-feature-settings: "tnum" !important;
-    font-weight: 400 !important;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    font-feature-settings: "tnum";
+    font-weight: 400;
   }
   .text-caption {
-    font-family: "JetBrains Mono", monospace !important;
-    font-size: 13px !important;
-    line-height: 1.4 !important;
-    font-weight: 400 !important;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    font-weight: 400;
   }
 }
 

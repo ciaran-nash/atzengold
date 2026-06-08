@@ -18,6 +18,9 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "next/link": [
+        "./lib/NextLinkMock.tsx"
       ]
     },
     "allowImportingTsExtensions": true,

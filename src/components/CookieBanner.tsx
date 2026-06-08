@@ -3,6 +3,9 @@ import { ShieldCheck, Info, Sparkles, Check, X, ArrowLeft } from 'lucide-react';
 import { Language } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
 
+import 'klaro/dist/klaro-no-css';
+import { klaroConfig } from '../config/klaroConfig';
+
 interface CookieBannerProps {
   lang: Language;
   onConsentSaved: (consents: { marketing: boolean; functional: boolean; essential: boolean }) => void;
@@ -23,10 +26,21 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
   // Use either controlled isOpen or internal show state
   const isCurrentlyShowing = isOpen !== undefined ? isOpen : show;
 
+  const getKlaroManager = () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return (window as any).klaro?.getManager(klaroConfig);
+  };
+
   useEffect(() => {
-    // Check if consent has already been given in localStorage
-    const storedConsent = localStorage.getItem('atzold_cookie_consent_v1');
-    if (!storedConsent) {
+    const manager = getKlaroManager();
+    if (!manager) return;
+
+    manager.loadState();
+    
+    // Check if consent has already been given (Klaro state holds the consents)
+    const hasConsented = manager.confirmed;
+    
+    if (!hasConsented) {
       if (isOpen === undefined) {
         // Show banner on initial visit (delayed slightly for elegant entrance)
         const timer = setTimeout(() => {
@@ -35,20 +49,26 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
         return () => clearTimeout(timer);
       }
     } else {
-      try {
-        const parsed = JSON.parse(storedConsent);
-        onConsentSaved(parsed);
-        setMarketing(parsed.marketing || false);
-        setFunctional(parsed.functional || false);
-      } catch (err) {
-        if (isOpen === undefined) setShow(true);
-      }
+      const consents = manager.getConsents();
+      onConsentSaved({
+        marketing: !!consents['marketing-analytics'],
+        functional: !!consents['functional-prefs'],
+        essential: true
+      });
+      setMarketing(!!consents['marketing-analytics']);
+      setFunctional(!!consents['functional-prefs']);
     }
   }, [onConsentSaved, isOpen]);
 
   const handleSave = () => {
+    const manager = getKlaroManager();
+    if (manager) {
+      manager.updateConsent('marketing-analytics', marketing);
+      manager.updateConsent('functional-prefs', functional);
+      manager.saveAndApplyConsents();
+    }
+
     const consent = { marketing, functional, essential };
-    localStorage.setItem('atzold_cookie_consent_v1', JSON.stringify(consent));
     onConsentSaved(consent);
     setShow(false);
     if (onClose) onClose();
@@ -73,10 +93,16 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
   };
 
   const handleAcceptAll = () => {
+    const manager = getKlaroManager();
+    if (manager) {
+      manager.updateConsent('marketing-analytics', true);
+      manager.updateConsent('functional-prefs', true);
+      manager.saveAndApplyConsents();
+    }
+
     setMarketing(true);
     setFunctional(true);
     const consent = { marketing: true, functional: true, essential: true };
-    localStorage.setItem('atzold_cookie_consent_v1', JSON.stringify(consent));
     onConsentSaved(consent);
     setShow(false);
     if (onClose) onClose();
@@ -92,10 +118,16 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
   };
 
   const handleDeclineAll = () => {
+    const manager = getKlaroManager();
+    if (manager) {
+      manager.updateConsent('marketing-analytics', false);
+      manager.updateConsent('functional-prefs', false);
+      manager.saveAndApplyConsents();
+    }
+
     setMarketing(false);
     setFunctional(false);
     const consent = { marketing: false, functional: false, essential: true };
-    localStorage.setItem('atzold_cookie_consent_v1', JSON.stringify(consent));
     onConsentSaved(consent);
     setShow(false);
     if (onClose) onClose();
@@ -177,38 +209,38 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
-        className="bg-brand-light-200 text-brand-dark-800 max-w-2xl w-full border border-brand-dark-900/10 rounded-3xl shadow-2xl overflow-hidden text-left flex flex-col font-sans"
+        className="bg-canvas dark:bg-brand-dark-900 text-ink dark:text-canvas max-w-2xl w-full border border-ink/10 dark:border-canvas/10 rounded-3xl shadow-2xl overflow-hidden text-left flex flex-col font-sans"
       >
         {/* Banner Content Main Block */}
         <div className="p-6 md:p-8 space-y-6">
           
           {/* Header & Logo styling matching screenshot but fully brand aligned */}
-          <div className="flex justify-between items-start border-b border-brand-dark-900/10 pb-4">
+          <div className="flex justify-between items-start border-b border-ink/10 dark:border-canvas/10 pb-4">
             <div>
-              <h1 className="text-2xl sm:text-3.5xl font-black uppercase tracking-tight text-brand-dark-900 font-heading">
+              <h1 className="text-2xl sm:text-3.5xl font-black uppercase tracking-tight text-ink dark:text-canvas font-heading">
                 {activeT.brand}
               </h1>
-              <h2 className="text-base sm:text-lg font-bold text-brand-dark-700 tracking-tight mt-1 uppercase">
+              <h2 className="text-base sm:text-lg font-bold text-ink-secondary dark:text-canvas/80 tracking-tight mt-1 uppercase">
                 {activeT.title}
               </h2>
             </div>
-            <div className="p-3 bg-brand-light-300 rounded-full shadow-inner">
-              <ShieldCheck className="h-6 w-6 text-brand-dark-900" />
+            <div className="p-3 bg-ink/5 dark:bg-canvas/5 rounded-full shadow-inner">
+              <ShieldCheck className="h-6 w-6 text-ink dark:text-canvas" />
             </div>
           </div>
 
           {!isDetailsOpen ? (
             <>
               {/* Core informational text */}
-              <p className="text-brand-dark-600 text-xs sm:text-sm leading-relaxed font-medium">
+              <p className="text-ink-secondary dark:text-canvas/70 text-xs sm:text-sm leading-relaxed font-medium">
                 {activeT.desc}
               </p>
 
               {/* High precision underline legal links */}
-              <div className="flex gap-4 text-xs font-bold text-brand-dark-500">
+              <div className="flex gap-4 text-xs font-bold text-ink-mute dark:text-canvas/50">
                 <a 
                   href="#datenschutz" 
-                  className="hover:text-brand-dark-900 underline underline-offset-4 focus:outline-none transition-colors" 
+                  className="hover:text-ink dark:hover:text-canvas underline underline-offset-4 focus:outline-none transition-colors" 
                   onClick={(e) => {
                     e.preventDefault(); 
                     if (onShowPrivacy) {
@@ -222,7 +254,7 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
                 </a>
                 <a 
                   href="#impressum" 
-                  className="hover:text-brand-dark-900 underline underline-offset-4 focus:outline-none transition-colors" 
+                  className="hover:text-ink dark:hover:text-canvas underline underline-offset-4 focus:outline-none transition-colors" 
                   onClick={(e) => {
                     e.preventDefault(); 
                     if (onShowImpressum) {
@@ -237,50 +269,50 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
               </div>
 
               {/* Switch toggles styled like screenshot but brand integrated */}
-              <div className="border-t border-b border-brand-dark-900/10 py-4 my-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="border-t border-b border-ink/10 dark:border-canvas/10 py-4 my-2 flex flex-col sm:flex-row items-center justify-between gap-4">
                 
                 {/* 1. Marketing Toggle */}
                 <div className="flex items-center justify-between w-full sm:w-auto gap-4">
-                  <span className="text-sm font-bold text-brand-dark-800 uppercase tracking-wide">{activeT.marketing}</span>
+                  <span className="text-sm font-bold text-ink dark:text-canvas uppercase tracking-wide">{activeT.marketing}</span>
                   <button
                     onClick={() => setMarketing(!marketing)}
                     className={`cursor-pointer w-12 h-6 rounded-full flex items-center p-1 transition-colors relative duration-300 shadow-inner ${
-                      marketing ? 'bg-accent' : 'bg-brand-dark-300'
+                      marketing ? 'bg-accent' : 'bg-ink/20 dark:bg-canvas/20'
                     }`}
                   >
                     <div 
-                      className="bg-brand-light-100 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold transition-transform duration-300 shadow-sm"
+                      className="bg-canvas dark:bg-canvas w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold transition-transform duration-300 shadow-sm"
                       style={{ transform: marketing ? 'translateX(24px)' : 'translateX(0px)' }}
                     >
-                      {marketing ? <Check className="h-2.5 w-2.5 text-brand-dark-900 stroke-3" /> : <X className="h-2.5 w-2.5 text-brand-dark-500 stroke-3" />}
+                      {marketing ? <Check className="h-2.5 w-2.5 text-on-accent stroke-3" /> : <X className="h-2.5 w-2.5 text-ink-mute stroke-3" />}
                     </div>
                   </button>
                 </div>
 
                 {/* 2. Functional Toggle */}
                 <div className="flex items-center justify-between w-full sm:w-auto gap-4">
-                  <span className="text-sm font-bold text-brand-dark-800 uppercase tracking-wide">{activeT.functional}</span>
+                  <span className="text-sm font-bold text-ink dark:text-canvas uppercase tracking-wide">{activeT.functional}</span>
                   <button
                     onClick={() => setFunctional(!functional)}
                     className={`cursor-pointer w-12 h-6 rounded-full flex items-center p-1 transition-colors relative duration-300 shadow-inner ${
-                      functional ? 'bg-accent' : 'bg-brand-dark-300'
+                      functional ? 'bg-accent' : 'bg-ink/20 dark:bg-canvas/20'
                     }`}
                   >
                     <div 
-                      className="bg-brand-light-100 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold transition-transform duration-300 shadow-sm"
+                      className="bg-canvas dark:bg-canvas w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold transition-transform duration-300 shadow-sm"
                       style={{ transform: functional ? 'translateX(24px)' : 'translateX(0px)' }}
                     >
-                      {functional ? <Check className="h-2.5 w-2.5 text-brand-dark-900 stroke-3" /> : <X className="h-2.5 w-2.5 text-brand-dark-500 stroke-3" />}
+                      {functional ? <Check className="h-2.5 w-2.5 text-on-accent stroke-3" /> : <X className="h-2.5 w-2.5 text-ink-mute stroke-3" />}
                     </div>
                   </button>
                 </div>
 
                 {/* 3. Essential Toggle (Checked & Disabled/Locked) */}
                 <div className="flex items-center justify-between w-full sm:w-auto gap-4">
-                  <span className="text-sm font-bold text-brand-dark-400 uppercase tracking-wide">{activeT.essential}</span>
-                  <div className="w-12 h-6 rounded-full bg-brand-dark-200 flex items-center p-1 relative cursor-not-allowed opacity-80 shadow-inner">
-                    <div className="bg-brand-light-100 w-4 h-4 rounded-full flex items-center justify-center translate-x-[24px] shadow-sm">
-                      <Check className="h-2.5 w-2.5 text-emerald-600 stroke-3" />
+                  <span className="text-sm font-bold text-ink-mute dark:text-canvas/40 uppercase tracking-wide">{activeT.essential}</span>
+                  <div className="w-12 h-6 rounded-full bg-ink/10 dark:bg-canvas/10 flex items-center p-1 relative cursor-not-allowed opacity-80 shadow-inner">
+                    <div className="bg-canvas dark:bg-canvas w-4 h-4 rounded-full flex items-center justify-center translate-x-[24px] shadow-sm">
+                      <Check className="h-2.5 w-2.5 text-emerald-600 dark:text-emerald-500 stroke-3" />
                     </div>
                   </div>
                 </div>
@@ -288,47 +320,47 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
               </div>
             </>
           ) : (
-            <div className="space-y-4 animate-fadeIn pb-2 text-brand-dark-600 max-h-[250px] overflow-y-auto pr-1 text-xs">
+            <div className="space-y-4 animate-fadeIn pb-2 text-ink-secondary dark:text-canvas/70 max-h-[250px] overflow-y-auto pr-1 text-xs">
               <button 
                 onClick={() => setIsDetailsOpen(false)} 
-                className="flex items-center gap-1 text-brand-dark-500 hover:text-brand-dark-900 font-bold mb-3 cursor-pointer uppercase py-1 transition-colors"
+                className="flex items-center gap-1 text-ink-mute hover:text-ink dark:text-canvas/50 dark:hover:text-canvas font-bold mb-3 cursor-pointer uppercase py-1 transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" /> Back
               </button>
-              <h3 className="font-bold text-sm text-brand-dark-800 uppercase border-b border-brand-dark-900/10 pb-1">1. {activeT.essential} Cookies</h3>
+              <h3 className="font-bold text-sm text-ink dark:text-canvas uppercase border-b border-ink/10 dark:border-canvas/10 pb-1">1. {activeT.essential} Cookies</h3>
               <p>Essential cookies are needed to render proper application components such as age verification, language session persistence, and selected locations.</p>
               
-              <h3 className="font-bold text-sm text-brand-dark-800 uppercase border-b border-brand-dark-900/10 pb-1">2. {activeT.functional} Cookies</h3>
+              <h3 className="font-bold text-sm text-ink dark:text-canvas uppercase border-b border-ink/10 dark:border-canvas/10 pb-1">2. {activeT.functional} Cookies</h3>
               <p>Functional cookies track preferred beer choices and UI perspective preferences. This enables the 3D map coordinates to save state.</p>
               
-              <h3 className="font-bold text-sm text-brand-dark-800 uppercase border-b border-brand-dark-900/10 pb-1">3. {activeT.marketing} Cookies</h3>
+              <h3 className="font-bold text-sm text-ink dark:text-canvas uppercase border-b border-ink/10 dark:border-canvas/10 pb-1">3. {activeT.marketing} Cookies</h3>
               <p>Marketing and analytical cookies record real-time inventory tracking notification states to log updates onto your screen and alert on-demand deliveries.</p>
             </div>
           )}
 
           {/* Buttons matching colors perfectly */}
-          <div className="flex flex-wrap items-center justify-between md:justify-end gap-3 pt-4 border-t border-brand-dark-900/10 font-bold text-sm">
+          <div className="flex flex-wrap items-center justify-between md:justify-end gap-3 pt-4 border-t border-ink/10 dark:border-canvas/10 font-bold text-sm">
             <button
               onClick={() => setIsDetailsOpen(!isDetailsOpen)}
-              className="px-6 py-3 rounded-full cursor-pointer bg-brand-light-300 hover:bg-brand-light-400 text-brand-dark-700 transition-all text-xs uppercase font-black whitespace-nowrap"
+              className="px-6 py-3 rounded-full cursor-pointer bg-ink/5 hover:bg-ink/10 dark:bg-canvas/10 dark:hover:bg-canvas/20 text-ink-secondary dark:text-canvas/80 transition-all text-xs uppercase font-black whitespace-nowrap"
             >
               {isDetailsOpen ? 'BACK' : activeT.more}
             </button>
             <button
               onClick={handleSave}
-              className="px-6 py-3 rounded-full cursor-pointer bg-brand-dark-900 hover:bg-black text-brand-light-200 transition-all text-xs uppercase shadow-md hover:shadow-lg hover:-translate-y-0.5 font-black whitespace-nowrap"
+              className="px-6 py-3 rounded-full cursor-pointer bg-ink hover:bg-ink/90 text-canvas dark:bg-canvas dark:hover:bg-canvas/90 dark:text-ink transition-all text-xs uppercase shadow-md hover:shadow-lg hover:-translate-y-0.5 font-black whitespace-nowrap"
             >
               {activeT.save}
             </button>
             <button
               onClick={handleDeclineAll}
-              className="px-6 py-3 rounded-full cursor-pointer bg-transparent border border-brand-dark-900/20 text-brand-dark-600 hover:border-brand-dark-900 hover:text-brand-dark-900 transition-all text-xs uppercase font-black whitespace-nowrap"
+              className="px-6 py-3 rounded-full cursor-pointer bg-transparent border border-ink/20 text-ink-secondary hover:border-ink hover:text-ink dark:border-canvas/20 dark:text-canvas/80 dark:hover:border-canvas dark:hover:text-canvas transition-all text-xs uppercase font-black whitespace-nowrap"
             >
               {activeT.decline}
             </button>
             <button
               onClick={handleAcceptAll}
-              className="px-6 py-3 rounded-full cursor-pointer bg-accent text-brand-dark-900 hover:bg-yellow-400 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 text-xs uppercase font-black whitespace-nowrap"
+              className="px-6 py-3 rounded-full cursor-pointer bg-accent text-on-accent hover:bg-accent-hover transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 text-xs uppercase font-black whitespace-nowrap"
             >
               {activeT.acceptAll}
             </button>
@@ -337,7 +369,7 @@ export default function CookieBanner({ lang, onConsentSaved, onTriggerNotificati
         </div>
 
         {/* Footer brand disclaimer */}
-        <div className="bg-brand-light-300 p-3 text-center text-[10px] text-brand-dark-400 font-mono uppercase">
+        <div className="bg-ink/5 dark:bg-canvas/5 p-3 text-center text-[10px] text-ink-mute dark:text-canvas/40 font-mono uppercase">
           {activeT.powered}
         </div>
       </motion.div>

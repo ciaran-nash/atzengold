@@ -1,7 +1,7 @@
 ---
 version: beta
 name: Atzengold-Screen-Print-Overhaul
-description: A complete graphic design overhaul derived from the physical bottle label. Screen-print / gig-poster / tattoo-flash aesthetic with loose collage layouts. Emerald Green, Barley Gold, Pavement Cream, Ink Black. Heritage UnifrakturMaguntia display font, structural Space Grotesk body, JetBrains Mono for specs. Print-culture animations (flutter, ink-reveal, misregistration) replacing mechanical brutalist ones.
+description: A complete graphic design overhaul derived from the physical bottle label. Screen-print / gig-poster / tattoo-flash aesthetic with loose collage layouts. Emerald Green, Barley Gold, Pavement Cream, Ink Black. Modern e-commerce optimized Plus Jakarta Sans display font, structural Space Grotesk body, JetBrains Mono for specs. Print-culture animations (flutter, ink-reveal, misregistration) replacing mechanical brutalist ones.
 
 colors:
   # Primary Brand (Emerald/Forest Green — from label sunburst rays)
@@ -33,51 +33,51 @@ colors:
   shadow-primary: "oklch(0.45 0.12 150.0 / 0.15)"
 
 typography:
+  # CRITICAL RULE: E-Commerce optimization dictates modern, highly legible sans-serif for display fonts. UnifrakturMaguntia was removed to increase conversions.
   display-xxl:
-    fontFamily: "'UnifrakturMaguntia', serif"
+    fontFamily: "'Plus Jakarta Sans', sans-serif"
     fontSize: "clamp(2.5rem, 5vw + 1rem, 4.5rem)"
-    fontWeight: 400
-    lineHeight: 1.0
-    letterSpacing: "normal"
-    textShadow: "1px 1px 0 oklch(0.15 0.01 150 / 0.3)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
   display-xl:
-    fontFamily: "'UnifrakturMaguntia', serif"
+    fontFamily: "'Plus Jakarta Sans', sans-serif"
     fontSize: "clamp(2rem, 4vw + 0.8rem, 3.5rem)"
-    fontWeight: 400
-    lineHeight: 1.05
-    letterSpacing: "normal"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
   display-lg:
-    fontFamily: "'UnifrakturMaguntia', serif"
+    fontFamily: "'Plus Jakarta Sans', sans-serif"
     fontSize: "clamp(1.75rem, 3vw + 0.5rem, 2.5rem)"
-    fontWeight: 400
-    lineHeight: 1.1
-    letterSpacing: "normal"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
   display-md:
-    fontFamily: "'UnifrakturMaguntia', serif"
+    fontFamily: "'Plus Jakarta Sans', sans-serif"
     fontSize: "clamp(1.5rem, 2vw + 0.5rem, 2rem)"
-    fontWeight: 400
-    lineHeight: 1.12
-    letterSpacing: "normal"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
   heading-lg:
-    fontFamily: "'UnifrakturMaguntia', serif"
+    fontFamily: "'Plus Jakarta Sans', sans-serif"
     fontSize: 24px
-    fontWeight: 400
-    lineHeight: 1.1
-    letterSpacing: "normal"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
   heading-md:
     fontFamily: "'Space Grotesk', sans-serif"
     fontSize: 20px
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "-0.5px"
-    textTransform: "none"  # Selective uppercase, not forced
+    textTransform: "none"
   heading-sm:
     fontFamily: "'Space Grotesk', sans-serif"
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.4
     letterSpacing: "0.5px"
-    textTransform: "none"  # Selective uppercase, not forced
+    textTransform: "none"
   body-lg:
     fontFamily: "'Space Grotesk', sans-serif"
     fontSize: 18px
@@ -115,13 +115,13 @@ typography:
     description: "Marker font used sparingly for signatures and raw brand marks (e.g. 'Atzengold', 'Franken x Berlin')."
 
 rounded:
-  xs: 4px   # Subtle softening
+  xs: 4px
   sm: 6px
   md: 8px
-  lg: 12px  # Cards, panels
-  xl: 16px  # Modals, overlays
-  pill: 999px # Badges, pills
-  full: 9999px # Circular elements
+  lg: 12px
+  xl: 16px
+  pill: 999px
+  full: 9999px
 
 spacing:
   xxs: 2px
@@ -190,10 +190,10 @@ The digital expression translates this into a screen-print / gig-poster / tattoo
 
 ## Typography
 
-- **Display:** `UnifrakturMaguntia`. The label typeface. Used for imposing headlines, key category tags (e.g. "Naturtrübe Kultur"), and historical identifiers. Subtle text-shadow for depth, not blunt 2px offset.
+- **Display & Headings:** `Plus Jakarta Sans`. Replaced the historical Blackletter font to prioritize modern e-commerce conversion, legibility, and a premium, clean modern feel.
 - **Body & Subheads:** `Space Grotesk`. Matches the blocky "HELL" stencil on the label. Uppercase is SELECTIVE (CTAs, spec labels), not forced on all headings.
 - **Technical/Specs:** `JetBrains Mono`. For ABV, coordinates, raw data.
-- **Handwritten / Marker:** `Nerko One`. Used sparingly for handwritten signatures, specific taglines (`Franken x Berlin`), and bold brand marks (`Atzengold` hero & menu titles) to create a street-level, raw, hand-painted texture that offsets the historic blackletter. Script fonts must never be all-caps or tracked wide.
+- **Handwritten / Marker:** `Nerko One`. Used sparingly for handwritten signatures, specific taglines (`Franken x Berlin`), and bold brand marks to create a street-level, raw, hand-painted texture. Script fonts must never be all-caps or tracked wide.
 
 ## Surfaces & Containers
 
@@ -202,6 +202,12 @@ The digital expression translates this into a screen-print / gig-poster / tattoo
 - **Paper grain overlay** at 3-5% opacity on backgrounds for texture.
 - **Paint-stripe accents:** Left-side thick border (`border-l-4 border-accent`) for emphasis, not full border boxes.
 - **Collage overlaps:** Slight random rotations (-2deg to 2deg), overlapping edges, pinboard energy.
+
+## Interactive Elements & Beer Finder
+
+- **Map Integration:** Upgraded from an abstract 3D map to an interactive **MapLibre 3D** map, anchored geographically on Heizhaus Nürnberg.
+- **UI Branding:** Replaced brutalist black interactive elements with the brand's primary OKLCH palette (Emerald Green `bg-primary`, Gold, Cream) to strengthen visual identity.
+- **Contextual Filtering:** Implemented robust filtering (Jetzt geöffnet, Speisen, Hundefreundlich) with matching badge indicators on venue cards and map tooltips, using intuitive `lucide-react` icons (Clock, Utensils, PawPrint) for immediate visual recognition.
 
 ## Ornamental Elements (From Label)
 

@@ -51,3 +51,13 @@ WCAG AAA compliance target:
 - Screen reader support with semantic HTML and ARIA labels
 - Reduced motion alternatives for all animations (`prefers-reduced-motion`)
 - Color-blind safe palette — brand red must remain distinguishable; don't rely on color alone for state
+
+## Future Features Backlog
+
+**Beer Finder Enhancements**
+- **Detailed Filtering:** Allow users to filter the map pins by specific venue attributes.
+  - **Food availability:** "Speisenangebot" (Hot food, snacks, restaurant vs. bar)
+  - **Dog friendly:** "Hundefreundlich" (Pets allowed inside/outside)
+  - **Opening hours:** "Jetzt geöffnet" (Currently open, open late)
+  - **Venue type:** Späti, Supermarkt, Bar, Restaurant, Getränkemarkt
+- **Live Status:** Real-time stock status (if available) or last restock date.

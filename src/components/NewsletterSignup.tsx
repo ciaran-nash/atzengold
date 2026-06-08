@@ -73,12 +73,28 @@ export default function NewsletterSignup({ lang, theme }: NewsletterSignupProps)
 
     setStatus('loading');
 
-    // Simulate database persistent subscribe fetch with on-brand delays
-    setTimeout(() => {
-      // Simulate successful tracking subscription
-      setStatus('success');
-      setEmail('');
-    }, 1500);
+    // Perform serverless email forwarding request
+    fetch('/api/send-email', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        type: 'newsletter',
+        email
+      })
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error('Subscription failed');
+        }
+        setStatus('success');
+        setEmail('');
+      })
+      .catch((err) => {
+        setStatus('error');
+        setErrorMessage(t.invalidEmail);
+      });
   };
 
   // The wrapper styling uses the new organic theme: rounded corners, soft shadows, and paper texture
@@ -102,7 +118,7 @@ export default function NewsletterSignup({ lang, theme }: NewsletterSignupProps)
             </div>
 
             <div className="space-y-1">
-              <h3 className="text-xl font-display font-black tracking-widest uppercase flex items-center justify-center gap-2">
+              <h3 className="text-xl font-display font-black tracking-widest flex items-center justify-center gap-2">
                 <Sparkles className="h-5 w-5 text-ink animate-pulse" />
                 {t.successTitle}
               </h3>
@@ -128,7 +144,7 @@ export default function NewsletterSignup({ lang, theme }: NewsletterSignupProps)
             className="space-y-6"
           >
             <div className="space-y-2">
-              <h3 className="text-xl sm:text-2xl font-display font-black tracking-widest uppercase flex items-center gap-2">
+              <h3 className="text-xl sm:text-2xl font-display font-black tracking-widest flex items-center gap-2">
                 <Mail className="h-6 w-6 text-ink" />
                 {t.title}
               </h3>
